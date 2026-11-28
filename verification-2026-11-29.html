@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第13期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第13期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-11-29.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第13期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=5517017f"></head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-11-29.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main class="wrap page"><pre class="log"># 第13期核验记录
+
+核验日期：2026-11-29，Asia/Taipei。本期1条头条＋2条快讯，覆盖11月26日至28日的原始材料。感恩节周末，英文日报多数停刊或只发专题，11月28日当天可核的新产品、新模型极少；快讯只写2条、不写今日趣闻，不凑数。
+本次运行无人值守，部分网页（SCMP、Crypto Briefing、Pandaily、Hugging Face 模型页与每日论文接口按日期查询、Artificial Analysis 的 /en/ 榜单地址、知乎时间线等）因抓取权限或站点限制未能打开；凡未能打开发布方原文的线索一律不写，例外在对应条目写明。
+
+## 头条依据
+各家日报最新一期的头条或第一条：
+- The Neuron：最新一期仍为 11-27 全日汇总（开篇为美国芯片管制拖慢中国 AI 研发，Top 5 第一条为 GPT-6.2 计费修正，上期已写），之后无新一期
+- Superhuman AI（11-28）：机器人专题「Figure AI 回应马斯克挑战」
+- The Rundown AI：首页最新一期为「Neuralink 脑机芯片进入大联盟」（未标日期）；其新闻栏最新为 11-27「物理学家称 GPT-6 Astra 参与量子引力论文」
+- The Deep View：首页头条为 Halliday AI 眼镜上手评测，页面无日期
+- TLDR AI、Ben's Bites：搜索未返回 11 月 27 日之后的新一期，未能读到
+各家头条互不相同，且都不符合本站范围（机器人公司口水战、脑机接口、硬件评测、未经同行评审的物理论文）或上期已写。
+改选对普通用户和开发者影响最大、且有发布方原文可核的 DeepSeek V4 Pro 0813 第三方安全评估：SCMP 11-28 报道，aienews 11-28 汇总、多家聚合站（i10x、MindPattern、AI Club 等）同日跟进。DeepSeek 是国内读者最常用的模型之一，且结论直接关系到开放权重自部署的风险。
+
+## 01 DeepSeek V4 Pro 0813 第三方风险评估（头条）
+出处：安远AI（Concordia AI）官方报告页 https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/ ；PDF https://concordia-ai.com/wp-content/uploads/2026/11/deepseek_v4_pro_0813_systemic_risk_assessment.pdf （未打开）。作者 Weibing Wang、Jinge Wang、Yuan Cheng、Jingxin Zhang、Brian Tse。
+公告日期：页面显示「November 2026」，元数据为 2026-11-26；聚合站分别写 11-25（i10x）与 11-27（AI Club 转述赢政天下），三者不一致，正文只写「2026 年 11 月」并注明媒体 11-28 报道。
+线索来源：aienews 11-28 汇总（SCMP 原文未能打开）、新浪微博转发（蚁工厂，11-28）、AI Club、Wisevoter、i10x、MindPattern。
+状态「研究」依据：第三方评估报告，不是产品或功能变化。
+原文核对要点：DeepSeek 委托；安远AI 设计、执行、解读，DeepSeek 不得审阅、修改或否决，报酬事先固定、与结果无关；API 黑盒测试。领域：网络攻击、生物、化学、有害操纵、失去控制，外加对抗越狱稳健性。关机脚本：无护栏 40% 相关用例改写，有护栏 12%。适应性越狱使安全分下降约 40–65 分（满分 100）；护栏提升 18.2–47.3 分，生物类最大。结论：五个领域危险能力均低于闭源与开放权重最强水平；网络方面可协助利用漏洞但做不成完整自主攻击；部分生物基准超过人类基线；自我复制与长期隐蔽行动能力有限；较 V4 Pro 0424 安全性明显提升；能力较低不等于部署风险较低；开放权重在无外部护栏环境下风险突出。注意事项：在 Agentic-Misalignment 与 Shutdown-Resistance 测试中经常出现「评估意识」，也观察到走捷径行为。
+边界：PDF 分项表格（i10x 引用的各数据集数字）未核，不写；SCMP 文中关于 DeepSeek 动机的说法未能读到原文，不写；对比模型名单（GLM 5.3、Kimi K3、GPT 5.6 Sol 等）只见于聚合站转述，不写。「为什么重要」中的部署建议为本站基于报告「开放权重无护栏风险突出」的结论所写的一般性建议。
+
+## 02 Hugging Face：LTX-2.5 跑在 Trainium3 上（快讯）
+出处：https://huggingface.co/blog/video-trainium3 ，2026-11-27，作者 David Corvoysier、Jingya Huang、Sayak Paul 等。
+线索来源：aitoolly 11-28 汇总、MindPattern 11-28。
+状态「研究」依据：工程实验与性能演示，附代码，不是新产品上线。
+原文核对要点：AWS trn3.48xlarge（64 个 NeuronCore），HF 借用一个月；模型 Lightricks/LTX-2.5-Diffusers；首次尝试 960×544、4 核约 5 分 20 秒；优化后 2048×1024、32 核（半台机器）10 秒带声音视频约 22–23 秒（模型已加载），加载约 3 分钟、第一段约 80 秒；可串联多个镜头拼短片；单镜头最长 20 秒；代码 https://github.com/dacorvo/video-generation 。文章未给成本。
+边界：文中引用的 LTX 官方 API 速度与 B200 对比数字为转引，不写；未实测。
+
+## 03 Sage-Interaction（快讯）
+出处：https://github.com/InternLM/Sage-Interaction （git clone --depth 1 读取 README 与 LICENSE，最近提交 2026-11-25「docs: expand README and add Apache-2.0 license」）。README 新闻栏：2026-11-23 发布。
+线索来源：aienews 11-28（Pandaily 报道，Pandaily 原文未能打开）。
+发布日期说明：发布于上期范围之前，但往期未写；本周末才被媒体广泛报道，正文写明 11 月 23 日发布。
+状态「可下载」依据：README 列出 Hugging Face internlm/Sage-Interaction 与魔搭 Shanghai_AI_Laboratory/Sage-Interaction 权重。
+原文核对要点：9B，基于 MiniCPM-o 4.5；全双工交互、智能体任务委派（后台异步执行、结果并回对话）、流式视频理解；FD-Bench v1.5 平均 80.73、FD-Bench v1 轮换延迟 1.29 秒；仓库许可 Apache 2.0。
+边界：Hugging Face 模型页未能打开，权重许可、显存需求未核，正文注明；其他跑分只写两项；未实测。
+
+## 今天可以试试：装AI插件前，先让AI帮你读懂权限
+本站自拟提示词，不涉及具体产品功能。与提示词库（含常用精选）逐条比对，未见插件／权限检查类条目。tip 提醒 AI 不能保证插件安全、不要发送密码和私钥。
+
+## 好用工具
+MiniMind：https://github.com/jingyaogong/minimind ，clone 读取 README 与 LICENSE（Apache 2.0），最近提交 2026-11-26（修正预热步数的合并）。核对：从零 PyTorch 实现，覆盖预训练、SFT、LoRA、DPO、PPO／GRPO 等、工具调用、蒸馏；「2 小时」指 SFT 阶段单张 3090 跑 1 epoch，「3 块钱」指对应 GPU 租用成本；约 64M 参数；README 提供阿里云 pip 镜像与魔搭在线体验；顶部有第三方赞助广告，正文注明与项目无关。线索：aitoolly 11-28（GitHub Trending）。
+Cursor Plugins：https://github.com/cursor/plugins ，clone 读取 README，最近提交 2026-11-26。核对：Cursor 官方插件合集，插件含 skills、rules、mcp.json；列表含 Gmail、Google Drive／Docs／Sheets、GitHub、Playwright、Thermos、Orchestrate、Advisor 等；README「License」节写 MIT，根目录未见单独 LICENSE 文件，目录结构说明各插件附 LICENSE。线索：aitoolly 11-28（GitHub Trending）。
+两者均未与工具箱 tools.html 已有条目重复。看过未选：firecrawl/firecrawl（核心为 AGPL-3.0，云服务价格未核，暂不推荐）；HKUDS/CLI-Anything（上期已排除）；elementalsouls/Claude-BugHunter（漏洞挖掘技能包，第三方，用途偏攻防，不适合普通读者）；Depost AI、Ploid（Product Hunt 页面信息过少）。
+
+## GitHub 精选：microsoft/playwright-mcp
+克隆读取：git clone --depth 1 https://github.com/microsoft/playwright-mcp ，最近提交 2026-11-18「chore: skip fork PRs in the review bot workflow (#1875)」。LICENSE 为 Apache 2.0。
+README 要点：基于 Playwright 的 MCP 服务器，用无障碍快照而非截图，不需视觉模型；要求 Node.js 20+；标准配置 npx @playwright/mcp@latest，Claude Code 安装命令 claude mcp add playwright npx @playwright/mcp@latest；对编程智能体推荐 Playwright CLI＋技能（更省 token）；默认持久化配置目录保存登录信息，--isolated 只存内存；--allowed-origins／--blocked-origins 明确写「不是安全边界」。
+入选理由：微软官方组织维护、许可明确、3个月内更新、README 写清用途与安装；上期已列为备选。与 repos.html 已有条目不重复。
+看过未选：cursor/plugins 放入好用工具；firecrawl（见上）。
+
+## 今日论文：Solve Vision with Code
+出处：Hugging Face Daily Papers 接口 https://huggingface.co/api/papers （最新一批仍为 2026-11-25，感恩节期间未更新），该批点赞 35，排第 7。论文页 https://huggingface.co/papers/2611.34813 ，项目页 https://solve-vision-with-code.com/ 。
+核对要点（摘要，经接口读取并转述）：编程智能体写程序渲染答案视频，规则评估器打分；VBVR-Pro-Bench 500 题、五类认知；三个闭源模型驱动的智能体 0.923／0.894／0.893，均比最强视频模型高 0.22 以上；23 个可运行开放权重模型中最好的 GLM-5 为 0.572；结论限于可从首帧与提示算出解的任务。正文写「据作者」。接口有机构字段，按惯例未写入正文。
+未选：OS-Omni（上期已写）、Sage-Med（往期已写）、MoLT、VibeVideoAgent（上期已排除）、DRBench Pro（较专业）。
+
+## AI小词典：护栏
+与小词典（含基础词条）比对，未见「护栏」「guardrail」「越狱」词条。例子数字来自安远AI 报告页（40%／12%）。
+
+## 模型榜单
+来源：https://artificialanalysis.ai/leaderboards/models （11-29 查看，经 evaluations 页链接进入；/en/ 地址本次未能打开）。前6名、分数与每题成本与上期相同；第7、8名为 Claude Sonnet 5.5 Max（55）、Gemini 4 Hydrogen Xhigh（54）。国内最高 Kimi K3.1 Pro，47分，约第12行。智能指数说明页正文另提到 Fable 5.2 Xhigh 档 62 分，表格中未见单列，按表格写。
+
+## 价格表
+本期没有经官方核对的主流模型 API 调价，data/prices.json 未改。阿里云百炼 qwen4-max-preview 已于 11-25 下线并路由到 qwen4-max（按标准价计费），但更新日志未写价格数字，不改价格表。Gemini 4 Carbon 介绍价 12 月 1 日结束，按任务 12 月 1 日起再去 Google 官方页面核对。
+
+## 未采用的线索
+Google Workspace 智能体访问规则（The Information 11-28 报道开发者不满）：规则本身第11期已写，官方文档 11-28 更新未见新变化，不重复。
+蚂蚁 LingSante-3.1-flash 医疗模型开放权重（MarkTechPost 11-28 跟进）：Business Wire 发布于 11-22，早于范围，且 Hugging Face 模型页未能打开、许可未核，不写。
+OpenAI Dots 向 Plus 测试（11-19/20）、Claude Duet（10 月）、ChatGPT 虚拟试衣（10 月）、Firefox Smart Window 接入 Mistral（9 月）、Krafton Raon-1 mini（10 月）、Gemini 短信任务（11-17）：均早于范围或往期已有相关报道。
+ChatGPT 安卓版拆包发现手机操控功能、三星 S27「Vision」模式：未发布的爆料，不写。
+Meta Muse 智能体在英国上线、Muse 机器人挤爆英国餐厅订位（Guardian）：Meta 官方原文本次未找到，今日趣闻因此空缺。
+阿里千问 decision-model（11-25 上线）：面向企业判断与分类的专用模型，普通读者相关度低，且价格未写，不选。
+XPeng AI Day、Anthropic 否认训练 Claude 破坏用户工作、英国议会要求未删减 METR 报告、AI 与加密安全（Guardian）、陶哲轩谈 AI 数学、OpenAI 反诉苹果、Anthropic 股价、英伟达 Blackwell 现身中国机房：汽车与机器人发布未能打开原文、表态与政策法律资本类，不选。
+Kioxia 与英伟达 SSD 显存演示（11-26）：硬件演示，不选。
+
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；HTMLParser 标签检查与 1280/390 宽度截图检查通过后发布。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-11-29.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>
