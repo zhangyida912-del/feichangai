@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第14期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第14期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-11-30.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第14期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=5517017f"></head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-11-30.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main class="wrap page"><pre class="log"># 第14期核验记录
+
+核验日期：2026-11-30，Asia/Taipei。本期1条头条＋2条快讯，覆盖11月26日至29日的原始材料。周末英文日报多数停刊，11月29日当天可核的新模型、新产品很少；快讯只写2条、不写今日趣闻，不凑数。
+本次运行无人值守，部分网页因抓取权限未能打开（Superhuman AI、The Deep View、Ben's Bites、TLDR AI 首页，The Decoder、TechCrunch AI、The Verge AI、Simon Willison、MarkTechPost 首页，Hugging Face 的 OCRia-nano-1 模型卡与 LlamaIndex 官方博客，creati.ai 汇总页）。凡未能打开发布方原文的线索一律不写，例外在对应条目写明。
+
+## 头条依据
+各家日报最新一期的头条或第一条：
+- The Neuron：站点索引（llms.txt）最新为 11-28 Academy 专题推送；最近一期日报为 11-27「OpenAI claims matrix math's exact limit」，正文未能读到
+- The Rundown AI：首页「Latest Newsletters」第一条为「Neuralink's brain chip enters the big leagues」（未标日期）；其新闻栏 11-29 头条为 FCC 批准 SpaceX 最多 100 万颗 AI 卫星
+- Superhuman AI、The Deep View、Ben's Bites、TLDR AI：首页抓取权限被拒，未能读到最新一期
+各家可读到的头条互不相同，且都不符合本站范围（脑机接口、卫星数据中心监管、往期已写的 GPT-6.2 计费）。
+改选对开发者影响最直接、且有发布方原文可核的 Google Antigravity 第三方工具规则与周末封号风波：Android Headlines、flaviocopes、i10x、Wisevoter 均在 11-29 报道，aiweekly 11-29 汇总收录。
+
+## 01 Gemini 会员接第三方工具与封号（头条）
+出处：Google Antigravity 附加服务条款 https://antigravity.google/terms （第 6 条）；Antigravity 常见问题 https://antigravity.google/docs/faq （通过搜索结果中的 faq.md 地址读取）。两页均无更新日期。
+媒体补充：Android Headlines 11-29 https://www.androidheadlines.com/2026/11/using-gemini-subscriptions-in-third-party-coding-tools-can-get-your-entire-google-account-banned.html ；flaviocopes.com 11-29；i10x 11-29；FourWeekMBA（约 11-20）；VentureBeat 2026-02-23（今年 2 月 OpenClaw 用户被切断 Antigravity 访问）。
+状态「已上线」依据：条款与 FAQ 中的禁止规定现已生效；Google 对封号的处理与「12 月 2 日第一步」均未正式公布。
+原文核对要点：条款第 6 条——用第三方软件、工具或服务接入本服务（例：用 OpenClaw 接 Antigravity OAuth）属违约，可能导致暂停或终止 Antigravity 和／或 Gemini CLI 账号。FAQ——点名 Claude Code、OpenClaw、OpenCode；用第三方软件接入 Antigravity 违反服务条款、可能导致账号被暂停或终止；推荐在第三方编程智能体中使用 Gemini Enterprise 或 Google AI Studio API 密钥；agy -p 无头模式用于直接脚本与 CI，把 agy 包进第三方智能体或自动轮换账号在个人套餐中不支持。
+媒体转述部分（正文已标明）：开发者 11-28 起在 X 上称整个 Google 账号被停用；Android Headlines 称涉及 OpenCode、T3 Code，Gmail、云盘一并不可用；i10x 转述当事人称问题出在年龄（ID）验证环节，各来源对原因说法不一；Kilpatrick 11-29 在 X 回复「we are already on it and fixing rn」「we will fix」（媒体转述，X 原帖未打开）；Kilpatrick 11-20 回复「December 2nd we take the first step」（同上，FourWeekMBA 称内容未公布）。
+边界：T3 Code 是否违规各方说法相反（flaviocopes 称它调用官方 agy acp 应属允许），正文只写「等第三方编程工具」，不下结论；Varun Mohan 的表态只见于 i10x，不写；封号人数、恢复情况无官方数据，不写；「为什么重要」中的建议为本站基于条款原文的一般性建议。
+
+## 02 LlamaIndex OCRia-nano-1（快讯）
+出处：LiteParse 官方仓库 https://github.com/run-llama/liteparse （git clone，README 与提交记录；最近提交 2026-11-29「OCR: opt-in tiling…」，11-27 发布 v2.21.4）。LiteParse LICENSE：Apache 2.0。
+线索来源：aienews 11-29 汇总（MarkTechPost 11-28）、AlphaSignal、Arabian Post、Harel Asaf、Wisevoter 11-29。
+发布日期：三家媒体一致写 11-23；README 未写日期，正文注明「媒体报道」。
+状态「可下载」依据：README 写明 `lit models pull ocria-nano` 下载模型与 ONNX Runtime（60–75 MB，sha256 校验），模型卡在 Hugging Face。
+原文核对要点：8.1M 参数；文本行检测、文字路由、四个识别器（拉丁、CJK、从右到左、覆盖约 17 种文字的世界文字模型）和 LayoutNet 表格版面模型；全部经 ONNX Runtime 在 CPU 上运行；拉取后成为默认 OCR 后端，渲染 250 dpi。README 引用官方技术报告：ParseBench-2 59.2（Tesseract 默认 48.7、Indra 55.1、Marker 52.5），16 vCPU、每核一个进程吞吐 27.8 页/秒（Indra 29.6 更高，正文未称最快）。模型「单独授权」，与 LiteParse 许可分开。
+边界：模型卡与 LlamaIndex 博客未能打开，模型许可原文未核；正文只写「据媒体报道，大公司商用要另买授权」（AlphaSignal、Harel Asaf 称基于 Open RAIL-M 修改，年收入与融资均低于 200 万美元的组织可免费商用）。单页 426 ms 等数字只见于媒体，不写。
+
+## 03 DeepSeek FlashMLA 昇腾更新、DeepEP V2.6（快讯）
+出处：https://github.com/deepseek-ai/FlashMLA （git clone；提交 fd9badd，2026-11-26「Add Fused Kernel and head128 Support for Ascend, and Optimize the Ascend Sparse Kernels (#255)」；README 新闻栏 2026.11.26 条目）；https://github.com/deepseek-ai/DeepEP （提交 091d508，2026-11-27「DeepEP V2.6 (#841)」）。
+线索来源：aienews 11-29 汇总（MLQ.ai 05:03 UTC 条目）。
+状态「可下载」依据：开源代码库，可直接下载编译。
+原文核对要点：为华为昇腾 950 NPU 发布融合 norm+RoPE+attention+RoPE+cast 算子；优化昇腾稀疏 prefill 与 decoding 算子，最高 425 TFlops（98.5% 硬件峰值）与 372 TFlops（86.1%）；需 CANN 9.2.0 以上。DeepEP V2.6 新增 EPBuffer 扩缩、冗余专家映射等（正文只写「发了 V2.6」）。
+边界：MLQ.ai 原文未打开；FlashMLA 9 月 30 日已首发昇腾算子（往期未写），正文只写本次更新；性能为官方口径，未实测。
+
+## 今天可以试试
+本站自拟「服务条款使用前检查」提示词，与头条呼应。已检索 prompts.html（含常用精选），无「服务条款／用户协议」类提示词。cat 选「办事」。已提醒不能代替律师意见。
+
+## 好用工具
+1. Firecrawl Local：git clone https://github.com/firecrawl/firecrawl ，最近提交 2026-11-27。README：Local 版为单个程序，把网页转 Markdown、crawl、map；init 自动把它作为 MCP 服务器加入 Claude Code、Claude Desktop、Cursor、Windsurf、Gemini CLI、Codex，并先备份配置；MCP 服务器需 Node.js 22 以上；cargo install firecrawl-local；Keyless 每月 1000 次免费额度；许可「主体 AGPL-3.0，SDK 与部分 UI 为 MIT」；README 末尾提醒用户自行遵守网站规则、默认遵守 robots.txt。tools.html 中无 Firecrawl。
+2. ElevenLabs Scribe v3：官方博客 https://elevenlabs.io/blog/scribe-v3 ，2026-11-10 发布、11-14 更新。错词比 v2 少 27%（102 种语言），多人分辨误差低 12%；v3 Live 错误少 43%，新增说话人分辨与多语言切换模式；ElevenLabs 应用默认模型，API 改模型名为 scribe_v3／scribe_v3_live；支持零留存模式。博客未写价格，tag 写明以定价页为准。线索来源：The Rundown AI 首页 Trending Tools。
+看过没选：WebBrain（GPL-3.0，11-29 有更新，但带验证码破解、「无审查」模型等功能，不适合推荐给普通读者）；Wispr Flow Canto（9 月发布，不算新）；MAI-Image 2.7（预览版、价格未定）。
+
+## GitHub 精选：HKUDS/CLI-Anything
+git clone --depth 3 读取 README、LICENSE；最近提交 2026-09-22（Merge pull request #481），在 3 个月内。LICENSE：Apache License 2.0。维护者：HKUDS 组织主页（HKUDS/.github profile）写明为香港大学 Data Intelligence Lab。README 要点：把软件变成智能体可调用的命令行；CLI-Hub 用 pip install cli-anything-hub 安装，cli-hub list/search/info/install/launch；已有 GIMP、Blender、LibreOffice 等 harness；提醒部分 CLI 需另装原软件；提供 Claude Code 插件与 skills。README 未写停止维护或仅限企业版。线索来源：aitoolly 11-29 开源趋势栏。repos.html 中无此项目。
+看过没选：firecrawl/firecrawl（放进好用工具）；webbrain-one/webbrain（理由同上）；openvinotoolkit/openvino（偏底层推理框架，普通读者用不上）。
+
+## 今日论文
+Hugging Face 每日论文接口 https://huggingface.co/api/papers （最新日期 2026-11-25；DRBench Pro 25 赞）。点赞更高的 Sage-Med（医疗，83）、MoLT（模型架构，76）、视频编辑（47）对普通读者较远，上期已写 2611.34813。DRBench Pro：浙江大学；24 个领域、144 个案例、44,102 条细则；评测 16 个深度研究智能体，最好 57.04% 总体覆盖；细则判断与人工标注高度一致。正文写明「据作者」。
+
+## AI小词典：API 密钥
+glossary.html 已有「API」「Token 价格」，无「API 密钥」。例子对应头条中 FAQ 推荐的 AI Studio API 密钥。
+
+## 模型榜单
+https://www.artificialanalysis.ai/models （Intelligence Index v5.0.2，页面无日期）：可读文字中前列为 Claude Fable 5.2（Max）65、Claude Fable 5.2（Xhigh）62、GPT-6.2 Astra（Max）62、Claude Fable 5.2（High）62、GPT-6.2 Astra（Xhigh）62；开放权重最高 Kimi K3.1 Pro 47。第 3～6 个不同模型与每题成本为图表渲染、未能读到，沿用 11-29 查看值并在 note 写明。/leaderboards/models 地址本次未直接打开。
+
+## 价格表
+本期无主流模型 API 新价格或调价，data/prices.json 未改。Gemini 4 Carbon 价格核对按计划从 2026-12-01 起进行，本期不动。
+
+## 未采用的线索
+Azure AI Gateway 正式版（免费额度、2027 年起计费）：微软消息中心 11-17 已发布，早于范围。
+Google MaxText 0.2.4 长上下文训练、Antigravity CLI 自定义智能体额度消耗约 4 倍（GitHub issue）：偏底层或单个 issue，普通读者相关度低。
+Hirundo 称 Perplexity、Cloudflare 决策模型对中国话题过度拒答：第三方审计，未核原始数据，不写。
+Sage-Med-Preview 医疗多模态模型（上海 AI 实验室）：医疗模型，只有论文与预览仓库，本期不选。
+China Telecom 用昇腾训练开放权重模型（SCMP）、Reuters 称 GLM-5.5 与 Kimi K4 推迟：原文未能打开或属未经官方证实的行业报道，不写。
+DeepSeek 智能体日志默认上传争议（MLQ.ai）：DeepSeek 官方原文未找到，不写。
+Anthropic 否认训练 Claude 破坏工作、OpenAI 反诉苹果、Musk 称 Google 想租更多 SpaceX 算力、FCC 批准 SpaceX 卫星、Neuralink、三星人形机器人、Meta Muse 占 AI 代购订单 53%（Forter 数据）、Stripe 黑五代理消费：表态、法律、硬件或第三方统计，不选。
+Reflection AI Beam（10 月发布）、DeepSeekMath-V2（旧发布）、MAI-Image 2.7、Wispr Flow Canto：早于范围。
+今日趣闻：未找到能回到发布方原文核对的轻松新闻，空缺。
+
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；HTMLParser 标签检查与 1280/390 宽度截图检查通过后发布。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-11-30.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>

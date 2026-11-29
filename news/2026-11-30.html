@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拿Gemini会员接第三方工具，小心被封号 · 非常AI第14期</title>
+<meta name="description" content="非常AI第14期：Google 的 Antigravity 条款写明，用第三方软件接入属于违约，周末多名开发者说整个 Google 账号被停用，Google 方面称正在修复；外加 LlamaIndex 只有 810 万参数、CPU 就能跑的文字识别模型 OCRia-nano-1，DeepSeek 给华为昇腾芯片更新注意力算子，以及看懂服务条款的提示词、两个工具、港大开源的 CLI-Anything、一篇「深度研究智能体只答全了 57%」的论文、AI小词典和模型榜单。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="拿Gemini会员接第三方工具，小心被封号 · 非常AI第14期"><meta property="og:description" content="非常AI第14期：Google 的 Antigravity 条款写明，用第三方软件接入属于违约，周末多名开发者说整个 Google 账号被停用，Google 方面称正在修复；外加 LlamaIndex 只有 810 万参数、CPU 就能跑的文字识别模型 OCRia-nano-1，DeepSeek 给华为昇腾芯片更新注意力算子，以及看懂服务条款的提示词、两个工具、港大开源的 CLI-Anything、一篇「深度研究智能体只答全了 57%」的论文、AI小词典和模型榜单。">
+<meta property="og:url" content="https://feichangai.vip/news/2026-11-30.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="拿Gemini会员接第三方工具，小心被封号 · 非常AI第14期">
+<meta name="twitter:description" content="非常AI第14期：Google 的 Antigravity 条款写明，用第三方软件接入属于违约，周末多名开发者说整个 Google 账号被停用，Google 方面称正在修复；外加 LlamaIndex 只有 810 万参数、CPU 就能跑的文字识别模型 OCRia-nano-1，DeepSeek 给华为昇腾芯片更新注意力算子，以及看懂服务条款的提示词、两个工具、港大开源的 CLI-Anything、一篇「深度研究智能体只答全了 57%」的论文、AI小词典和模型榜单。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=5517017f"></head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="../index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="../index.html">首页</a><a href="../news/2026-11-30.html" aria-current="page">今日简报</a><a href="../library.html">资料库</a><a href="../archive.html">存档</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <span class="badge">第14期 <b>11月30日 星期一</b> · 6分钟读完</span>
+  <h1>拿Gemini会员接第三方工具，小心被封号</h1>
+  <p class="hello">早上好 👋 今天 6 分钟带你看完：把 Gemini 会员接到 OpenCode 这类第三方编程工具里，可能连 Google 账号都被停用；LlamaIndex 放出一个 CPU 就能跑的超小文字识别模型；DeepSeek 又给华为昇腾芯片优化了一批底层代码。后面还有一个帮你看懂服务条款的提示词、两个工具、港大开源的 CLI-Anything 和一篇关于「深度研究」智能体的论文。</p>
+</section>
+
+
+
+<nav class="card toc" aria-label="本期目录"><h2><span class="em" aria-hidden="true">📌</span>今天看什么</h2><ol><li><a href="#item-01">拿Gemini会员接第三方工具，小心被封号</a></li><li><a href="#item-02">810万参数的文字识别模型，CPU就能跑</a></li><li><a href="#item-03">DeepSeek给昇腾芯片又调快了算子</a></li></ol><p class="more">外加今天可以试试、好用工具、GitHub 精选、今日论文、AI小词典和模型榜单 👇</p></nav>
+
+<article class="card lead" id="item-01">
+  <div class="sec-title"><span class="em" aria-hidden="true">🔥</span>今日头条 <span class="st" style="background:#e3f6ee;color:#0f8a63">已上线</span></div>
+  <h2>拿Gemini会员接第三方工具，小心被封号</h2>
+  <div class="tldr">Google 编程工具 Antigravity 的附加条款写明：用第三方软件、工具或服务接入 Antigravity 属于违约，可能被暂停或终止 Antigravity 和 Gemini CLI 账号。上周末，多名开发者在社交媒体上说自己整个 Google 账号被停用（媒体报道，具体原因说法不一）；Google 的 Logan Kilpatrick 回应说正在修复。</div>
+  <p>先说规则：Antigravity 是 Google 的 AI 编程工具，个人可以用免费版或 Google AI Pro／Ultra 会员登录。它的常见问题页点名，用 Claude Code、OpenClaw、OpenCode 这类第三方软件拿 Antigravity 的登录去用模型，就是违反服务条款；把官方命令行 agy 的「无头模式」（不打开界面、由脚本调用）包进第三方编程智能体，或者自动轮换多个账号，在个人套餐里都「不支持」。Google 给的正路是：想在第三方智能体里用 Gemini，改用 Gemini Enterprise 或 Google AI Studio 的 API 密钥（见今日小词典），也就是按用量付费。</p><p>再说这次的风波：据 Android Headlines 等媒体 11 月 28 日至 29 日报道，有开发者把付费的 Gemini 会员接到 OpenCode、T3 Code 等第三方编程工具后，收到的不只是 AI 功能被停，而是整个 Google 账号被停用，Gmail、云盘一起用不了。也有媒体转述当事人的说法，称问题出在年龄验证环节。据媒体转述，Kilpatrick 在 X 上回应「已经在修」「会修好」；Google 至今没有发布正式说明。类似的大规模停用今年 2 月也出现过，当时针对的是 OpenClaw 用户。</p><p>要注意的地方：条款原文说的后果是暂停或终止「Antigravity 和／或 Gemini CLI 账号」，并没写会停用整个 Google 账号，这次的连带停用到底是规则本意还是误伤，官方还没说清。另外，Kilpatrick 11 月 20 日曾在 X 上说「12 月 2 日迈出第一步」，被外界解读为可能放宽第三方工具的使用，但具体内容 Google 没公布，本站只能等官方消息。</p>
+  <div class="why"><b>💡 为什么重要</b>对普通用户：如果你的 Google 账号里有重要的邮件、照片和文件，别拿它去试第三方「破解」或「转接」工具，个人会员只在 Google 自家的应用里用最稳妥。对开发者：在 OpenCode、Claude Code 这类工具里想用 Gemini 模型，就走 AI Studio 或企业版的 API 密钥，按量付费；别用主力 Google 账号的会员登录去「省钱」，也别写脚本轮换账号。12 月 2 日 Google 可能有新动作，到时以官方条款为准。</div>
+  <div class="facts"><div class="fact"><span>违规后果（条款原文）</span><b>暂停或终止 Antigravity／Gemini CLI 账号</b></div><div class="fact"><span>FAQ 点名的第三方工具</span><b>Claude Code、OpenClaw、OpenCode</b></div><div class="fact"><span>官方推荐的正路</span><b class="hot">Gemini Enterprise 或 AI Studio API 密钥</b></div><div class="fact"><span>Google 预告</span><b>12 月 2 日「第一步」，内容未公布</b></div></div>
+  <div class="src"><span class="chip">Antigravity条款与FAQ原文已核读；封号经过与Kilpatrick回应为媒体转述</span><br>来源日期：2026-11-28～29（媒体报道）<br><a href="https://antigravity.google/terms" target="_blank" rel="noopener">Google Antigravity 附加服务条款（第 6 条） ↗</a><br><a href="https://antigravity.google/docs/faq" target="_blank" rel="noopener">Antigravity 常见问题（第三方软件、无头模式） ↗</a><br><a href="https://www.androidheadlines.com/2026/11/using-gemini-subscriptions-in-third-party-coding-tools-can-get-your-entire-google-account-banned.html" target="_blank" rel="noopener">Android Headlines 报道（英文） ↗</a></div>
+</article>
+
+<section class="card" id="flash">
+  <div class="sec-title"><span class="em" aria-hidden="true">⚡</span>快讯</div>
+  <ul class="flash-list"><li id="item-02"><h3><span class="em" aria-hidden="true">📄</span><span>810万参数的文字识别模型，CPU就能跑 <span class="st" style="background:#efeaff;color:#5b3fe0">可下载</span></span></h3><p>LlamaIndex 给自家开源 PDF 解析工具 LiteParse 配了一套自研 OCR（把图片里的字认出来）模型 OCRia-nano-1：一共只有 810 万参数，能认拉丁字母、中日韩文字、阿拉伯和希伯来文以及另外约 17 种文字，还带一个识别表格和版面的小模型，不用显卡，装好后一条命令就能把扫描件转成 Markdown。官方报告里 ParseBench-2 得 59.2 分，比默认的 Tesseract（48.7 分）高；16 核 CPU 上每秒约 28 页（官方口径，未实测）。LiteParse 本身是 Apache 2.0 许可，模型单独授权：本站没能打开模型卡核对许可，据媒体报道，大公司商用要另买授权。</p><div class="src"><span class="chip">LiteParse GitHub README已核读；Hugging Face模型卡与官方博客未能打开，模型许可未核</span>来源日期：2026-11-23（媒体报道）；LiteParse 11-29 仍在更新 · <a href="https://github.com/run-llama/liteparse" target="_blank" rel="noopener">原文 ↗</a></div></li><li id="item-03"><h3><span class="em" aria-hidden="true">🇨🇳</span><span>DeepSeek给昇腾芯片又调快了算子 <span class="st" style="background:#efeaff;color:#5b3fe0">可下载</span></span></h3><p>DeepSeek 11 月 26 日更新开源的 FlashMLA（给 DeepSeek 模型做推理加速的注意力算子库，算子就是底层的计算小程序）：给华为昇腾 950 芯片补上「融合算子」，把好几步计算合成一步；还把原有的稀疏注意力算子调快，读入阶段最高约 425 TFlops、达到硬件峰值的 98.5%，生成阶段约 372 TFlops（官方口径，未实测）。第二天，它的另一个开源通信库 DeepEP 也发了 V2.6。这对普通用户没有直接变化，但说明 DeepSeek 在持续把自家模型往国产芯片上搬。</p><div class="src"><span class="chip">GitHub README与提交记录已核读（git clone）</span>来源日期：2026-11-26 · <a href="https://github.com/deepseek-ai/FlashMLA" target="_blank" rel="noopener">原文 ↗</a></div></li></ul>
+</section>
+
+<section class="card try" id="try">
+  <div class="sec-title"><span class="em" aria-hidden="true">🧪</span>今天可以试试</div>
+  <h3>用之前，让AI帮你看懂服务条款</h3>
+  <p>很多 AI 会员、软件和网站都有「不许这么用」的条款，比如不能共享账号、不能接第三方工具、不能商用。准备换个用法之前，把对方的服务条款或常见问题页复制下来，发给常用的 AI，配上下面这段话。</p>
+  <div class="prompt" id="prompt-text">下面是某个产品的服务条款（或常见问题）原文，我打算这样使用它：（写清你的用法，比如「把会员账号接到某个第三方工具里」「和家人共用一个账号」「把生成的内容用在公司宣传上」）。请帮我做一次使用前检查。规则：
+1. 先用三五句大白话概括条款里和我的用法有关的规定；
+2. 逐条判断我的用法：明确允许／明确禁止／没写清楚，每条都引用原文里的对应句子；
+3. 说明违反后可能的后果（停用功能、封账号、收费、追责等），原文没写的标「原文没说」；
+4. 如果被禁止，列出条款里提到的正规替代办法（比如付费接口、企业版）；
+5. 不要猜测原文以外的内容，最后提醒我哪些地方最好去问官方客服。
+条款原文如下：
+（粘贴条款或常见问题）</div>
+  <button class="copy-btn" data-copy="#prompt-text">复制提示词</button>
+  <p class="tip">💡 条款经常更新，以官网最新版本为准；AI 的解读不能代替律师意见，涉及合同、钱和重要账号的事，拿不准就去问官方或专业人士。</p>
+</section>
+
+<section class="card" id="tools"><div class="sec-title"><span class="em" aria-hidden="true">🧰</span>好用工具</div><ul class="tools-list"><li><h4>Firecrawl Local</h4><p>给想让 AI 读网页的开发者：开源网页抓取工具 Firecrawl 的本地版，在自己电脑上跑一个程序，就能把网页转成干净的 Markdown、整站抓取或列出全站链接；运行 init 后会自动把它作为 MCP 服务器加进 Claude Code、Cursor、Codex 等工具，抓网页这几项在本机完成，其他功能走付费云端。仓库 11 月 27 日刚有更新。</p><p class="tag">开源，主体 AGPL-3.0、SDK 为 MIT；本地版免费，云端版每月 1000 次免费额度、超出付费；本地版需要 Rust 编译，MCP 服务器需要 Node.js 22 以上；国内能否直接用官网没写；README 提醒抓取时要遵守网站规则 · <a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">官网 ↗</a></p></li><li><h4>ElevenLabs Scribe v3</h4><p>给要做会议纪要、视频字幕、采访整理的人：ElevenLabs 的新一代语音转文字模型，支持 102 种语言，官方说错字比上一代少 27%，多人对话时分清谁在说话也更准；实时版新增多语言模式，一句话里换语言也能跟上。可以在 ElevenLabs 应用里直接用（已是默认模型），也能通过 API 调用。</p><p class="tag">付费为主，具体价格看官网定价页（发布博客没写）；网页和 API；支持零留存模式；国内能否直接用官网没写 · <a href="https://elevenlabs.io/blog/scribe-v3" target="_blank" rel="noopener">官网 ↗</a></p></li></ul></section>
+
+<section class="card repo" id="repo"><div class="sec-title"><span class="em" aria-hidden="true">🐙</span>GitHub 精选</div><h3>HKUDS/CLI-Anything <span class="kind">工具</span></h3><p>香港大学数据智能实验室（HKUDS）的开源项目，目标是把 GIMP、Blender、LibreOffice 这类原本给人点鼠标用的软件，包装成 AI 智能体能直接调用的命令行（CLI，用打字下命令来操作软件）。它有一个「CLI-Hub」软件仓库，社区已经做好了不少现成的命令行工具，一条命令就能装；也提供一套技能（Skill）和插件，让 Claude Code 等智能体自己生成新的命令行包装。</p><p class="tip"><b>适合谁：</b>想让 AI 帮忙操作桌面软件（修图、做 3D、转文档）的开发者和折腾型用户；普通用户建议先从现成的 CLI-Hub 工具试起。</p><div class="prompt" id="repo-how">pip install cli-anything-hub</div><button class="copy-btn" data-copy="#repo-how">复制安装命令</button><div class="repo-meta"><span>📄 Apache 2.0</span><span>🕒 最近更新 2026-09-22</span><span>👤 香港大学数据智能实验室（GitHub 组织 HKUDS）</span></div><p class="tip">⚠️ 装上的命令行工具会在你电脑上运行，并能读写文件、操作对应软件；README 提醒有的工具还要另装 GIMP、Blender 等原软件。交给 AI 智能体用时，最好限定工作目录、关键操作让它先停下来问你；仓库里的工具多由社区贡献，安装前先用 cli-hub info 看清它要做什么。</p><div class="src"><a href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></section>
+
+<section class="card paper" id="paper">
+  <div class="sec-title"><span class="em" aria-hidden="true">📄</span>今日论文</div>
+  <h3>深度研究AI，平均只答全了一半多</h3>
+  <p>现在不少 AI 都有「深度研究」功能：自己上网查一堆资料，写成长篇报告。浙江大学的团队想知道这些报告到底覆盖了多少该知道的知识，就从维基百科整理出 24 个领域的「知识树」，出了 144 道题，配上 4 万多条打分细则。据作者，他们测了 16 个深度研究智能体，表现最好的也只覆盖了 57.04% 的要点；用这套细则自动打分，和人工判断的结果很接近。换句话说，AI 写的研究报告看着长，漏掉的东西可能不少，重要的事还得自己核对。</p>
+  <p class="pname">DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents（2026-11-25）</p>
+  <div class="src"><a href="https://huggingface.co/papers/2611.34852" target="_blank" rel="noopener">论文页面 ↗</a></div>
+</section>
+
+<section class="card word" id="word"><div class="sec-title"><span class="em" aria-hidden="true">📖</span>AI小词典</div><h3><span class="term">API 密钥</span>按用量计费的「门禁卡」</h3><p>API 密钥（API key）是一串很长的字符，程序拿着它去调用 AI 模型，平台靠它认出是谁在用、记多少账。它和你登录网页用的会员账号是两套东西：会员是包月给人用的，API 密钥通常按用量付费，专门给程序和第三方工具用。密钥相当于钱包钥匙，泄露了别人就能花你的钱，要妥善保管，不用了及时作废。</p><p class="tip">举个例子：今天头条里，Google 不让个人会员接第三方编程工具，给的正路就是改用 Google AI Studio 或企业版的 API 密钥。</p></section>
+
+<section class="card" id="board">
+  <div class="sec-title"><span class="em" aria-hidden="true">🏆</span>AI智能排行榜 · 前6名</div>
+  <table><thead><tr><th>#</th><th>模型</th><th class="num">得分</th><th class="num">每题成本</th></tr></thead><tbody><tr><td class="rk">1</td><td>Claude Fable 5.2（Max）</td><td class="num">65</td><td class="num">$26.54</td></tr><tr><td class="rk">2</td><td>GPT-6.2 Astra（Max）</td><td class="num">62</td><td class="num">$4.00</td></tr><tr><td class="rk">3</td><td>Gemini 4 Neon（Xhigh）</td><td class="num">62</td><td class="num">$6.44</td></tr><tr><td class="rk">4</td><td>Gemini 4 Carbon（High）</td><td class="num">60</td><td class="num">$7.76</td></tr><tr><td class="rk">5</td><td>Claude Opus 5.5（Max）</td><td class="num">59</td><td class="num">$10.04</td></tr><tr><td class="rk">6</td><td>GPT-6.2 Sol（Max）</td><td class="num">57</td><td class="num">$1.01</td></tr></tbody></table>
+  <p class="note">第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费。今天的页面文字只核到前两名（Claude Fable 5.2 Max 65 分、GPT-6.2 Astra Max 62 分），和上期一致；第 3～6 名和每题成本是图表渲染的，本次没读到，沿用 11 月 29 日查看的数据。国内最高仍是月之暗面的 Kimi K3.1 Pro（47 分）。11月30日查看。 <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">完整榜单 ↗</a></p>
+</section>
+
+<div class="end"><p class="bye">今天就到这儿，明天见 👋</p>
+<p>觉得有用，就转发给一个也在关注 AI 的朋友 🙌</p>
+<p>每条都核对过官方原文。<a href="../verification-2026-11-30.html">本期核验记录</a> · <a href="../archive.html">往期存档</a></p></div>
+</main>
+<footer><div class="wrap">
+  <nav><a href="../index.html">首页</a><a href="../news/2026-11-30.html">今日简报</a><a href="../library.html">资料库</a><a href="../prompts.html">提示词库</a><a href="../topics.html">新闻搜索</a><a href="../archive.html">存档</a><a href="../about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+<script>
+document.querySelectorAll('.copy-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.querySelector(b.dataset.copy).innerText;
+    var done=function(){var o=b.textContent;b.textContent='已复制 ✓';setTimeout(function(){b.textContent=o},1600)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
+  });
+});
+</script>
+</body></html>
