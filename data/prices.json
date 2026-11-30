@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-26",
+  "checked": "2026-12-01",
   "note": "API 标准价，每百万 token。各家计价口径不同（缓存、分档、高峰低谷），以官方页面为准。",
   "rows": [
     {
@@ -72,12 +72,12 @@
       "vendor": "Google",
       "model": "Gemini 4 Carbon",
       "id": "",
-      "input": 2.0,
-      "cached": null,
-      "output": 10.0,
+      "input": 4.0,
+      "cached": 0.2,
+      "output": 20.0,
       "cur": "USD",
-      "note": "介绍价到 11 月 30 日，12 月 1 日起 $4／$20",
-      "src": "https://feichangai.vip/news/2026-11-12.html"
+      "note": "Vertex AI 全球端点标准价；非全球端点 $4.40／$22",
+      "src": "https://cloud.google.com/vertex-ai/generative-ai/pricing"
     },
     {
       "vendor": "Google",

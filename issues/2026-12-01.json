@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-01",
+  "weekday": "星期二",
+  "issue": 15,
+  "minutes": 6,
+  "title": "Anthropic下一代模型推迟至少六周",
+  "description": "非常AI第15期：Anthropic CEO 发文说，下一个模型的预训练从 11 月推到明年 1 月，至少晚六周，100 多名员工转去做安全；外加 Gemini 4 Carbon 今天起 API 价格翻倍、IBM 开源 Granite Docling V2 文档转换模型、Ai2 放出 Olmicro 小模型全套训练过程、亚马逊预告 AI 版文档表格幻灯片，以及拍表格转电子表格的提示词、三个工具、Google Labs 的 Stitch 设计技能包、一篇让机器人「先证明再动手」的论文、AI小词典和模型榜单。",
+  "hello": "早上好 👋 今天 6 分钟带你看完：Anthropic 主动把下一代模型的训练往后推了至少六周，还给美国国会开了一张「AI 立法清单」；用 Gemini 4 Carbon API 的开发者注意，介绍价昨天到期，今天起价格翻倍；IBM 和 Ai2 各放出一批能下载的小模型。后面还有一个把纸质表格变成电子表格的提示词、三个工具、Google Labs 的 Stitch 设计技能包和一篇机器人论文。",
+  "lead": {
+    "id": "item-01",
+    "title": "Anthropic下一代模型推迟至少六周",
+    "tldr": "Anthropic CEO Dario Amodei 发表长文《We Must Pace the Frontier》第二篇：下一个模型的预训练（见今日小词典）从 11 月推迟到明年 1 月，至少晚六周，理由是要先把模型权重的安全防护和对齐（让 AI 按人的意图行事）做得更好；到 1 月还不满意就继续推。文章同时呼吁美国立法，给最前沿的 AI 设五道「关卡」。",
+    "paras": [
+      "先说对用户有没有影响：文章没有提到现有的 Claude 模型、App 或 API 有任何变化，推迟的是「下一个」还没开始训练的模型，名字也没公布。文章强调，这次推迟不是因为出了安全事故，规模较小的内部研发也没有停。不过文章也提到，Anthropic 最近已经暂缓公开发布新的前沿模型、推迟了部分模型上线，要等识别滥用的分类器（自动拦截危险请求的过滤模型）改进之后再说。",
+      "再说具体怎么做：据文章，最近几个月已经有几十名做强化学习、预训练和推理的技术人员调去做对齐、安全和监控，现在还要再调 100 多人，而且「没有期限」。文章说 Anthropic 用 AI 在自家内部系统里找出并修好了 1.8 万多个安全漏洞，并称这反映的是整个行业用 AI 找漏洞的普遍情况，不代表它过去特别不安全。另外它自愿试行一条规矩：每训练出一个领先的新模型，头 14 天不拿它去研究「怎么让下一个模型更强」，安全研究除外。",
+      "立法建议是这篇文章的另一半：前沿模型要做风险评估、出严重事故要公开；由政府或有资质的第三方强制测试和审计，必要时可以叫停发布；让评估人员常驻 AI 公司；新模型训练出来后先等 60～90 天，再用它改进下一代，防止 AI 自己加速升级失控；能力到了某个门槛、安全措施没跟上的模型，不许训练或部署。这些都还只是 Anthropic 的提议，要变成法律得看美国国会。"
+    ],
+    "why": "对普通用户：眼下用的 Claude 不受影响，但这意味着 Anthropic 下一代更强的模型来得会比原计划晚，至少要等到明年 1 月以后才开始训练。对开发者：别把产品路线押在 Anthropic「年底前出新模型」上；同时留意这家公司在安全上的投入变多，新模型上线前的测试和限制可能会更严。至于立法，目前只是一家公司的主张，其他公司和政府怎么回应还不知道。",
+    "facts": [
+      ["预训练推迟", "从 11 月推到明年 1 月，至少六周", true],
+      ["转去做安全的人员", "再调 100 多人（此前已调几十人）", false],
+      ["内部修复的安全漏洞", "1.8 万多个（官方口径）", false],
+      ["自愿规矩", "新模型头 14 天不用于提升下一代能力", false]
+    ],
+    "chip": "Dario Amodei 原文已核读；文章只标「2026 年 11 月」，多家媒体 11 月 30 日报道",
+    "date": "2026-11-30（媒体报道日）",
+    "links": [
+      ["Dario Amodei：We Must Pace the Frontier, Part 2（英文原文）", "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"]
+    ],
+    "status": "观点",
+    "tags": ["Anthropic"]
+  },
+  "flash": [
+    {
+      "id": "item-02",
+      "emoji": "💸",
+      "title": "Gemini 4 Carbon今天起API价格翻倍",
+      "text": "Gemini 4 Carbon 的介绍价 11 月 30 日到期。Google Cloud 的 Vertex AI 定价页写明，从 12 月 1 日起，全球端点标准价变成每百万 token 输入 4 美元、输出 20 美元，缓存读取 0.2 美元，都是原来的两倍；批量调用和优先调用也一起翻倍。正在用它跑批量任务的开发者，记得重新算一下预算。",
+      "chip": "Vertex AI 官方定价页已核读；Google AI Studio 定价页本次没能打开",
+      "date": "2026-12-01 生效",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "status": "已上线",
+      "tags": ["Google"]
+    },
+    {
+      "id": "item-03",
+      "emoji": "📑",
+      "title": "IBM开源Granite Docling V2，扫描件秒变结构化",
+      "text": "IBM 放出两款新的文档转换模型 Granite Docling V2，分 5 亿和 20 亿参数两个版本，Apache 2.0 许可、可以下载。它看一眼整页图片，就能把标题、列表、带完整格子的表格、公式、代码和图片说明按阅读顺序整理出来，再转成 Markdown、HTML 或 JSON。IBM 称在 9 个测试集、1.6 万多页上，两个版本都比测过的其他转换模型准，20 亿版在一块 H100 显卡上每秒约 3.8 页（官方口径，未实测）。开源文档工具 Docling 11 月 30 日的新版已内置这两个模型。",
+      "chip": "IBM Research 官方博客、Docling v2.155.0 发布页与源码已核读",
+      "date": "2026-11-30",
+      "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+      "status": "可下载",
+      "tags": ["开源"]
+    },
+    {
+      "id": "item-04",
+      "emoji": "🔬",
+      "title": "Ai2公开Olmicro小模型的全部训练过程",
+      "text": "非营利 AI 研究机构 Ai2 发布 Olmicro：5 个从 2.75 亿到 27 亿参数的基础模型（还没经过对话调教的「毛坯」模型），能读约 6.5 万 token 的长文。它把训练数据、代码、评测结果和 1707 个训练中途存档（检查点）全部公开，方便研究者看清模型是怎么一步步学会东西的。Ai2 称 27 亿版的综合得分和 SmolLM3 3B 基本持平，长文本占用的内存只有同尺寸纯注意力模型的约五分之一（官方口径，未实测）。训练代码是 Apache 2.0；模型权重的许可本站没能在模型卡上核到。",
+      "chip": "Hugging Face 官方博客已核读；GitHub 代码仓库 git clone 核对（LICENSE、11-30 提交）",
+      "date": "2026-11-30",
+      "url": "https://huggingface.co/blog/allenai/olmicro",
+      "status": "可下载",
+      "tags": ["开源"]
+    },
+    {
+      "id": "item-05",
+      "emoji": "📊",
+      "title": "亚马逊预告AI版文档、表格和幻灯片",
+      "text": "AWS 在 re:Invent 大会开幕当天宣布，旗下 AI 办公平台 AWS Quick 将推出 Quick Docs、Quick Sheets 和 Quick Slides：人和 AI 智能体可以在同一份文件里一起改，AI 的修改会留痕。Quick Sheets 支持 500 多个表格函数和数据透视表，还能直连亚马逊云上的数据库。Docs 12 月开始预览，Sheets 和 Slides 要到明年 1 月预览，面向的是企业客户，价格和开放地区官方没写。",
+      "chip": "Amazon 官方新闻稿已核读",
+      "date": "2026-11-30",
+      "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+      "status": "仅预告",
+      "tags": ["智能体"]
+    }
+  ],
+  "try": {
+    "title": "拍下纸质表格，让AI转成电子表格",
+    "intro": "手边有张纸质报名表、对账单、课程表或者打印出来的价目表，想把它变成能编辑、能排序的电子表格？拍一张清楚的照片，发给支持看图的 AI（豆包、Kimi、ChatGPT、Gemini 等都行），配上下面这段话。",
+    "prompt": "我上传的是一张表格的照片。请帮我把它整理成电子表格。规则：\n1. 先告诉我这张表一共有几行几列、表头是什么；\n2. 用 Markdown 表格完整列出内容，保持原来的行列顺序，合并单元格就在每一行重复填写；\n3. 看不清或拿不准的字，用【？】标出来，不要猜；\n4. 数字和日期保持原样，不要自己换算或四舍五入；\n5. 最后再给一份用逗号分隔的 CSV 版本，方便我直接粘贴进 Excel 或 WPS；\n6. 如果表里有合计行，帮我核对一下合计是否等于各项相加，对不上就提醒我。",
+    "tip": "照片尽量正对、光线均匀、不要反光；表很长就分几张拍。AI 认字会出错，尤其是手写数字，涉及钱、成绩、证件信息的表，一定要逐项对照原件核对，身份证号、银行卡号这类敏感信息最好先遮住再上传。",
+    "cat": "办事"
+  },
+  "tools": [
+    {
+      "name": "Docling",
+      "desc": "给要批量处理 PDF、Word、PPT、扫描件的人和开发者：IBM 发起、现由 Linux 基金会旗下 LF AI & Data 托管的开源文档转换工具，能把各种文档转成 Markdown 或 JSON，认表格、公式和阅读顺序，可以完全在本机运行；11 月 30 日的新版加入了 Granite Docling V2 模型，也提供 MCP 服务器，方便接进 AI 智能体。",
+      "tag": "开源免费，代码 MIT 许可（所用模型各有许可）；pip install docling 安装，需要 Python；可在本机离线运行；国内能否直接下载模型官网没写",
+      "url": "https://github.com/docling-project/docling",
+      "cat": "办公"
+    },
+    {
+      "name": "HeyGen Avatar 6",
+      "desc": "给做讲解视频、课程、产品介绍的人：HeyGen 的新一代数字人视频模型，一张照片加一段文字或录音，就能生成会说话、带手势的真人风格视频，还能在稿子里指定某个词做什么手势、让两个数字人同框对话；改稿时只重新生成改动的那几个词。用别人形象做数字人，需要本人对着镜头录同意声明。",
+      "tag": "付费为主，第一个视频免费、无需绑卡，之后按积分计费，官网写套餐每月 29 美元起；网页版和 API；国内能否直接用官网没写",
+      "url": "https://www.heygen.com/models/heygen-avatar-6",
+      "cat": "视频"
+    },
+    {
+      "name": "AutoClip",
+      "desc": "给做播客、访谈、直播回放的创作者：把长视频或直播自动剪成适合发短视频平台的竖屏片段，带字幕、封面和标题，剪辑和渲染都在自己电脑上完成。可以填自己的 AI 接口密钥（README 写了阿里云百炼的配置方法），也能用 Ollama 等本地模型完全离线跑；仓库 11 月 30 日刚更新。",
+      "tag": "开源免费，MIT 许可；Apple 芯片的 Mac 和 Windows 10/11 有安装包；用云端 AI 要按服务商价格自付；README 写了阿里云百炼接入，国内可用；README 里有赞助商和推广链接，按需选择",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "cat": "视频"
+    }
+  ],
+  "repo": {
+    "name": "google-labs-code/stitch-skills",
+    "kind": "Skill",
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "desc": "Google Labs 给自家 AI 设计工具 Stitch 做的一套技能包（Skill，一份告诉 AI 智能体怎么做某类事的说明书加脚本）。装上后，Claude Code、Codex、Gemini CLI、Cursor 等编程智能体可以直接在 Stitch 里生成和修改界面设计、把现有前端代码反向变成设计稿、从代码里提取设计规范，再把设计稿转成 React 或 React Native 代码。一共分设计、构建、工具三个插件，16 个技能。",
+    "who": "用 AI 编程工具做网页和 App 的开发者、想快速出界面原型的产品经理；需要先会配置 MCP 服务器。",
+    "how": "npx skills add google-labs-code/stitch-skills",
+    "license": "Apache 2.0",
+    "updated": "2026-11-29",
+    "maintainer": "Google Labs（GitHub 组织 google-labs-code）；README 注明「不是 Google 官方支持的产品」",
+    "safety": "技能需要先配好 Stitch 的 MCP 服务器和账号凭据才能用；部分技能带脚本，会读取你的项目源码、在本机运行命令、把文件上传到 Stitch。建议只在测试项目里先试，别让它碰含密钥的文件。README 说明该项目不在 Google 开源漏洞奖励计划范围内。"
+  },
+  "paper": {
+    "title": "让机器人先「证明」动作可行，再动手",
+    "text": "现在的机器人大模型通常是直接给出一个动作，对不对要真做了才知道，搞砸了可能打翻东西。南洋理工大学 S-Lab 的团队换了个顺序：先让 AI 用数学证明语言 Lean 4 写清楚「哪些动作是合格的」（目标、物理规律、机械臂能力都写成约束），再从里面挑一个，检查通过后才让机器人执行。据作者，这套 LEAP 方法不用训练专门的动作模型，在 RoboCasa365 测试里成功率约 90%，在真实机器人放球入碗任务里 15 次成功 13 次。作者也说得很清楚：检查只覆盖写进去的规则，物理规律写错了，计划照样会错。",
+    "name": "LEAP: Lean as Policy for Verifiable Robot Control",
+    "url": "https://huggingface.co/papers/2611.36564",
+    "date": "2026-11-26"
+  },
+  "word": {
+    "term": "预训练",
+    "short": "AI 的「通识教育」",
+    "plain": "预训练（pretraining）是做大模型的第一步，也是最花钱的一步：让模型读海量文字、代码和图片，反复练习「猜下一个词」，从中学会语言和常识。练完得到的是一个什么都懂一点、但还不太会听指令聊天的「基础模型」，之后还要经过微调、对齐等步骤，才变成我们用的聊天助手。一次大规模预训练要动用成千上万块显卡，往往持续数周到数月。",
+    "example": "今天头条里，Anthropic 推迟的正是下一个模型的预训练，等于还没开始「上学」，所以离新模型上线就更远了。"
+  },
+  "board": {
+    "title": "AI智能排行榜 · 前6名",
+    "note": "第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费（页面标为每任务成本）。今天页面表格前 6 名和每题成本与上期完全一致，没有变化；国内最高仍是月之暗面的 Kimi K3.1 Pro（47 分）。12月1日查看。",
+    "rows": [
+      ["Claude Fable 5.2（Max）", "65", "$26.54"],
+      ["GPT-6.2 Astra（Max）", "62", "$4.00"],
+      ["Gemini 4 Neon（Xhigh）", "62", "$6.44"],
+      ["Gemini 4 Carbon（High）", "60", "$7.76"],
+      ["Claude Opus 5.5（Max）", "59", "$10.04"],
+      ["GPT-6.2 Sol（Max）", "57", "$1.01"]
+    ],
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+  }
+}
