@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-02",
+  "weekday": "星期三",
+  "issue": 16,
+  "minutes": 7,
+  "title": "Cursor改名Grok Build，老用户照常用",
+  "description": "非常AI第16期：AI 编程工具 Cursor 正式改名 Grok Build，编辑器照常用、12 月 7 日起机器人改叫 @Build；外加 OpenAI 让云端 Codex 能自己开浏览器和桌面、Mistral 开放能同时搜图片视频文字的嵌入模型、Ai2 放出 4B 深度研究智能体、苹果 Siri AI 接入 20 多家新闻媒体、Google 允许保留搜索记录但不给 AI 训练，以及让 AI 回答新闻带出处的提示词、两个工具、Chrome 官方的 DevTools MCP、一篇测「AI 生成世界」记性的论文、AI小词典和模型榜单。",
+  "hello": "早上好 👋 今天 7 分钟带你看完：用了好几年的 AI 编程工具 Cursor 改名叫 Grok Build 了，老用户要注意什么一次说清；OpenAI 的 Codex 现在能在云端自己开浏览器测网页，你合上电脑它照样干活；Mistral 和 Ai2 各放出一个能下载的小模型。后面还有让 AI 讲新闻时带出处的提示词、阿里开源的代码审查工具、Chrome 官方的 DevTools MCP 和一篇关于「AI 生成的世界记不记得路」的论文。",
+  "lead": {
+    "id": "item-01",
+    "title": "Cursor改名Grok Build，老用户照常用",
+    "tldr": "AI 编程编辑器 Cursor 在官方论坛宣布：把 Cursor 和 SpaceXSI（Grok 系列产品的开发方）的编程产品合并成一个名字 Grok Build。Cursor 编辑器从此叫「Grok Build 桌面版」，原来的 Grok Build 命令行工具变成它的终端搭档。官方强调编辑器、智能体会话和第三方模型都照旧能用。",
+    "paras": [
+      "谁受影响：所有 Cursor 用户。据官方公告，核心使用体验不变——编辑器本身、正在跑的智能体（会自己动手写代码的 AI）会话、接入的第三方模型都和以前一样。公告没有提价格、套餐或账号上的任何变化。需要手动改的只有一处：从 12 月 7 日起，在 Slack、GitHub、Linear、Jira 等应用里召唤 AI 时，要把 @Cursor 换成 @Build；命令行和 API 里调用 agent 的自动化脚本照常工作。",
+      "新东西有哪些：桌面版重写了「智能体窗口」，官方称响应速度快约 3 倍（官方口径，未实测），今天起开放测试，未来几周逐步推广；同一套底子还做了网页版；项目改成支持多人协作，加了电脑操作（computer use）能力；通过 SSH（远程登录另一台机器的方式）跑的智能体，现在合上笔记本也能继续干活。终端版则接入了 Cursor 的智能体框架和 Anthropic、Google 及开放模型，还能用 /import-claude、/resume-codex 等命令把 Claude Code 和 Codex 里的会话接过来。",
+      "要注意的：据媒体报道，SpaceX 今年 8 月收购了 Cursor，这次改名是整合的一步。官方论坛也说「名称、分类和链接还可能再调整」。Grok 官网的同名公告本站没能打开，以上细节以 Cursor 官方论坛的公告为准；国内能否正常使用，公告没写。"
+    ],
+    "why": "对普通用户：如果你只是在用 Cursor 写写代码，打开软件照常用就行，名字和图标变了而已；在团队聊天工具里 @ 机器人的，记得 12 月 7 日后改叫 @Build。对开发者：看清楚官方承诺的是「核心体验不变、自动化脚本照常」，但产品已归 SpaceX 体系，后续默认模型、定价和数据政策会不会跟着变，公告没说，值得持续留意；依赖 @Cursor 触发的团队工作流要提前改。",
+    "facts": [
+      ["改名生效", "Cursor 编辑器 → Grok Build 桌面版", true],
+      ["@Cursor 改 @Build", "2026-12-07 起", false],
+      ["新智能体窗口", "开放测试，官方称快约 3 倍", false],
+      ["价格和套餐", "公告未提任何变化", false]
+    ],
+    "chip": "Cursor 官方论坛公告已核读；Grok 官网公告页未能打开",
+    "date": "2026-11-30（美国时间）",
+    "links": [
+      ["Cursor 官方论坛：Cursor is now Grok Build（英文）", "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"]
+    ],
+    "status": "已上线",
+    "tags": ["编程", "Grok"]
+  },
+  "flash": [
+    {
+      "id": "item-02",
+      "emoji": "🖥️",
+      "title": "Codex云端能自己开浏览器和桌面了",
+      "text": "OpenAI 的 Codex 文档更新：云端任务里，Codex 可以用浏览器和桌面去操作网站、软件，自己搭好网页再点点看有没有毛病；你能通过只有自己能打开的私密 HTTPS 链接预览它做的东西，也能从桌面 App 用 SSH 连进去。不用先连代码仓库，选「Default environment」直接描述任务就能开始，任务的虚拟机状态默认最多可恢复 7 天。文档也写明，浏览器和电脑操作不是每个云端任务都有。",
+      "chip": "OpenAI Codex 官方文档已核读；OpenAI 开发者账号的发布帖未能打开，发布日期按媒体报道",
+      "date": "2026-11-30 前后（媒体 12-01 报道）",
+      "url": "https://learn.chatgpt.com/docs/environments/cloud-environments",
+      "status": "部分开放",
+      "tags": ["OpenAI", "编程"]
+    },
+    {
+      "id": "item-03",
+      "emoji": "🧭",
+      "title": "Mistral开源嵌入模型，图片视频文字一起搜",
+      "text": "Mistral 发布 Mistral Multimodal Embed（代号 Clipstral），12.4 亿参数，Apache 2.0 许可、可以下载。它能把图片、视频和多种语言的文字都变成同一种「数字坐标」（见今日小词典），于是可以用一句话去搜相关的图片和视频片段。Mistral 称在 37 项测试里，它是 40 亿参数以内搜图、搜视频最准的开放模型（官方口径，未实测），一块 H100 显卡就能跑。不擅长文档、大量文字的截图和代码。",
+      "chip": "Mistral 官方博客与 Hugging Face 模型卡已核读",
+      "date": "2026-11-30",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+      "status": "可下载",
+      "tags": ["开源"]
+    },
+    {
+      "id": "item-04",
+      "emoji": "🔎",
+      "title": "Ai2放出4B「深度研究」智能体",
+      "text": "Ai2 发布 DR Tulu 2：一个只有 40 亿参数、会自己上网搜资料写研究报告的智能体模型，基于 Qwen3.5-4B 训练，模型权重、训练环境、数据和代码都公开。它的训练搜索全在「模拟搜索引擎」里进行，Ai2 称搜索接口花费从约 4548 美元降到约 17.5 美元，在 10 项测试中的 9 项超过此前的开放深度研究智能体，平均分和大得多的 Qwen3.5-397B 只差 0.9 分（官方口径，未实测）。各部分的许可证官方博客没写。",
+      "chip": "Ai2 官方博客已核读",
+      "date": "2026-12-01",
+      "url": "https://allenai.org/blog/dr-tulu2",
+      "status": "可下载",
+      "tags": ["开源", "智能体"]
+    },
+    {
+      "id": "item-05",
+      "emoji": "📰",
+      "title": "苹果Siri AI接入20多家新闻媒体",
+      "text": "苹果宣布和美联社、BBC、CNN、《卫报》、《华盛顿邮报》、ABC（澳大利亚广播公司）、朝鲜日报等 20 多家新闻机构达成商业合作，Siri AI 回答时事问题时会用上它们过去和实时的报道，回答里附上来源链接，点进去就是媒体自己的页面。Siri AI 目前仍是测试版，需要支持 Apple 智能的设备和 iOS 等 27.2 及以上系统，支持英、法、日、韩、葡、西六种语言，暂不在欧盟的 iPhone、iPad 和手表上提供。合作金额苹果没公布。",
+      "chip": "Apple Newsroom 官方新闻稿已核读",
+      "date": "2026-11-30",
+      "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+      "status": "测试中",
+      "tags": ["苹果"]
+    },
+    {
+      "id": "item-06",
+      "emoji": "🔒",
+      "title": "Google搜索记录可留，不给AI训练",
+      "text": "Google 推出一个新开关：你可以继续保留「搜索服务记录」（方便个性化推荐），同时选择不让今后在搜索、地图、购物等服务里的活动拿去训练它的生成式 AI。此前想不被拿去训练，只能把搜索记录整个关掉。官方说这个设置会在接下来几个月里分批向全球推出，所以你的账号可能暂时还看不到；帮助页提醒，没删除的旧记录在改设置后仍可能被使用。",
+      "chip": "Google 官方博客与搜索帮助中心已核读",
+      "date": "2026-11-30",
+      "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+      "status": "部分开放",
+      "tags": ["Google"]
+    }
+  ],
+  "try": {
+    "title": "问AI新闻时，让它给出处、分清事实和观点",
+    "intro": "Siri、豆包、Kimi、ChatGPT 这些 AI 现在都能联网回答时事，但它们也会把传闻说得跟事实一样。下次问「最近某某事怎么样了」，在问题后面加上下面这段要求，答案会更好核对。",
+    "prompt": "请回答我下面这个关于新闻时事的问题：【在这里写你的问题】\n回答时请遵守：\n1. 先用两三句话说结论，再展开；\n2. 每个关键说法后面都标上来源（媒体或机构名称＋发布日期＋链接），没有来源的就写「未找到来源」；\n3. 把内容分成三类分别列出：已证实的事实、当事方或媒体的说法、你的推测；\n4. 如果不同来源说法不一致，把分歧列出来，不要替我选边；\n5. 最后告诉我：这件事最近一次更新是什么时候，哪些细节还没有定论。",
+    "tip": "AI 给的链接也可能是编的或张冠李戴，重要的事点开原文看一眼；涉及钱、健康、法律的新闻（比如政策变化、药品、投资），以官方发布为准，AI 不能代替专业人士的意见。",
+    "cat": "学习"
+  },
+  "tools": [
+    {
+      "name": "Open Code Review",
+      "desc": "给写代码的开发者和团队：阿里巴巴开源的 AI 代码审查命令行工具，前身是阿里内部用了两年的代码审查助手。它读取 Git 里的改动，交给你选的大模型逐个文件、逐行给出审查意见，关键步骤由固定程序把关，避免 AI 偷懒漏看文件；也能作为技能装进 Claude Code、Codex、Cursor、Kimi Code 里用。官方自建测试称同一模型下误报更少、token 用量约为通用智能体的九分之一（官方口径，未实测）。",
+      "tag": "开源免费，Apache 2.0 许可；Windows、macOS、Linux；npm install -g @alibaba-group/open-code-review 安装；模型调用费用自付；内置阿里百炼、火山方舟、DeepSeek、Kimi、腾讯混元等国内服务商，国内可用",
+      "url": "https://github.com/alibaba/open-code-review",
+      "cat": "编程"
+    },
+    {
+      "name": "Obsidian Skills",
+      "desc": "给用 Obsidian 记笔记的人：Obsidian 官方 GitHub 组织发布的一套 AI 技能包，装进 Claude Code、Codex、Cursor 等智能体后，AI 能正确写 Obsidian 特有的双链、属性和标注格式，编辑 Bases 数据表和 Canvas 白板，用命令行管理你的笔记库，还能把网页去掉广告杂乱后存成干净的 Markdown 笔记。11 月 26 日刚更新。",
+      "tag": "开源免费，MIT 许可；需要 Obsidian 和一个支持技能的 AI 智能体（Claude、ChatGPT、Cursor 等可从插件目录直接添加）；智能体本身可能收费；国内能否直接用官网没写",
+      "url": "https://github.com/obsidianmd/obsidian-skills",
+      "cat": "办公"
+    }
+  ],
+  "repo": {
+    "name": "ChromeDevTools/chrome-devtools-mcp",
+    "kind": "MCP",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "desc": "Chrome 团队官方的「给 AI 用的开发者工具」。它是一个 MCP 服务器（让 AI 助手调用外部工具的标准接口），也带一个命令行工具，装上后 Claude、Cursor、Copilot 等编程助手可以直接打开并操控一个真实的 Chrome：点页面、截图、看网络请求和控制台报错、录制性能数据找卡顿。还附带 7 个技能，教 AI 查无障碍问题、Cookie 登录问题、内存泄漏和页面加载慢。",
+    "who": "做网页和前端的开发者，想让 AI 自己打开浏览器复现 bug、查性能问题；需要会在编程助手里配置 MCP。",
+    "how": "npx -y chrome-devtools-mcp@latest",
+    "license": "Apache 2.0",
+    "updated": "2026-12-01",
+    "maintainer": "Google Chrome DevTools 团队官方（GitHub 组织 ChromeDevTools）",
+    "safety": "它会在你电脑上启动并控制 Chrome，AI 能看到、修改浏览器里的任何数据，README 提醒不要在里面打开不想让 AI 看到的账号和个人信息，最好用单独的浏览器配置。默认会向 Google 发送使用统计，可加 --no-usage-statistics 关闭；性能工具可能把网址发给 Google 的 CrUX 接口查真实用户数据，可加 --no-performance-crux 关闭。"
+  },
+  "paper": {
+    "title": "AI生成的「可走进去的世界」，记不住路",
+    "text": "「世界模型」是一类能根据你按的方向键实时生成画面的 AI，像一段可以走进去的视频。南京大学 NJU-LINK 实验室等团队做了一套测试 LongWM-Bench：300 个任务，每次连续玩 1 到 3 分钟，一半考「指哪走哪」，一半考「绕一圈回来，原地的东西还在不在」。据作者，测了 12 个模型后发现：画面好看不等于靠谱——同时前进加转向时，有模型到后段方向准确率从约 91% 掉到约 65%；放飞的气球有时会悬在半空不动，「事情接着发展」这一项最高才 35.7 分（满分 100）。",
+    "name": "LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction",
+    "url": "https://huggingface.co/papers/2611.36088",
+    "date": "2026-11-26"
+  },
+  "word": {
+    "term": "嵌入",
+    "short": "把内容变成一串坐标",
+    "plain": "嵌入（embedding）是把一段文字、一张图片或一段视频，变成一长串数字（常见几百到几千个），可以想成它在「意思地图」上的坐标。意思相近的内容，坐标也挨得近，所以电脑不用逐字比对，算一算距离就能找到「意思最像的」。AI 搜索、相似图推荐、让聊天机器人先查资料再回答（RAG），背后大多靠它。",
+    "example": "今天快讯里 Mistral 的 Clipstral 就是嵌入模型：它把每张图、每段视频和每句话都变成 1024 个数字，你输入「海边日落」，它就去找坐标最接近的那些图片和视频。"
+  },
+  "board": {
+    "title": "AI智能排行榜 · 前6名",
+    "note": "第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费（页面标为每任务成本）。今天页面表格前 6 名和每题成本与上期完全一致，没有变化；国内最高仍是月之暗面的 Kimi K3.1 Pro（47 分）。12月2日查看。",
+    "rows": [
+      ["Claude Fable 5.2（Max）", "65", "$26.54"],
+      ["GPT-6.2 Astra（Max）", "62", "$4.00"],
+      ["Gemini 4 Neon（Xhigh）", "62", "$6.44"],
+      ["Gemini 4 Carbon（High）", "60", "$7.76"],
+      ["Claude Opus 5.5（Max）", "59", "$10.04"],
+      ["GPT-6.2 Sol（Max）", "57", "$1.01"]
+    ],
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+  }
+}
