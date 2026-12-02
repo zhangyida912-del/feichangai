@@ -52,7 +52,8 @@ def head(title, desc, url, base):
 
 def topbar(base, news_href, current):
     cur = lambda k: ' aria-current="page"' if k == current else ""
-    return f"""<header><div class="wrap nav">
+    return f"""<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
   <a class="logo" href="{base}index.html">非常<i>AI</i></a>
   <nav class="nav-links" aria-label="主导航"><a href="{base}index.html"{cur("home")}>首页</a><a href="{news_href}"{cur("news")}>今日简报</a><a href="{base}library.html"{cur("library")}>资料库</a><a href="{base}archive.html"{cur("archive")}>存档</a><a href="{base}about.html"{cur("about")}>关于</a></nav>
 </div></header>
@@ -97,7 +98,7 @@ def render(d, base, current):
     flash_items = "".join(
         f'<li id="{f["id"]}"><h3><span class="em" aria-hidden="true">{f["emoji"]}</span><span>{E(f["title"])} {status_pill(f.get("status"))}</span></h3>'
         f'<p>{E(f["text"])}</p><div class="src"><span class="chip">{E(f["chip"])}</span>来源日期：{E(f["date"])} · '
-        f'<a href="{E(f["url"])}" target="_blank" rel="noopener">原文 ↗</a></div></li>'
+        f'<a href="{E(f["url"])}" target="_blank" rel="noopener" aria-label="原文：{E(f["title"])}（新窗口打开）">原文 ↗</a></div></li>'
         for f in flash
     )
     t, p, b = d["try"], d["paper"], d["board"]
@@ -113,7 +114,7 @@ def render(d, base, current):
         f = d["fun"]
         fun = (f'<section class="card fun" id="{f.get("id", "fun")}"><div class="sec-title"><span class="em" aria-hidden="true">😄</span>今日趣闻</div>'
                f'<h3>{E(f["title"])}</h3><p>{E(f["text"])}</p><div class="src"><span class="chip">{E(f["chip"])}</span>来源日期：{E(f["date"])} · '
-               f'<a href="{E(f["url"])}" target="_blank" rel="noopener">原文 ↗</a></div></section>')
+               f'<a href="{E(f["url"])}" target="_blank" rel="noopener" aria-label="原文：{E(f["title"])}（新窗口打开）">原文 ↗</a></div></section>')
     tools = ""
     if d.get("tools"):
         lis = "".join(
@@ -137,7 +138,7 @@ def render(d, base, current):
         word = (f'<section class="card word" id="word"><div class="sec-title"><span class="em" aria-hidden="true">📖</span>AI小词典</div>'
                 f'<h3><span class="term">{E(w["term"])}</span>{E(w["short"])}</h3><p>{E(w["plain"])}</p><p class="tip">举个例子：{E(w["example"])}</p></section>')
 
-    body = f"""<main class="wrap">
+    body = f"""<main id="main" class="wrap">
 <section class="hero">
   <span class="badge">第{d["issue"]}期 <b>{cn_date} {d["weekday"]}</b> · {minutes}分钟读完</span>
   <h1>{E(d["title"])}</h1>
@@ -230,7 +231,7 @@ def wrap(name):
     news_href = f"news/{latest_date()}.html"
     out = (head(html.unescape(title), desc, f"https://feichangai.vip/{name}", "")
            + topbar("", news_href, current)
-           + f'<main class="wrap page">{inner}</main>\n' + bottom("", news_href) + "</body></html>\n")
+           + f'<main id="main" class="wrap page">{inner}</main>\n' + bottom("", news_href) + "</body></html>\n")
     f.write_text(out, encoding="utf-8")
 
 

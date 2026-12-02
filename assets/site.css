@@ -1,13 +1,13 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--ink:#1d1b26;--soft:#5c5866;--mute:#6e6a78;--line:#ece7f3;--bg:#fffaf5;--card:#fff;
 --coral:#ff5a36;--coral-ink:#c4351a;--coral-bg:#fff0eb;--violet:#5b3fe0;--mint-ink:#0b7356;--violet-bg:#f2efff;--mint:#12a37a;--mint-bg:#e8f8f2;--sun:#ffb020;--sun-bg:#fff6e0}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:1.0625rem;-webkit-font-smoothing:antialiased}
 a{color:var(--violet);text-underline-offset:3px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-size:22px;font-weight:800;text-decoration:none;color:var(--ink);letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.logo{font-size:22px;font-weight:800;text-decoration:none;color:var(--ink);letter-spacing:.05em;display:flex;align-items:center;gap:8px}
 .logo i{font-style:normal;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font-size:19px;line-height:28px}
 .nav-links{white-space:nowrap}
 .nav-links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 9px;border-radius:999px}
@@ -16,7 +16,7 @@ header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;
 .hero{padding:40px 0 8px}
 .badge{display:inline-flex;gap:8px;align-items:center;background:var(--coral-bg);color:var(--coral-ink);font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px}
 .badge b{color:var(--ink);font-weight:700}
-.hero h1{font-size:36px;line-height:1.3;font-weight:800;margin:16px 0 12px;letter-spacing:-.5px}
+.hero h1{font-size:36px;line-height:1.3;font-weight:800;margin:16px 0 12px;letter-spacing:-.015em}
 .hero .hello{font-size:18px;color:var(--soft)}
 h1,h2,h3{text-wrap:pretty}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 2px 0 rgba(29,27,38,.03)}
@@ -115,7 +115,7 @@ background:radial-gradient(260px 160px at 12% 30%,rgba(255,90,54,.16),transparen
 .lib-head{padding:40px 0 6px;position:relative;isolation:isolate}
 .lib-head::before{content:"";position:absolute;inset:-20px -20px auto;height:220px;z-index:-1;pointer-events:none;
 background:radial-gradient(280px 150px at 20% 40%,rgba(107,78,255,.16),transparent 70%),radial-gradient(260px 150px at 85% 25%,rgba(255,90,54,.13),transparent 70%);filter:blur(8px)}
-.lib-head h1{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.lib-head h1{font-size:34px;font-weight:800;letter-spacing:-.015em}
 .lib-head p{color:var(--soft);margin-top:6px}
 .lib-head .count{display:inline-block;margin-top:10px;background:var(--violet-bg);color:var(--violet);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
 .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:0 16px;margin:20px 0 14px;height:52px;box-shadow:0 4px 18px rgba(29,27,38,.05)}
@@ -210,7 +210,7 @@ html,body{overflow-x:clip}
 .wlist h3 a{color:var(--ink);text-decoration:none}
 .wmeta{font-size:12px;color:var(--mute);margin-top:4px}
 @media (max-width:600px){.hubs{grid-template-columns:1fr}.article{padding:6px 18px 18px}}
-@media (prefers-color-scheme:dark){.st{filter:saturate(1.1) brightness(.92)}.hub:hover,.pcard:hover{box-shadow:none}}
+@media (prefers-color-scheme:dark){.hub:hover,.pcard:hover{box-shadow:none}}
 /* GitHub 精选 */
 .repo{border:1.5px solid var(--ink)}
 .repo h3{font-size:20px;font-weight:800;margin-bottom:8px;line-height:1.4;overflow-wrap:anywhere}
@@ -234,7 +234,7 @@ main.wrap{background:var(--sheet);max-width:760px;padding:0 40px 8px;border-left
 .hero::before,.lib-head::before{display:none}
 .badge{display:flex;width:100%;justify-content:flex-start;gap:14px;background:none;border-radius:0;padding:10px 0;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--coral-ink);font-size:14px}
 .badge b{color:var(--ink)}
-.hero h1{font-size:42px;line-height:1.22;margin:26px 0 14px;letter-spacing:-.8px}
+.hero h1{font-size:42px;line-height:1.22;margin:26px 0 14px;letter-spacing:-.02em}
 .hero .hello{font-size:17px;line-height:1.8}
 /* 卡片收成一张纸：栏目之间用细线分隔 */
 .card,.card.try,.card.paper,.card.fun,.card.word,.card.repo{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:30px 0 26px;margin:0}
@@ -298,3 +298,22 @@ main.wrap{border:0;padding:0 18px 8px}
 .chip-btn{border-radius:8px}
 .chip-btn[aria-pressed="true"]{background:var(--coral-ink);border-color:var(--coral-ink);color:#fff}
 .pcard .tag{background:none!important;border:1px solid currentColor}
+/* ===== 精修 2026-12-03（按 Jakub's Skills 七项审查） ===== */
+/* 点目录跳转时，标题不被顶部固定导航挡住 */
+html{scroll-padding-top:76px}
+/* 键盘用户可以先跳过导航 */
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--sheet);padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus-visible{top:10px}
+/* 状态标签：文字和细框同色，深浅色各一套，都过 4.5:1 */
+.st-ok{color:#0b7356}.st-beta{color:#8a5200}.st-part{color:#2258b8}.st-soon{color:#b8321a}.st-dl{color:#5b3fe0}.st-note{color:#5c5866}.st-lead{color:var(--coral-ink)}
+/* 资料库卡片：分类标签统一用正文色，颜色留给顶部色条 */
+.pcard .tag{color:var(--ink)!important;border-color:var(--line)}
+.pcard .foot a.mini-copy{color:var(--sheet)}
+/* 只有能悬停的设备才有悬停效果，手机点完不会卡在高亮状态 */
+@media (hover:none){.nav-links a:hover,.toc a:hover,.entry h3 a:hover,.ncard h3 a:hover{color:inherit}.hub:hover,.pcard:hover{border-color:var(--line)}}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+@media (prefers-color-scheme:dark){
+.st-ok{color:#5fd6ab}.st-beta{color:#ffc56b}.st-part{color:#8fb6ff}.st-soon{color:#ff9a80}.st-dl{color:#b9a9ff}.st-note{color:#b8b4c6}
+.word .term,.repo .kind,.chip-btn[aria-pressed="true"]{color:#121118}
+.skip{color:#121118}
+}

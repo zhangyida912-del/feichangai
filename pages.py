@@ -36,8 +36,8 @@ STATUS_HELP = {
 def status_pill(s):
     if not s or s not in STATUS:
         return ""
-    bg, fg = STATUS[s]
-    return f'<span class="st" style="background:{bg};color:{fg}">{E(s)}</span>'
+    key = {"已上线": "ok", "测试中": "beta", "需排队": "beta", "部分开放": "part", "仅预告": "soon", "可下载": "dl", "研究": "note", "观点": "note"}[s]
+    return f'<span class="st st-{key}">{E(s)}</span>'
 
 
 TAG_RULES = [  # 话题：关键词（不分大小写）
@@ -126,7 +126,7 @@ def lib_page(slug, title, emoji, lede, count, body, desc, search_ph=None, chips=
     search = (f'<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" '
               f'placeholder="{E(search_ph)}" aria-label="搜索"></label>') if search_ph else ""
     chips = f'<div class="chips" role="group" aria-label="按分类筛选">{chips}</div>' if chips else ""
-    main = f"""<main class="wrap">
+    main = f"""<main id="main" class="wrap">
 <nav class="crumb"><a href="library.html">资料库</a> / {E(title)}</nav>
 <section class="lib-head"><h1>{emoji} {E(title)}</h1><p>{lede}</p>{f'<span class="count">{count}</span>' if count else ''}</section>
 {search}{chips}
@@ -312,10 +312,10 @@ def build_topics(all_issues):
         tag_html = "".join(f'<a class="ttag" href="#{E(t)}">#{E(t)}</a>' for t in tags)
         url = x.get("url") or (x.get("links") or [["", ""]])[0][1]
         cards += f"""<article class="ncard" data-cat="{E('|'.join(tags))}">
-<div class="nmeta">{status_pill(x.get("status"))}{'<span class="st" style="background:var(--coral-bg);color:var(--coral-ink)">头条</span>' if lead else ''}<span>{d["date"]} · 第{d["issue"]}期</span></div>
+<div class="nmeta">{status_pill(x.get("status"))}{'<span class="st st-lead">头条</span>' if lead else ''}<span>{d["date"]} · 第{d["issue"]}期</span></div>
 <h3><a href="news/{d["date"]}.html#{x["id"]}">{E(x["title"])}</a></h3>
 <p>{E(summary[:150])}{'…' if len(summary) > 150 else ''}</p>
-<div class="nfoot">{tag_html}{f'<a class="src-a" href="{E(url)}" target="_blank" rel="noopener">原文 ↗</a>' if url else ''}</div>
+<div class="nfoot">{tag_html}{f'<a class="src-a" href="{E(url)}" target="_blank" rel="noopener" aria-label="原文：{E(x["title"])}（新窗口打开）">原文 ↗</a>' if url else ''}</div>
 </article>
 """
     labels = {t: f"{t} {tag_count[t]}" for t in order}
@@ -401,7 +401,7 @@ def build_weekly_pages():
         for key, label in (("prompt_pick", "🧪 本周最实用的提示词"), ("tool_pick", "🧰 本周最值得试的工具"), ("trend", "📈 本周趋势")):
             if w.get(key):
                 extra += f'<section class="card"><div class="sec-title">{label}</div><p>{E(w[key])}</p></section>'
-        body = f"""<main class="wrap">
+        body = f"""<main id="main" class="wrap">
 <nav class="crumb"><a href="../library.html">资料库</a> / <a href="../weekly.html">每周回顾</a></nav>
 <section class="hero"><span class="badge">每周回顾 <b>{E(w["week_label"])}</b></span><h1>{E(w["title"])}</h1><p class="hello">{E(w["intro"])}</p></section>
 <section class="card"><div class="sec-title"><span class="em">🗓️</span>本周最重要的 {len(w["top"])} 件事</div><ol class="wlist">{tops}</ol></section>
@@ -440,7 +440,7 @@ def build_library(counts):
         card("start.html", "👋", "AI 新手入门", "第一次用 AI 从这里看起", "3 分钟读完", [(c, "👋"), (m, "💡"), (v, "💬"), (s, "⚠️")]),
     ]) + "</div>"
     news_href = f"news/{B.latest_date()}.html"
-    main = f"""<main class="wrap">
+    main = f"""<main id="main" class="wrap">
 <section class="lib-head"><h1>📚 资料库</h1><p>每天的日报看完就过去了，好东西都攒在这里：提示词、工具、术语、往期新闻、价格表，随时回来查。</p></section>
 {body}
 </main>
