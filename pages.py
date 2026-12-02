@@ -12,11 +12,11 @@ E = B.E
 # ---------- 共用 ----------
 
 STATUS = {  # 状态标签：底色、文字色（深浅色都看得清）
-    "已上线": ("#e3f6ee", "#0f8a63"),
-    "测试中": ("#fff3d6", "#a36500"),
-    "部分开放": ("#e5efff", "#2f6fd6"),
-    "需排队": ("#fff3d6", "#a36500"),
-    "仅预告": ("#ffe9e3", "#d63c1a"),
+    "已上线": ("#e3f6ee", "#0b7356"),
+    "测试中": ("#fff3d6", "#8a5200"),
+    "部分开放": ("#e5efff", "#2258b8"),
+    "需排队": ("#fff3d6", "#8a5200"),
+    "仅预告": ("#ffe9e3", "#b8321a"),
     "可下载": ("#efeaff", "#5b3fe0"),
     "研究": ("#eeedf2", "#5c5866"),
     "观点": ("#eeedf2", "#5c5866"),
@@ -312,7 +312,7 @@ def build_topics(all_issues):
         tag_html = "".join(f'<a class="ttag" href="#{E(t)}">#{E(t)}</a>' for t in tags)
         url = x.get("url") or (x.get("links") or [["", ""]])[0][1]
         cards += f"""<article class="ncard" data-cat="{E('|'.join(tags))}">
-<div class="nmeta">{status_pill(x.get("status"))}{'<span class="st" style="background:var(--coral-bg);color:var(--coral)">头条</span>' if lead else ''}<span>{d["date"]} · 第{d["issue"]}期</span></div>
+<div class="nmeta">{status_pill(x.get("status"))}{'<span class="st" style="background:var(--coral-bg);color:var(--coral-ink)">头条</span>' if lead else ''}<span>{d["date"]} · 第{d["issue"]}期</span></div>
 <h3><a href="news/{d["date"]}.html#{x["id"]}">{E(x["title"])}</a></h3>
 <p>{E(summary[:150])}{'…' if len(summary) > 150 else ''}</p>
 <div class="nfoot">{tag_html}{f'<a class="src-a" href="{E(url)}" target="_blank" rel="noopener">原文 ↗</a>' if url else ''}</div>

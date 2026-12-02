@@ -84,10 +84,10 @@ def render(d, base, current):
     lead, flash = d["lead"], d["flash"]
     page_url = "https://feichangai.vip/" + ("" if current == "home" else f"news/{date}.html")
 
-    toc = f'<li><a href="{item(lead["id"])}">{E(lead["title"])}</a></li>'
-    toc += "".join(f'<li><a href="{item(f["id"])}">{E(f["title"])}</a></li>' for f in flash[:4])
-    rest = len(flash) - 4
-    more = (f"还有 {rest} 条快讯，" if rest > 0 else "") + "外加今天可以试试、好用工具、GitHub 精选、今日论文、AI小词典和模型榜单 👇"
+    # 头条标题已经是页面大标题，目录从快讯开始，避免同一句话在首屏出现三次
+    toc = "".join(f'<li><a href="{item(f["id"])}">{E(f["title"])}</a></li>' for f in flash[:5])
+    rest = len(flash) - 5
+    more = "头条在下面，" + (f"还有 {rest} 条快讯，" if rest > 0 else "") + "外加今天可以试试、好用工具、GitHub 精选、今日论文、AI小词典和模型榜单 👇"
 
     facts = "".join(
         f'<div class="fact"><span>{E(k)}</span><b{HOT if hot else ""}>{E(v)}</b></div>'
