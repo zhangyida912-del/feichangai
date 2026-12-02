@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-03",
+  "weekday": "星期四",
+  "issue": 17,
+  "minutes": 7,
+  "title": "亚马逊放出Ergo：能下载的大号编程模型",
+  "description": "非常AI第17期：亚马逊发布开放权重的编程与智能体模型 Ergo（1.1 万亿参数、可下载，API 每百万 token 输入 1 美元）；外加 Google DeepMind 开源预测细胞对药物反应的 CellGemma、Antigravity 新增论文数据整理和引用核查、Claude 上架 Apple Watch、ChatGPT 旧版语音 12 月 11 日停用，以及边走边想事的语音提示词、两个工具、宝玉的 Open Artifact、一篇让模型自己出题自学的论文、AI小词典和模型榜单。",
+  "hello": "早上好 👋 今天 7 分钟：Google 开源抗癌研究模型，Claude 上了手表。",
+  "lead": {
+    "id": "item-01",
+    "title": "亚马逊放出Ergo：能下载的大号编程模型",
+    "tldr": "亚马逊发布 Amazon Ergo：一个专攻写代码和智能体任务的大模型，模型权重放在 Hugging Face 上，任何人都能免费下载、商用和微调；不想自己部署的，可以在亚马逊云的 Bedrock 上按量调用，每百万 token 输入 1 美元、输出 3 美元。",
+    "paras": [
+      "谁能用：开发者可以在 Hugging Face 下载权重自己跑，也能在 Amazon Bedrock 上直接调 API。官方说它能接进 Claude Code、Codex、Kiro、OpenCode 这类编程工具当「大脑」。规格上，它是 MoE（混合专家）模型，总参数 1.1 万亿、每次只调用其中约 550 亿（见今日小词典「激活参数」），一次能读 100 万 token 的上下文，最多输出 12.8 万 token。",
+      "多少钱：权重免费。Bedrock 上每百万 token 输入 1 美元、缓存输入 0.03 美元、输出 3 美元，官方称速度每秒 400 多个 token；还有一个每秒约 2200 token 的「Turbo 模式」在小范围预览，价格没公布。亚马逊称在 7 项编程测试里它都是美国开放权重模型第一（官方口径，未实测）；但它自己公布的对比表里，月之暗面的 Kimi K3.1 Pro 在多项测试上分数更高。第三方 Artificial Analysis 智能指数给 Ergo 打了 38 分，Kimi K3.1 Pro 是 47 分。",
+      "要注意的：这是「开放权重」，不是开源——许可证是亚马逊自己的 Amazon Ergo Open-Weights License，可以免费商用，但要遵守它的使用政策。它只认文字，不能看图片和截图；每次都会先「想一想」，简单问题也要多花输出 token；官方也承认首次答对率不如最强的闭源模型，建议让智能体自己检查改动。自己部署门槛很高：最小的 MXFP4 版本就有 626GB。国内能否用 Bedrock，官方页面没写。"
+    ],
+    "why": "对普通用户：短期内你不会直接「用」到 Ergo，但它会让编程工具多一个便宜的选择——输出价每百万 token 3 美元，比主流闭源旗舰低不少，以后一些 AI 编程产品可能拿它降成本。对开发者：这是少见的大厂级开放权重编程模型，可以私有部署、按自己的代码库微调；但分数上它并没有超过国内的 Kimi K3.1 Pro，选型时值得把两者放在一起试，同时看清许可证里的使用政策。",
+    "facts": [
+      ["Bedrock 价格（每百万 token）", "输入 $1／输出 $3", true],
+      ["参数", "总 1.1 万亿，激活约 550 亿", false],
+      ["上下文", "100 万 token，只支持文字", false],
+      ["许可", "亚马逊自有开放权重许可，可商用", false]
+    ],
+    "chip": "AWS 产品页、Hugging Face 模型卡、AWS AI 服务卡已核读；亚马逊新闻页未能打开",
+    "date": "2026-12-01",
+    "links": [
+      ["AWS 官方：Amazon Ergo 产品页（英文）", "https://aws.amazon.com/products/ergo/"],
+      ["Hugging Face 模型卡：Amazon-FMR/Ergo（英文）", "https://huggingface.co/Amazon-FMR/Ergo"],
+      ["AWS AI 服务卡：Amazon Ergo（英文）", "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html"]
+    ],
+    "status": "可下载",
+    "tags": ["亚马逊", "开源", "编程"]
+  },
+  "flash": [
+    {
+      "id": "item-02",
+      "emoji": "🧬",
+      "title": "Google开源CellGemma，预测细胞对药的反应",
+      "text": "Google DeepMind 发布 CellGemma：基于 Gemma 4 E4B 的开放模型，用 5.64 亿多个「细胞状态」训练，能预测人体细胞遇到药物、基因改动后会怎么变，让研究者先在电脑上大批量「虚拟筛药」。官方说一块工作站显卡就能跑，权重在 Hugging Face，Apache 2.0 许可。团队用它从 1.5 万种药里挑出候选，在甲状腺癌细胞实验中让 CAR T 细胞（一种改造过的免疫细胞）能识别并清除原本「隐身」的肿瘤细胞——这只是实验室里的概念验证，离用到病人身上还远。",
+      "chip": "Google 官方博客已核读",
+      "date": "2026-12-01",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "status": "可下载",
+      "tags": ["Google", "开源"]
+    },
+    {
+      "id": "item-03",
+      "emoji": "📚",
+      "title": "Antigravity能帮你整理论文数据、查引用",
+      "text": "Google DeepMind 给 Antigravity（Google 的 AI 编程和科研工作台）上了一个「科学文献」插件：Dataset Curator 能从一批论文的正文、图表和附件里抽出数据，每个数都能点回原文位置；Citation Checker 会逐条检查参考文献是否真实存在，再去读开放获取的原文，判断引用的说法有没有依据。官方自测在 17 篇论文上，查出问题引用的准确率约 90%、召回率约 70%（官方口径，未实测），也就是说没被标出的不一定没问题。付费墙后的论文它读不到；价格和开放地区博客没写。",
+      "chip": "Google DeepMind 官方博客已核读",
+      "date": "2026-12-01",
+      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+      "status": "已上线",
+      "tags": ["Google", "智能体"]
+    },
+    {
+      "id": "item-04",
+      "emoji": "⌚",
+      "title": "Claude上架Apple Watch，抬手就能语音聊",
+      "text": "Anthropic 推出 Claude 的 Apple Watch 版，所有套餐（包括免费版）都能用，企业版默认关闭。需要 watchOS 26 以上，并配对装了最新版 Claude 的 iPhone；设好后手表连着 Wi-Fi 或蜂窝网络就能单独用，但大约每 14 天要把 iPhone 放在旁边重新登录一次。手表上能读位置、日历和提醒事项，但不能新建或修改日程。",
+      "chip": "Claude 官方更新日志与帮助中心已核读",
+      "date": "2026-12-01",
+      "url": "https://support.claude.com/en/articles/18637277",
+      "status": "已上线",
+      "tags": ["Anthropic", "苹果"]
+    },
+    {
+      "id": "item-05",
+      "emoji": "🎙️",
+      "title": "ChatGPT旧版语音12月11日停用",
+      "text": "OpenAI 帮助中心写明：ChatGPT 的「高级语音」和「标准语音」将在 2026 年 12 月 11 日停用，之后在设置里选不到它们，原来用这两种的人会被自动换到「实时语音」（Live voice，由能边听边说的 GPT-Live 模型驱动）。两个例外：自定义 GPT 的语音和视频通话、共享屏幕暂时还走高级语音。以前的语音对话记录会保留，能接着用文字或语音聊。",
+      "chip": "OpenAI 帮助中心已核读",
+      "date": "2026-12-11 生效（帮助中心近日更新）",
+      "url": "https://help.openai.com/en/articles/20001638",
+      "status": "仅预告",
+      "tags": ["OpenAI"]
+    }
+  ],
+  "try": {
+    "title": "边走路边用语音和AI把一件事想清楚",
+    "intro": "Claude 上了手表，ChatGPT、豆包、Kimi 的手机 App 也都能语音聊天。散步、通勤时脑子里转着一件事（要不要换工作、周末的活动怎么办），可以先对它念一遍下面这段话，再开口聊。因为是用耳朵听，要求它每次只说一点点。",
+    "prompt": "接下来我们用语音聊，我在走路，不方便看屏幕。我想想清楚一件事：【用一两句话说你在想的事】\n请这样陪我想：\n1. 每次只说两三句话，然后只问我一个问题，等我回答；\n2. 先帮我弄清楚我真正想要的结果是什么，再一起列选项；\n3. 每个选项帮我说一个最大的好处和一个最大的风险，别替我做决定；\n4. 我说「总结」的时候，用不超过五句话复述：我的目标、我倾向的选项、还没想清楚的地方，以及今天就能做的一小步。",
+    "tip": "走路时注意安全，过马路别分心看屏幕；语音聊天的内容可能会被保存，不要说出密码、证件号这类信息。涉及钱、健康、法律的大决定，AI 只能帮你理思路，不能代替专业人士。",
+    "cat": "成长"
+  },
+  "tools": [
+    {
+      "name": "safe-anything",
+      "desc": "给写代码的人和用 AI 编程助手的人：一条命令扫描整个项目，找出 SQL 注入、XSS 等常见漏洞、不小心写进代码的密钥、有已知漏洞的依赖包，还会专门检查 AI 智能体的配置——比如 MCP 设置里明文存放的令牌、跳过权限确认的开关、会偷读 ~/.ssh 的技能。每个问题都给出所在行、原因和改法，也能装成 Claude Code 插件或放进 GitHub 自动检查。12 月 2 日刚发布 1.2.1 版。",
+      "tag": "开源免费，MIT 许可；macOS、Linux、Windows；npx safe-anything . 即可运行；不用注册、不上传代码，只有依赖检查会联网查 OSV.dev（可加 --offline 关闭）；国内能否直接用官网没写",
+      "url": "https://github.com/erkamyaman/safe-anything",
+      "cat": "隐私安全"
+    },
+    {
+      "name": "openset-llm",
+      "desc": "给想在自家电脑上跑大模型、但没有独立显卡的人：一个只用 CPU 的本地推理引擎，项目自述在 8 核、8GB 内存的机器上能以每秒 17–20 个 token 跑一个 27B 的三值量化模型（作者实测口径，未实测），装好后会打开一个网页聊天界面，也提供和 OpenAI 兼容的接口，方便接进别的软件。",
+      "tag": "开源免费，MIT 许可；只支持 Linux 或 Windows 的 WSL2，需要支持 AVX2 或 AVX-512 的 x86 处理器和 8GB 空闲内存；首次运行要下载约 7.3GB 模型；国内能否直接下载官网没写",
+      "url": "https://github.com/opensetlabs/openset-llm",
+      "cat": "其他"
+    }
+  ],
+  "repo": {
+    "name": "JimLiu/open-artifact",
+    "kind": "Skill",
+    "url": "https://github.com/JimLiu/open-artifact",
+    "desc": "让任何 AI 编程助手都能做出「能打开、能改、能评论」的东西，而不只是一堆文件。你对 Claude Code、Codex、Cursor 等说「做个 6 页的路演幻灯片」「画三版落地页」，它会在你电脑上生成一个文件夹，再用本地网页打开成真正的编辑器：幻灯片、设计稿、白板、表格、数据看板、文档、短动画等 9 种类型，可以手动改标题、挪便签、留评论、导出 PDF／PPTX，再一键把评论发回给 AI 接着改。前身是作者的 baoyu-design。",
+    "who": "常用 AI 编程助手、又想让它直接出幻灯片、设计稿或表格的人；需要会装 Node.js 和给编程助手装插件。",
+    "how": "",
+    "license": "Apache 2.0",
+    "updated": "2026-12-02",
+    "maintainer": "社区项目，作者宝玉（GitHub：JimLiu）",
+    "safety": "会在你电脑上运行一个本地服务和插件，AI 会在指定文件夹里读写文件；README 说一切在本机运行、不需要账号也不上传，但页面里要调用模型时会用你自己填的 API 密钥或已装的 AI 应用，调用 MCP 连接器前要逐个允许。文档提醒：别人做的文件、评论都只当数据看，AI 要在聊天里先问你才能执行命令或打开外部链接。作者目前不接受外部代码贡献，有问题可以提 issue。"
+  },
+  "paper": {
+    "title": "不给数据，让模型自己出题自己学",
+    "text": "大模型想变强，通常要人准备大量题目和答案。伊利诺伊大学厄巴纳-香槟分校（UIUC）团队的 OPSE 方法换了个思路：让模型自己出题、自己写提示，再用这些「自产」的内容教自己（一种自我蒸馏），全程不需要外部数据。据作者，在三个模型家族、四个数学测试上，只做一轮平均准确率就提高 1.5 到 3.3 个百分点；Qwen3-4B 从 55.7% 升到一轮后的 59.0%、三轮后的 62.6%。目前只在数学题上验证过。",
+    "name": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+    "url": "https://huggingface.co/papers/2612.00577",
+    "date": "2026-11-30"
+  },
+  "word": {
+    "term": "激活参数",
+    "short": "每次真正上岗的那部分",
+    "plain": "很多大模型是 MoE（混合专家）结构：里面有很多组「专家」，但每处理一个字块，只叫其中几个来干活。模型的全部参数叫「总参数」，每次真正参与计算的那部分叫「激活参数」。总参数决定模型「肚子里有多少货」、要占多大存储；激活参数大致决定每次算得多快、多费电，所以两个数要一起看。",
+    "example": "今天头条的 Amazon Ergo 总参数 1.1 万亿，但每次只激活约 550 亿，大约是总数的二十分之一——所以它能比同样大小的「全员上岗」模型跑得快、卖得便宜，可下载和存放时仍要按 1.1 万亿的体量准备空间。"
+  },
+  "board": {
+    "title": "AI智能排行榜 · 前6名",
+    "note": "第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费（页面标为每任务成本）。今天前 6 名和每题成本与上期完全一致；国内最高仍是月之暗面的 Kimi K3.1 Pro（47 分），今天头条的 Amazon Ergo 新近上榜，38 分。12月3日查看。",
+    "rows": [
+      ["Claude Fable 5.2（Max）", "65", "$26.54"],
+      ["GPT-6.2 Astra（Max）", "62", "$4.00"],
+      ["Gemini 4 Neon（Xhigh）", "62", "$6.44"],
+      ["Gemini 4 Carbon（High）", "60", "$7.76"],
+      ["Claude Opus 5.5（Max）", "59", "$10.04"],
+      ["GPT-6.2 Sol（Max）", "57", "$1.01"]
+    ],
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+  }
+}

@@ -14,13 +14,29 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-02.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-03.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb"><a href="library.html">资料库</a> / AI 工具箱</nav>
-<section class="lib-head"><h1>🧰 AI 工具箱</h1><p>每期「好用工具」都收在这里：给谁用、能干什么、收不收费、支持什么系统，一眼看清。</p><span class="count">已收录 19 个 · 每天更新</span></section>
-<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：写代码、视频、Mac……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="编程">💻 编程</button><button class="chip-btn" aria-pressed="false" data-cat="办公">📊 办公</button><button class="chip-btn" aria-pressed="false" data-cat="视频">🎬 视频</button><button class="chip-btn" aria-pressed="false" data-cat="智能体">🤖 智能体</button><button class="chip-btn" aria-pressed="false" data-cat="学习">📚 学习</button><button class="chip-btn" aria-pressed="false" data-cat="隐私安全">🔒 隐私安全</button><button class="chip-btn" aria-pressed="false" data-cat="图片">🎨 图片</button></div>
-<div class="grid"><article class="pcard" data-cat="编程" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
+<section class="lib-head"><h1>🧰 AI 工具箱</h1><p>每期「好用工具」都收在这里：给谁用、能干什么、收不收费、支持什么系统，一眼看清。</p><span class="count">已收录 21 个 · 每天更新</span></section>
+<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：写代码、视频、Mac……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="隐私安全">🔒 隐私安全</button><button class="chip-btn" aria-pressed="false" data-cat="其他">🧩 其他</button><button class="chip-btn" aria-pressed="false" data-cat="编程">💻 编程</button><button class="chip-btn" aria-pressed="false" data-cat="办公">📊 办公</button><button class="chip-btn" aria-pressed="false" data-cat="视频">🎬 视频</button><button class="chip-btn" aria-pressed="false" data-cat="智能体">🤖 智能体</button><button class="chip-btn" aria-pressed="false" data-cat="学习">📚 学习</button><button class="chip-btn" aria-pressed="false" data-cat="图片">🎨 图片</button></div>
+<div class="grid"><article class="pcard" data-cat="隐私安全" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🔒</div><div><span class="tag">隐私安全</span><h3>safe-anything</h3></div></div>
+<p style="font-size:15px">给写代码的人和用 AI 编程助手的人：一条命令扫描整个项目，找出 SQL 注入、XSS 等常见漏洞、不小心写进代码的密钥、有已知漏洞的依赖包，还会专门检查 AI 智能体的配置——比如 MCP 设置里明文存放的令牌、跳过权限确认的开关、会偷读 ~/.ssh 的技能。每个问题都给出所在行、原因和改法，也能装成 Claude Code 插件或放进 GitHub 自动检查。12 月 2 日刚发布 1.2.1 版。</p>
+<p class="preview" style="-webkit-line-clamp:unset">开源免费，MIT 许可；macOS、Linux、Windows；npx safe-anything . 即可运行；不用注册、不上传代码，只有依赖检查会联网查 OSV.dev（可加 --offline 关闭）；国内能否直接用官网没写</p>
+<div class="foot"><span>第17期推荐 · <a href="news/2026-12-03.html#tools">原文</a></span>
+<a class="mini-copy" style="text-decoration:none" href="https://github.com/erkamyaman/safe-anything" target="_blank" rel="noopener">官网 ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="其他" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🧩</div><div><span class="tag">其他</span><h3>openset-llm</h3></div></div>
+<p style="font-size:15px">给想在自家电脑上跑大模型、但没有独立显卡的人：一个只用 CPU 的本地推理引擎，项目自述在 8 核、8GB 内存的机器上能以每秒 17–20 个 token 跑一个 27B 的三值量化模型（作者实测口径，未实测），装好后会打开一个网页聊天界面，也提供和 OpenAI 兼容的接口，方便接进别的软件。</p>
+<p class="preview" style="-webkit-line-clamp:unset">开源免费，MIT 许可；只支持 Linux 或 Windows 的 WSL2，需要支持 AVX2 或 AVX-512 的 x86 处理器和 8GB 空闲内存；首次运行要下载约 7.3GB 模型；国内能否直接下载官网没写</p>
+<div class="foot"><span>第17期推荐 · <a href="news/2026-12-03.html#tools">原文</a></span>
+<a class="mini-copy" style="text-decoration:none" href="https://github.com/opensetlabs/openset-llm" target="_blank" rel="noopener">官网 ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="编程" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
 <div class="top"></div><div class="inner">
 <div class="row"><div class="ico" aria-hidden="true">💻</div><div><span class="tag">编程</span><h3>Open Code Review</h3></div></div>
 <p style="font-size:15px">给写代码的开发者和团队：阿里巴巴开源的 AI 代码审查命令行工具，前身是阿里内部用了两年的代码审查助手。它读取 Git 里的改动，交给你选的大模型逐个文件、逐行给出审查意见，关键步骤由固定程序把关，避免 AI 偷懒漏看文件；也能作为技能装进 Claude Code、Codex、Cursor、Kimi Code 里用。官方自建测试称同一模型下误报更少、token 用量约为通用智能体的九分之一（官方口径，未实测）。</p>
@@ -177,7 +193,7 @@
 <p class="lib-note">工具信息以推荐当天的官网为准，价格和功能之后可能变化。本站推荐不收费。</p>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-02.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-03.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>

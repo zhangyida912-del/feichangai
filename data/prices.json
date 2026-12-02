@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-01",
+  "checked": "2026-12-03",
   "note": "API 标准价，每百万 token。各家计价口径不同（缓存、分档、高峰低谷），以官方页面为准。",
   "rows": [
     {
@@ -100,6 +100,17 @@
       "cur": "USD",
       "note": "100 万 token 上下文内统一价",
       "src": "https://feichangai.vip/news/2026-11-18.html"
+    },
+    {
+      "vendor": "Amazon",
+      "model": "Amazon Ergo",
+      "id": "",
+      "input": 1.0,
+      "cached": 0.03,
+      "output": 3.0,
+      "cur": "USD",
+      "note": "Amazon Bedrock 价；Turbo 模式（预览）价格未公布",
+      "src": "https://aws.amazon.com/products/ergo/"
     },
     {
       "vendor": "DeepSeek",

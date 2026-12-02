@@ -1,88 +1,87 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cursor改名Grok Build，老用户照常用 · 非常AI第16期</title>
-<meta name="description" content="非常AI第16期：AI 编程工具 Cursor 正式改名 Grok Build，编辑器照常用、12 月 7 日起机器人改叫 @Build；外加 OpenAI 让云端 Codex 能自己开浏览器和桌面、Mistral 开放能同时搜图片视频文字的嵌入模型、Ai2 放出 4B 深度研究智能体、苹果 Siri AI 接入 20 多家新闻媒体、Google 允许保留搜索记录但不给 AI 训练，以及让 AI 回答新闻带出处的提示词、两个工具、Chrome 官方的 DevTools MCP、一篇测「AI 生成世界」记性的论文、AI小词典和模型榜单。">
+<title>亚马逊放出Ergo：能下载的大号编程模型 · 非常AI第17期</title>
+<meta name="description" content="非常AI第17期：亚马逊发布开放权重的编程与智能体模型 Ergo（1.1 万亿参数、可下载，API 每百万 token 输入 1 美元）；外加 Google DeepMind 开源预测细胞对药物反应的 CellGemma、Antigravity 新增论文数据整理和引用核查、Claude 上架 Apple Watch、ChatGPT 旧版语音 12 月 11 日停用，以及边走边想事的语音提示词、两个工具、宝玉的 Open Artifact、一篇让模型自己出题自学的论文、AI小词典和模型榜单。">
 <meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
-<meta property="og:title" content="Cursor改名Grok Build，老用户照常用 · 非常AI第16期"><meta property="og:description" content="非常AI第16期：AI 编程工具 Cursor 正式改名 Grok Build，编辑器照常用、12 月 7 日起机器人改叫 @Build；外加 OpenAI 让云端 Codex 能自己开浏览器和桌面、Mistral 开放能同时搜图片视频文字的嵌入模型、Ai2 放出 4B 深度研究智能体、苹果 Siri AI 接入 20 多家新闻媒体、Google 允许保留搜索记录但不给 AI 训练，以及让 AI 回答新闻带出处的提示词、两个工具、Chrome 官方的 DevTools MCP、一篇测「AI 生成世界」记性的论文、AI小词典和模型榜单。">
+<meta property="og:title" content="亚马逊放出Ergo：能下载的大号编程模型 · 非常AI第17期"><meta property="og:description" content="非常AI第17期：亚马逊发布开放权重的编程与智能体模型 Ergo（1.1 万亿参数、可下载，API 每百万 token 输入 1 美元）；外加 Google DeepMind 开源预测细胞对药物反应的 CellGemma、Antigravity 新增论文数据整理和引用核查、Claude 上架 Apple Watch、ChatGPT 旧版语音 12 月 11 日停用，以及边走边想事的语音提示词、两个工具、宝玉的 Open Artifact、一篇让模型自己出题自学的论文、AI小词典和模型榜单。">
 <meta property="og:url" content="https://feichangai.vip/">
 <meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cursor改名Grok Build，老用户照常用 · 非常AI第16期">
-<meta name="twitter:description" content="非常AI第16期：AI 编程工具 Cursor 正式改名 Grok Build，编辑器照常用、12 月 7 日起机器人改叫 @Build；外加 OpenAI 让云端 Codex 能自己开浏览器和桌面、Mistral 开放能同时搜图片视频文字的嵌入模型、Ai2 放出 4B 深度研究智能体、苹果 Siri AI 接入 20 多家新闻媒体、Google 允许保留搜索记录但不给 AI 训练，以及让 AI 回答新闻带出处的提示词、两个工具、Chrome 官方的 DevTools MCP、一篇测「AI 生成世界」记性的论文、AI小词典和模型榜单。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="亚马逊放出Ergo：能下载的大号编程模型 · 非常AI第17期">
+<meta name="twitter:description" content="非常AI第17期：亚马逊发布开放权重的编程与智能体模型 Ergo（1.1 万亿参数、可下载，API 每百万 token 输入 1 美元）；外加 Google DeepMind 开源预测细胞对药物反应的 CellGemma、Antigravity 新增论文数据整理和引用核查、Claude 上架 Apple Watch、ChatGPT 旧版语音 12 月 11 日停用，以及边走边想事的语音提示词、两个工具、宝玉的 Open Artifact、一篇让模型自己出题自学的论文、AI小词典和模型榜单。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css?v=3643c8d0"></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="news/2026-12-02.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="news/2026-12-03.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <section class="hero">
-  <span class="badge">第16期 <b>12月2日 星期三</b> · 7分钟读完</span>
-  <h1>Cursor改名Grok Build，老用户照常用</h1>
-  <p class="hello">早上好 👋 今天 7 分钟带你看完：用了好几年的 AI 编程工具 Cursor 改名叫 Grok Build 了，老用户要注意什么一次说清；OpenAI 的 Codex 现在能在云端自己开浏览器测网页，你合上电脑它照样干活；Mistral 和 Ai2 各放出一个能下载的小模型。后面还有让 AI 讲新闻时带出处的提示词、阿里开源的代码审查工具、Chrome 官方的 DevTools MCP 和一篇关于「AI 生成的世界记不记得路」的论文。</p>
+  <span class="badge">第17期 <b>12月3日 星期四</b> · 7分钟读完</span>
+  <h1>亚马逊放出Ergo：能下载的大号编程模型</h1>
+  <p class="hello">早上好 👋 今天 7 分钟：Google 开源抗癌研究模型，Claude 上了手表。</p>
 </section>
 
 
 
-<nav class="card toc" aria-label="本期目录"><h2><span class="em" aria-hidden="true">📌</span>今天看什么</h2><ol><li><a href="news/2026-12-02.html#item-02">Codex云端能自己开浏览器和桌面了</a></li><li><a href="news/2026-12-02.html#item-03">Mistral开源嵌入模型，图片视频文字一起搜</a></li><li><a href="news/2026-12-02.html#item-04">Ai2放出4B「深度研究」智能体</a></li><li><a href="news/2026-12-02.html#item-05">苹果Siri AI接入20多家新闻媒体</a></li><li><a href="news/2026-12-02.html#item-06">Google搜索记录可留，不给AI训练</a></li></ol><p class="more">头条在下面，外加今天可以试试、好用工具、GitHub 精选、今日论文、AI小词典和模型榜单 👇</p></nav>
+<nav class="card toc" aria-label="本期目录"><h2><span class="em" aria-hidden="true">📌</span>今天看什么</h2><ol><li><a href="news/2026-12-03.html#item-02">Google开源CellGemma，预测细胞对药的反应</a></li><li><a href="news/2026-12-03.html#item-03">Antigravity能帮你整理论文数据、查引用</a></li><li><a href="news/2026-12-03.html#item-04">Claude上架Apple Watch，抬手就能语音聊</a></li><li><a href="news/2026-12-03.html#item-05">ChatGPT旧版语音12月11日停用</a></li></ol><p class="more">头条在下面，外加今天可以试试、好用工具、GitHub 精选、今日论文、AI小词典和模型榜单 👇</p></nav>
 
 <article class="card lead" id="item-01">
-  <div class="sec-title"><span class="em" aria-hidden="true">🔥</span>今日头条 <span class="st st-ok">已上线</span></div>
-  <h2>Cursor改名Grok Build，老用户照常用</h2>
-  <div class="tldr">AI 编程编辑器 Cursor 在官方论坛宣布：把 Cursor 和 SpaceXSI（Grok 系列产品的开发方）的编程产品合并成一个名字 Grok Build。Cursor 编辑器从此叫「Grok Build 桌面版」，原来的 Grok Build 命令行工具变成它的终端搭档。官方强调编辑器、智能体会话和第三方模型都照旧能用。</div>
-  <p>谁受影响：所有 Cursor 用户。据官方公告，核心使用体验不变——编辑器本身、正在跑的智能体（会自己动手写代码的 AI）会话、接入的第三方模型都和以前一样。公告没有提价格、套餐或账号上的任何变化。需要手动改的只有一处：从 12 月 7 日起，在 Slack、GitHub、Linear、Jira 等应用里召唤 AI 时，要把 @Cursor 换成 @Build；命令行和 API 里调用 agent 的自动化脚本照常工作。</p><p>新东西有哪些：桌面版重写了「智能体窗口」，官方称响应速度快约 3 倍（官方口径，未实测），今天起开放测试，未来几周逐步推广；同一套底子还做了网页版；项目改成支持多人协作，加了电脑操作（computer use）能力；通过 SSH（远程登录另一台机器的方式）跑的智能体，现在合上笔记本也能继续干活。终端版则接入了 Cursor 的智能体框架和 Anthropic、Google 及开放模型，还能用 /import-claude、/resume-codex 等命令把 Claude Code 和 Codex 里的会话接过来。</p><p>要注意的：据媒体报道，SpaceX 今年 8 月收购了 Cursor，这次改名是整合的一步。官方论坛也说「名称、分类和链接还可能再调整」。Grok 官网的同名公告本站没能打开，以上细节以 Cursor 官方论坛的公告为准；国内能否正常使用，公告没写。</p>
-  <div class="why"><b>💡 为什么重要</b>对普通用户：如果你只是在用 Cursor 写写代码，打开软件照常用就行，名字和图标变了而已；在团队聊天工具里 @ 机器人的，记得 12 月 7 日后改叫 @Build。对开发者：看清楚官方承诺的是「核心体验不变、自动化脚本照常」，但产品已归 SpaceX 体系，后续默认模型、定价和数据政策会不会跟着变，公告没说，值得持续留意；依赖 @Cursor 触发的团队工作流要提前改。</div>
-  <div class="facts"><div class="fact"><span>改名生效</span><b class="hot">Cursor 编辑器 → Grok Build 桌面版</b></div><div class="fact"><span>@Cursor 改 @Build</span><b>2026-12-07 起</b></div><div class="fact"><span>新智能体窗口</span><b>开放测试，官方称快约 3 倍</b></div><div class="fact"><span>价格和套餐</span><b>公告未提任何变化</b></div></div>
-  <div class="src"><span class="chip">Cursor 官方论坛公告已核读；Grok 官网公告页未能打开</span><br>来源日期：2026-11-30（美国时间）<br><a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623" target="_blank" rel="noopener">Cursor 官方论坛：Cursor is now Grok Build（英文） ↗</a></div>
+  <div class="sec-title"><span class="em" aria-hidden="true">🔥</span>今日头条 <span class="st st-dl">可下载</span></div>
+  <h2>亚马逊放出Ergo：能下载的大号编程模型</h2>
+  <div class="tldr">亚马逊发布 Amazon Ergo：一个专攻写代码和智能体任务的大模型，模型权重放在 Hugging Face 上，任何人都能免费下载、商用和微调；不想自己部署的，可以在亚马逊云的 Bedrock 上按量调用，每百万 token 输入 1 美元、输出 3 美元。</div>
+  <p>谁能用：开发者可以在 Hugging Face 下载权重自己跑，也能在 Amazon Bedrock 上直接调 API。官方说它能接进 Claude Code、Codex、Kiro、OpenCode 这类编程工具当「大脑」。规格上，它是 MoE（混合专家）模型，总参数 1.1 万亿、每次只调用其中约 550 亿（见今日小词典「激活参数」），一次能读 100 万 token 的上下文，最多输出 12.8 万 token。</p><p>多少钱：权重免费。Bedrock 上每百万 token 输入 1 美元、缓存输入 0.03 美元、输出 3 美元，官方称速度每秒 400 多个 token；还有一个每秒约 2200 token 的「Turbo 模式」在小范围预览，价格没公布。亚马逊称在 7 项编程测试里它都是美国开放权重模型第一（官方口径，未实测）；但它自己公布的对比表里，月之暗面的 Kimi K3.1 Pro 在多项测试上分数更高。第三方 Artificial Analysis 智能指数给 Ergo 打了 38 分，Kimi K3.1 Pro 是 47 分。</p><p>要注意的：这是「开放权重」，不是开源——许可证是亚马逊自己的 Amazon Ergo Open-Weights License，可以免费商用，但要遵守它的使用政策。它只认文字，不能看图片和截图；每次都会先「想一想」，简单问题也要多花输出 token；官方也承认首次答对率不如最强的闭源模型，建议让智能体自己检查改动。自己部署门槛很高：最小的 MXFP4 版本就有 626GB。国内能否用 Bedrock，官方页面没写。</p>
+  <div class="why"><b>💡 为什么重要</b>对普通用户：短期内你不会直接「用」到 Ergo，但它会让编程工具多一个便宜的选择——输出价每百万 token 3 美元，比主流闭源旗舰低不少，以后一些 AI 编程产品可能拿它降成本。对开发者：这是少见的大厂级开放权重编程模型，可以私有部署、按自己的代码库微调；但分数上它并没有超过国内的 Kimi K3.1 Pro，选型时值得把两者放在一起试，同时看清许可证里的使用政策。</div>
+  <div class="facts"><div class="fact"><span>Bedrock 价格（每百万 token）</span><b class="hot">输入 $1／输出 $3</b></div><div class="fact"><span>参数</span><b>总 1.1 万亿，激活约 550 亿</b></div><div class="fact"><span>上下文</span><b>100 万 token，只支持文字</b></div><div class="fact"><span>许可</span><b>亚马逊自有开放权重许可，可商用</b></div></div>
+  <div class="src"><span class="chip">AWS 产品页、Hugging Face 模型卡、AWS AI 服务卡已核读；亚马逊新闻页未能打开</span><br>来源日期：2026-12-01<br><a href="https://aws.amazon.com/products/ergo/" target="_blank" rel="noopener">AWS 官方：Amazon Ergo 产品页（英文） ↗</a><br><a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener">Hugging Face 模型卡：Amazon-FMR/Ergo（英文） ↗</a><br><a href="https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html" target="_blank" rel="noopener">AWS AI 服务卡：Amazon Ergo（英文） ↗</a></div>
 </article>
 
 <section class="card" id="flash">
   <div class="sec-title"><span class="em" aria-hidden="true">⚡</span>快讯</div>
-  <ul class="flash-list"><li id="item-02"><h3><span class="em" aria-hidden="true">🖥️</span><span>Codex云端能自己开浏览器和桌面了 <span class="st st-part">部分开放</span></span></h3><p>OpenAI 的 Codex 文档更新：云端任务里，Codex 可以用浏览器和桌面去操作网站、软件，自己搭好网页再点点看有没有毛病；你能通过只有自己能打开的私密 HTTPS 链接预览它做的东西，也能从桌面 App 用 SSH 连进去。不用先连代码仓库，选「Default environment」直接描述任务就能开始，任务的虚拟机状态默认最多可恢复 7 天。文档也写明，浏览器和电脑操作不是每个云端任务都有。</p><div class="src"><span class="chip">OpenAI Codex 官方文档已核读；OpenAI 开发者账号的发布帖未能打开，发布日期按媒体报道</span>来源日期：2026-11-30 前后（媒体 12-01 报道） · <a href="https://learn.chatgpt.com/docs/environments/cloud-environments" target="_blank" rel="noopener" aria-label="原文：Codex云端能自己开浏览器和桌面了（新窗口打开）">原文 ↗</a></div></li><li id="item-03"><h3><span class="em" aria-hidden="true">🧭</span><span>Mistral开源嵌入模型，图片视频文字一起搜 <span class="st st-dl">可下载</span></span></h3><p>Mistral 发布 Mistral Multimodal Embed（代号 Clipstral），12.4 亿参数，Apache 2.0 许可、可以下载。它能把图片、视频和多种语言的文字都变成同一种「数字坐标」（见今日小词典），于是可以用一句话去搜相关的图片和视频片段。Mistral 称在 37 项测试里，它是 40 亿参数以内搜图、搜视频最准的开放模型（官方口径，未实测），一块 H100 显卡就能跑。不擅长文档、大量文字的截图和代码。</p><div class="src"><span class="chip">Mistral 官方博客与 Hugging Face 模型卡已核读</span>来源日期：2026-11-30 · <a href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank" rel="noopener" aria-label="原文：Mistral开源嵌入模型，图片视频文字一起搜（新窗口打开）">原文 ↗</a></div></li><li id="item-04"><h3><span class="em" aria-hidden="true">🔎</span><span>Ai2放出4B「深度研究」智能体 <span class="st st-dl">可下载</span></span></h3><p>Ai2 发布 DR Tulu 2：一个只有 40 亿参数、会自己上网搜资料写研究报告的智能体模型，基于 Qwen3.5-4B 训练，模型权重、训练环境、数据和代码都公开。它的训练搜索全在「模拟搜索引擎」里进行，Ai2 称搜索接口花费从约 4548 美元降到约 17.5 美元，在 10 项测试中的 9 项超过此前的开放深度研究智能体，平均分和大得多的 Qwen3.5-397B 只差 0.9 分（官方口径，未实测）。各部分的许可证官方博客没写。</p><div class="src"><span class="chip">Ai2 官方博客已核读</span>来源日期：2026-12-01 · <a href="https://allenai.org/blog/dr-tulu2" target="_blank" rel="noopener" aria-label="原文：Ai2放出4B「深度研究」智能体（新窗口打开）">原文 ↗</a></div></li><li id="item-05"><h3><span class="em" aria-hidden="true">📰</span><span>苹果Siri AI接入20多家新闻媒体 <span class="st st-beta">测试中</span></span></h3><p>苹果宣布和美联社、BBC、CNN、《卫报》、《华盛顿邮报》、ABC（澳大利亚广播公司）、朝鲜日报等 20 多家新闻机构达成商业合作，Siri AI 回答时事问题时会用上它们过去和实时的报道，回答里附上来源链接，点进去就是媒体自己的页面。Siri AI 目前仍是测试版，需要支持 Apple 智能的设备和 iOS 等 27.2 及以上系统，支持英、法、日、韩、葡、西六种语言，暂不在欧盟的 iPhone、iPad 和手表上提供。合作金额苹果没公布。</p><div class="src"><span class="chip">Apple Newsroom 官方新闻稿已核读</span>来源日期：2026-11-30 · <a href="https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/" target="_blank" rel="noopener" aria-label="原文：苹果Siri AI接入20多家新闻媒体（新窗口打开）">原文 ↗</a></div></li><li id="item-06"><h3><span class="em" aria-hidden="true">🔒</span><span>Google搜索记录可留，不给AI训练 <span class="st st-part">部分开放</span></span></h3><p>Google 推出一个新开关：你可以继续保留「搜索服务记录」（方便个性化推荐），同时选择不让今后在搜索、地图、购物等服务里的活动拿去训练它的生成式 AI。此前想不被拿去训练，只能把搜索记录整个关掉。官方说这个设置会在接下来几个月里分批向全球推出，所以你的账号可能暂时还看不到；帮助页提醒，没删除的旧记录在改设置后仍可能被使用。</p><div class="src"><span class="chip">Google 官方博客与搜索帮助中心已核读</span>来源日期：2026-11-30 · <a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/" target="_blank" rel="noopener" aria-label="原文：Google搜索记录可留，不给AI训练（新窗口打开）">原文 ↗</a></div></li></ul>
+  <ul class="flash-list"><li id="item-02"><h3><span class="em" aria-hidden="true">🧬</span><span>Google开源CellGemma，预测细胞对药的反应 <span class="st st-dl">可下载</span></span></h3><p>Google DeepMind 发布 CellGemma：基于 Gemma 4 E4B 的开放模型，用 5.64 亿多个「细胞状态」训练，能预测人体细胞遇到药物、基因改动后会怎么变，让研究者先在电脑上大批量「虚拟筛药」。官方说一块工作站显卡就能跑，权重在 Hugging Face，Apache 2.0 许可。团队用它从 1.5 万种药里挑出候选，在甲状腺癌细胞实验中让 CAR T 细胞（一种改造过的免疫细胞）能识别并清除原本「隐身」的肿瘤细胞——这只是实验室里的概念验证，离用到病人身上还远。</p><div class="src"><span class="chip">Google 官方博客已核读</span>来源日期：2026-12-01 · <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener" aria-label="原文：Google开源CellGemma，预测细胞对药的反应（新窗口打开）">原文 ↗</a></div></li><li id="item-03"><h3><span class="em" aria-hidden="true">📚</span><span>Antigravity能帮你整理论文数据、查引用 <span class="st st-ok">已上线</span></span></h3><p>Google DeepMind 给 Antigravity（Google 的 AI 编程和科研工作台）上了一个「科学文献」插件：Dataset Curator 能从一批论文的正文、图表和附件里抽出数据，每个数都能点回原文位置；Citation Checker 会逐条检查参考文献是否真实存在，再去读开放获取的原文，判断引用的说法有没有依据。官方自测在 17 篇论文上，查出问题引用的准确率约 90%、召回率约 70%（官方口径，未实测），也就是说没被标出的不一定没问题。付费墙后的论文它读不到；价格和开放地区博客没写。</p><div class="src"><span class="chip">Google DeepMind 官方博客已核读</span>来源日期：2026-12-01 · <a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" rel="noopener" aria-label="原文：Antigravity能帮你整理论文数据、查引用（新窗口打开）">原文 ↗</a></div></li><li id="item-04"><h3><span class="em" aria-hidden="true">⌚</span><span>Claude上架Apple Watch，抬手就能语音聊 <span class="st st-ok">已上线</span></span></h3><p>Anthropic 推出 Claude 的 Apple Watch 版，所有套餐（包括免费版）都能用，企业版默认关闭。需要 watchOS 26 以上，并配对装了最新版 Claude 的 iPhone；设好后手表连着 Wi-Fi 或蜂窝网络就能单独用，但大约每 14 天要把 iPhone 放在旁边重新登录一次。手表上能读位置、日历和提醒事项，但不能新建或修改日程。</p><div class="src"><span class="chip">Claude 官方更新日志与帮助中心已核读</span>来源日期：2026-12-01 · <a href="https://support.claude.com/en/articles/18637277" target="_blank" rel="noopener" aria-label="原文：Claude上架Apple Watch，抬手就能语音聊（新窗口打开）">原文 ↗</a></div></li><li id="item-05"><h3><span class="em" aria-hidden="true">🎙️</span><span>ChatGPT旧版语音12月11日停用 <span class="st st-soon">仅预告</span></span></h3><p>OpenAI 帮助中心写明：ChatGPT 的「高级语音」和「标准语音」将在 2026 年 12 月 11 日停用，之后在设置里选不到它们，原来用这两种的人会被自动换到「实时语音」（Live voice，由能边听边说的 GPT-Live 模型驱动）。两个例外：自定义 GPT 的语音和视频通话、共享屏幕暂时还走高级语音。以前的语音对话记录会保留，能接着用文字或语音聊。</p><div class="src"><span class="chip">OpenAI 帮助中心已核读</span>来源日期：2026-12-11 生效（帮助中心近日更新） · <a href="https://help.openai.com/en/articles/20001638" target="_blank" rel="noopener" aria-label="原文：ChatGPT旧版语音12月11日停用（新窗口打开）">原文 ↗</a></div></li></ul>
 </section>
 
 <section class="card try" id="try">
   <div class="sec-title"><span class="em" aria-hidden="true">🧪</span>今天可以试试</div>
-  <h3>问AI新闻时，让它给出处、分清事实和观点</h3>
-  <p>Siri、豆包、Kimi、ChatGPT 这些 AI 现在都能联网回答时事，但它们也会把传闻说得跟事实一样。下次问「最近某某事怎么样了」，在问题后面加上下面这段要求，答案会更好核对。</p>
-  <div class="prompt" id="prompt-text">请回答我下面这个关于新闻时事的问题：【在这里写你的问题】
-回答时请遵守：
-1. 先用两三句话说结论，再展开；
-2. 每个关键说法后面都标上来源（媒体或机构名称＋发布日期＋链接），没有来源的就写「未找到来源」；
-3. 把内容分成三类分别列出：已证实的事实、当事方或媒体的说法、你的推测；
-4. 如果不同来源说法不一致，把分歧列出来，不要替我选边；
-5. 最后告诉我：这件事最近一次更新是什么时候，哪些细节还没有定论。</div>
+  <h3>边走路边用语音和AI把一件事想清楚</h3>
+  <p>Claude 上了手表，ChatGPT、豆包、Kimi 的手机 App 也都能语音聊天。散步、通勤时脑子里转着一件事（要不要换工作、周末的活动怎么办），可以先对它念一遍下面这段话，再开口聊。因为是用耳朵听，要求它每次只说一点点。</p>
+  <div class="prompt" id="prompt-text">接下来我们用语音聊，我在走路，不方便看屏幕。我想想清楚一件事：【用一两句话说你在想的事】
+请这样陪我想：
+1. 每次只说两三句话，然后只问我一个问题，等我回答；
+2. 先帮我弄清楚我真正想要的结果是什么，再一起列选项；
+3. 每个选项帮我说一个最大的好处和一个最大的风险，别替我做决定；
+4. 我说「总结」的时候，用不超过五句话复述：我的目标、我倾向的选项、还没想清楚的地方，以及今天就能做的一小步。</div>
   <button class="copy-btn" data-copy="#prompt-text">复制提示词</button>
-  <p class="tip">💡 AI 给的链接也可能是编的或张冠李戴，重要的事点开原文看一眼；涉及钱、健康、法律的新闻（比如政策变化、药品、投资），以官方发布为准，AI 不能代替专业人士的意见。</p>
+  <p class="tip">💡 走路时注意安全，过马路别分心看屏幕；语音聊天的内容可能会被保存，不要说出密码、证件号这类信息。涉及钱、健康、法律的大决定，AI 只能帮你理思路，不能代替专业人士。</p>
 </section>
 
-<section class="card" id="tools"><div class="sec-title"><span class="em" aria-hidden="true">🧰</span>好用工具</div><ul class="tools-list"><li><h4>Open Code Review</h4><p>给写代码的开发者和团队：阿里巴巴开源的 AI 代码审查命令行工具，前身是阿里内部用了两年的代码审查助手。它读取 Git 里的改动，交给你选的大模型逐个文件、逐行给出审查意见，关键步骤由固定程序把关，避免 AI 偷懒漏看文件；也能作为技能装进 Claude Code、Codex、Cursor、Kimi Code 里用。官方自建测试称同一模型下误报更少、token 用量约为通用智能体的九分之一（官方口径，未实测）。</p><p class="tag">开源免费，Apache 2.0 许可；Windows、macOS、Linux；npm install -g @alibaba-group/open-code-review 安装；模型调用费用自付；内置阿里百炼、火山方舟、DeepSeek、Kimi、腾讯混元等国内服务商，国内可用 · <a href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener">官网 ↗</a></p></li><li><h4>Obsidian Skills</h4><p>给用 Obsidian 记笔记的人：Obsidian 官方 GitHub 组织发布的一套 AI 技能包，装进 Claude Code、Codex、Cursor 等智能体后，AI 能正确写 Obsidian 特有的双链、属性和标注格式，编辑 Bases 数据表和 Canvas 白板，用命令行管理你的笔记库，还能把网页去掉广告杂乱后存成干净的 Markdown 笔记。11 月 26 日刚更新。</p><p class="tag">开源免费，MIT 许可；需要 Obsidian 和一个支持技能的 AI 智能体（Claude、ChatGPT、Cursor 等可从插件目录直接添加）；智能体本身可能收费；国内能否直接用官网没写 · <a href="https://github.com/obsidianmd/obsidian-skills" target="_blank" rel="noopener">官网 ↗</a></p></li></ul></section>
+<section class="card" id="tools"><div class="sec-title"><span class="em" aria-hidden="true">🧰</span>好用工具</div><ul class="tools-list"><li><h4>safe-anything</h4><p>给写代码的人和用 AI 编程助手的人：一条命令扫描整个项目，找出 SQL 注入、XSS 等常见漏洞、不小心写进代码的密钥、有已知漏洞的依赖包，还会专门检查 AI 智能体的配置——比如 MCP 设置里明文存放的令牌、跳过权限确认的开关、会偷读 ~/.ssh 的技能。每个问题都给出所在行、原因和改法，也能装成 Claude Code 插件或放进 GitHub 自动检查。12 月 2 日刚发布 1.2.1 版。</p><p class="tag">开源免费，MIT 许可；macOS、Linux、Windows；npx safe-anything . 即可运行；不用注册、不上传代码，只有依赖检查会联网查 OSV.dev（可加 --offline 关闭）；国内能否直接用官网没写 · <a href="https://github.com/erkamyaman/safe-anything" target="_blank" rel="noopener">官网 ↗</a></p></li><li><h4>openset-llm</h4><p>给想在自家电脑上跑大模型、但没有独立显卡的人：一个只用 CPU 的本地推理引擎，项目自述在 8 核、8GB 内存的机器上能以每秒 17–20 个 token 跑一个 27B 的三值量化模型（作者实测口径，未实测），装好后会打开一个网页聊天界面，也提供和 OpenAI 兼容的接口，方便接进别的软件。</p><p class="tag">开源免费，MIT 许可；只支持 Linux 或 Windows 的 WSL2，需要支持 AVX2 或 AVX-512 的 x86 处理器和 8GB 空闲内存；首次运行要下载约 7.3GB 模型；国内能否直接下载官网没写 · <a href="https://github.com/opensetlabs/openset-llm" target="_blank" rel="noopener">官网 ↗</a></p></li></ul></section>
 
-<section class="card repo" id="repo"><div class="sec-title"><span class="em" aria-hidden="true">🐙</span>GitHub 精选</div><h3>ChromeDevTools/chrome-devtools-mcp <span class="kind">MCP</span></h3><p>Chrome 团队官方的「给 AI 用的开发者工具」。它是一个 MCP 服务器（让 AI 助手调用外部工具的标准接口），也带一个命令行工具，装上后 Claude、Cursor、Copilot 等编程助手可以直接打开并操控一个真实的 Chrome：点页面、截图、看网络请求和控制台报错、录制性能数据找卡顿。还附带 7 个技能，教 AI 查无障碍问题、Cookie 登录问题、内存泄漏和页面加载慢。</p><p class="tip"><b>适合谁：</b>做网页和前端的开发者，想让 AI 自己打开浏览器复现 bug、查性能问题；需要会在编程助手里配置 MCP。</p><div class="prompt" id="repo-how">npx -y chrome-devtools-mcp@latest</div><button class="copy-btn" data-copy="#repo-how">复制安装命令</button><div class="repo-meta"><span>📄 Apache 2.0</span><span>🕒 最近更新 2026-12-01</span><span>👤 Google Chrome DevTools 团队官方（GitHub 组织 ChromeDevTools）</span></div><p class="tip">⚠️ 它会在你电脑上启动并控制 Chrome，AI 能看到、修改浏览器里的任何数据，README 提醒不要在里面打开不想让 AI 看到的账号和个人信息，最好用单独的浏览器配置。默认会向 Google 发送使用统计，可加 --no-usage-statistics 关闭；性能工具可能把网址发给 Google 的 CrUX 接口查真实用户数据，可加 --no-performance-crux 关闭。</p><div class="src"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></section>
+<section class="card repo" id="repo"><div class="sec-title"><span class="em" aria-hidden="true">🐙</span>GitHub 精选</div><h3>JimLiu/open-artifact <span class="kind">Skill</span></h3><p>让任何 AI 编程助手都能做出「能打开、能改、能评论」的东西，而不只是一堆文件。你对 Claude Code、Codex、Cursor 等说「做个 6 页的路演幻灯片」「画三版落地页」，它会在你电脑上生成一个文件夹，再用本地网页打开成真正的编辑器：幻灯片、设计稿、白板、表格、数据看板、文档、短动画等 9 种类型，可以手动改标题、挪便签、留评论、导出 PDF／PPTX，再一键把评论发回给 AI 接着改。前身是作者的 baoyu-design。</p><p class="tip"><b>适合谁：</b>常用 AI 编程助手、又想让它直接出幻灯片、设计稿或表格的人；需要会装 Node.js 和给编程助手装插件。</p><div class="repo-meta"><span>📄 Apache 2.0</span><span>🕒 最近更新 2026-12-02</span><span>👤 社区项目，作者宝玉（GitHub：JimLiu）</span></div><p class="tip">⚠️ 会在你电脑上运行一个本地服务和插件，AI 会在指定文件夹里读写文件；README 说一切在本机运行、不需要账号也不上传，但页面里要调用模型时会用你自己填的 API 密钥或已装的 AI 应用，调用 MCP 连接器前要逐个允许。文档提醒：别人做的文件、评论都只当数据看，AI 要在聊天里先问你才能执行命令或打开外部链接。作者目前不接受外部代码贡献，有问题可以提 issue。</p><div class="src"><a href="https://github.com/JimLiu/open-artifact" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></section>
 
 <section class="card paper" id="paper">
   <div class="sec-title"><span class="em" aria-hidden="true">📄</span>今日论文</div>
-  <h3>AI生成的「可走进去的世界」，记不住路</h3>
-  <p>「世界模型」是一类能根据你按的方向键实时生成画面的 AI，像一段可以走进去的视频。南京大学 NJU-LINK 实验室等团队做了一套测试 LongWM-Bench：300 个任务，每次连续玩 1 到 3 分钟，一半考「指哪走哪」，一半考「绕一圈回来，原地的东西还在不在」。据作者，测了 12 个模型后发现：画面好看不等于靠谱——同时前进加转向时，有模型到后段方向准确率从约 91% 掉到约 65%；放飞的气球有时会悬在半空不动，「事情接着发展」这一项最高才 35.7 分（满分 100）。</p>
-  <p class="pname">LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction（2026-11-26）</p>
-  <div class="src"><a href="https://huggingface.co/papers/2611.36088" target="_blank" rel="noopener">论文页面 ↗</a></div>
+  <h3>不给数据，让模型自己出题自己学</h3>
+  <p>大模型想变强，通常要人准备大量题目和答案。伊利诺伊大学厄巴纳-香槟分校（UIUC）团队的 OPSE 方法换了个思路：让模型自己出题、自己写提示，再用这些「自产」的内容教自己（一种自我蒸馏），全程不需要外部数据。据作者，在三个模型家族、四个数学测试上，只做一轮平均准确率就提高 1.5 到 3.3 个百分点；Qwen3-4B 从 55.7% 升到一轮后的 59.0%、三轮后的 62.6%。目前只在数学题上验证过。</p>
+  <p class="pname">Zero-Data On-Policy Self-Evolution of Large Language Models（2026-11-30）</p>
+  <div class="src"><a href="https://huggingface.co/papers/2612.00577" target="_blank" rel="noopener">论文页面 ↗</a></div>
 </section>
 
-<section class="card word" id="word"><div class="sec-title"><span class="em" aria-hidden="true">📖</span>AI小词典</div><h3><span class="term">嵌入</span>把内容变成一串坐标</h3><p>嵌入（embedding）是把一段文字、一张图片或一段视频，变成一长串数字（常见几百到几千个），可以想成它在「意思地图」上的坐标。意思相近的内容，坐标也挨得近，所以电脑不用逐字比对，算一算距离就能找到「意思最像的」。AI 搜索、相似图推荐、让聊天机器人先查资料再回答（RAG），背后大多靠它。</p><p class="tip">举个例子：今天快讯里 Mistral 的 Clipstral 就是嵌入模型：它把每张图、每段视频和每句话都变成 1024 个数字，你输入「海边日落」，它就去找坐标最接近的那些图片和视频。</p></section>
+<section class="card word" id="word"><div class="sec-title"><span class="em" aria-hidden="true">📖</span>AI小词典</div><h3><span class="term">激活参数</span>每次真正上岗的那部分</h3><p>很多大模型是 MoE（混合专家）结构：里面有很多组「专家」，但每处理一个字块，只叫其中几个来干活。模型的全部参数叫「总参数」，每次真正参与计算的那部分叫「激活参数」。总参数决定模型「肚子里有多少货」、要占多大存储；激活参数大致决定每次算得多快、多费电，所以两个数要一起看。</p><p class="tip">举个例子：今天头条的 Amazon Ergo 总参数 1.1 万亿，但每次只激活约 550 亿，大约是总数的二十分之一——所以它能比同样大小的「全员上岗」模型跑得快、卖得便宜，可下载和存放时仍要按 1.1 万亿的体量准备空间。</p></section>
 
 <section class="card" id="board">
   <div class="sec-title"><span class="em" aria-hidden="true">🏆</span>AI智能排行榜 · 前6名</div>
   <table><thead><tr><th>#</th><th>模型</th><th class="num">得分</th><th class="num">每题成本</th></tr></thead><tbody><tr><td class="rk">1</td><td>Claude Fable 5.2（Max）</td><td class="num">65</td><td class="num">$26.54</td></tr><tr><td class="rk">2</td><td>GPT-6.2 Astra（Max）</td><td class="num">62</td><td class="num">$4.00</td></tr><tr><td class="rk">3</td><td>Gemini 4 Neon（Xhigh）</td><td class="num">62</td><td class="num">$6.44</td></tr><tr><td class="rk">4</td><td>Gemini 4 Carbon（High）</td><td class="num">60</td><td class="num">$7.76</td></tr><tr><td class="rk">5</td><td>Claude Opus 5.5（Max）</td><td class="num">59</td><td class="num">$10.04</td></tr><tr><td class="rk">6</td><td>GPT-6.2 Sol（Max）</td><td class="num">57</td><td class="num">$1.01</td></tr></tbody></table>
-  <p class="note">第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费（页面标为每任务成本）。今天页面表格前 6 名和每题成本与上期完全一致，没有变化；国内最高仍是月之暗面的 Kimi K3.1 Pro（47 分）。12月2日查看。 <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">完整榜单 ↗</a></p>
+  <p class="note">第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费（页面标为每任务成本）。今天前 6 名和每题成本与上期完全一致；国内最高仍是月之暗面的 Kimi K3.1 Pro（47 分），今天头条的 Amazon Ergo 新近上榜，38 分。12月3日查看。 <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">完整榜单 ↗</a></p>
 </section>
 
 <div class="end"><p class="bye">今天就到这儿，明天见 👋</p>
 <p>觉得有用，就转发给一个也在关注 AI 的朋友 🙌</p>
-<p>每条都核对过官方原文。<a href="verification-2026-12-02.html">本期核验记录</a> · <a href="archive.html">往期存档</a></p></div>
+<p>每条都核对过官方原文。<a href="verification-2026-12-03.html">本期核验记录</a> · <a href="archive.html">往期存档</a></p></div>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-02.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-03.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>

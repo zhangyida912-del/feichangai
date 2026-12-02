@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第17期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第17期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-03.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第17期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=3643c8d0"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-03.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第17期核验记录
+核验日期：2026-12-03，Asia/Taipei。本期1条头条＋4条快讯，覆盖12月1日至2日（美国时间）的原始材料。今日趣闻没有找到能核对一手来源的新鲜候选，按规则空缺。
+本次运行无人值守，部分网页因抓取权限未能打开（见各段与「未采用的线索」）；被拒的链接没有重试，改用搜索结果里的链接或其他官方页面。
+## 头条依据
+各家日报最新一期的头条或第一条：
+- The Rundown AI（12-02 期「Amazon, the open-weight AI lab」）：头条为亚马逊开放权重模型 Ergo；其余为 Meta Muse Charm 开售、Google DeepMind CellGemma
+- The Neuron（12-02「Everything That Happened in AI Today」）：第一条为 Nvidia 与 SpaceX 的太空数据中心硬件 Kyber Galaxy；「Top Treats」含 CellGemma、DR Tulu 2（上期已写）、Nvidia 本地 AI 工具
+- Superhuman AI：最新可读的一期为 12-01「Amodei &amp; Altman sound the alarm」（两家 CEO 关于 AI 监管的文章，观点类），12-02 期主页未列出
+- The Deep View、Ben's Bites、TLDR AI：抓取被拒（PROVENANCE_REQUIRED），未能读到
+- 另参考 AIToolly 12-02 汇总（第一条为 Nvidia CEO 相关人事传闻，不在范围）
+Nvidia／SpaceX 太空硬件属于数据中心硬件，Superhuman 头条属观点，均不在本站优先范围；可读到的各家头条互不相同，选对开发者影响最大、有官方原文的 Amazon Ergo（The Rundown 头条，AIToolly 同时收录）。Rundown 的另一条 CellGemma 同时出现在 The Neuron 工具栏，放进快讯。
+## 01 Amazon Ergo（头条）
+出处：AWS 产品页 https://aws.amazon.com/products/ergo/ （FAQ 全文核读，页面无日期）；Hugging Face 模型卡 https://huggingface.co/Amazon-FMR/Ergo （发布日期 2026-12-01，开发方 Amazon Frontier Model Research）；AWS AI 服务卡 https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html （「current as of December 1, 2026」）。亚马逊新闻页 https://www.aboutamazon.com/amazon-ergo 两次抓取均被拒（PROVENANCE_REQUIRED／client_error），未读到。
+线索来源：The Rundown AI 12-02 头条；AIToolly 12-02 汇总；WebSearch。
+状态「可下载」依据：模型卡写明权重在 Hugging Face，免费，允许运行、微调、修改、再分发和商用（受可接受使用政策约束）。
+原文核对要点：总参数 1.1T、激活 55B，256 个路由专家（每 token 激活 8 个）＋1 个共享专家；上下文 1,048,576 token，最大输出 131,072；许可证 Amazon Ergo Open-Weights License（产品页 FAQ 写作 Amazon Ergo Open Weight License）；MXFP4 626GB、MXFP8 1.17TB、BF16 2.22TB；Bedrock 价每百万 token 输入 $1、缓存输入 $0.03、输出 $3，400+ token/s；Turbo 模式约 2200 token/s 有限预览、价格待公布；FAQ 称可配合 Claude Code、Codex、Kiro、OpenCode；7 项编程测试均为美国开放权重模型第一（官方口径）；模型卡对比表中 Kimi K3.1 Pro 在 DeepSWE（77.9 对 74.2）、Terminal-Bench 4.0（63.3 对 46.2）等多项高于 Ergo；局限：只支持文字输入、总是先推理、首次准确率落后最强闭源模型、可能自信地写出错误代码。
+边界：「开放权重」不写成开源；Rundown 所说「Artificial Analysis 评为美国第一开放模型」未在官方页面看到，不写，改写 AA 排行榜页面上实际看到的 38 分（Kimi K3.1 Pro 47 分）；FrontierSWE v2 两页数字不一致（31.5／32.0），正文不写具体分数；Bedrock 地区、语言列表、硬件需求官方页面没写，国内可用性写「没写」；Bedrock 的 API 模型名未见，价格表 id 留空。
+## 02 CellGemma（快讯）
+出处：Google 官方博客 https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/ （2026-12-01，作者 Shekoofeh Azizi、Joelle Barral）。DeepMind 博客同名页与无斜杠的 blog.google 链接首次抓取被拒，改用搜索结果链接后读到。
+线索来源：The Rundown AI 12-02；The Neuron 12-02 Top Treats；AIToolly。
+状态「可下载」依据：博客链接 Hugging Face 权重 google/cellgemma-e4b，写明 Apache 2.0。
+原文核对要点：基于 Gemma 4 E4B 架构；训练数据超过 5.64 亿个细胞状态；单块现代工作站 GPU 可运行；基因组范围约 2 万个基因、1.5 万种药物的虚拟筛选，超过 100 万次模拟；目标是提高肿瘤细胞上 GPNMB 的表达，在 GPNMB 低或检测不到的甲状腺癌细胞系中测试，预处理后的肿瘤细胞与 GPNMB CAR T 细胞共培养被清除；博客称为实验室概念验证。
+边界：药物名称、合作机构博客未写，不写；32 项评测与「多约 50% 生物信号」的说法为控制篇幅不写；不写任何临床意义。
+## 03 Antigravity 科学文献插件（快讯）
+出处：Google DeepMind 博客 https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/ （2026-12-01）。
+线索来源：AIToolly 12-02 汇总（DeepMind 博客 12-01 条目）；WebSearch。
+状态「已上线」依据：博客写「available on Google Antigravity today」，从 Customizations Marketplace 的 Science Shelf 安装 Scientific Literature 插件。
+原文核对要点：Dataset Curator 从 PDF、图和附件抽取数据并链接回原文位置，可导出 CSV／XLSX；Citation Checker 先用 CrossRef、OpenAlex 和网页搜索核对文献是否存在，再读开放获取全文判断引用说法是否被支持；文献存在性检查 17 篇论文、969 条参考文献，精确率 90.2%、召回率 70.1%（Gemini 4 Argon，官方口径）；付费墙内容不读取。
+边界：价格、套餐、地区博客未写，正文写明；Dataset Curator 的 F1 与每篇成本数字为控制篇幅不写；研究者个人体验不写。
+## 04 Claude for Apple Watch（快讯）
+出处：Claude 官方更新日志 https://support.claude.com/en/articles/12138966-release-notes （2026-12-01 条目「Claude for Apple Watch」）；帮助文章 https://support.claude.com/en/articles/18637277 （Use Claude for Apple Watch）。TechCrunch 报道页抓取被拒，未用。
+线索来源：AIToolly 12-02 汇总（TechCrunch 12-01）；WebSearch（MacRumors、9to5Mac 12-01 报道标题）。
+状态「已上线」依据：更新日志写明现已可在 Apple Watch 上语音对话，所有套餐可用。
+原文核对要点：Free、Pro、Max、Ultra、Team、Enterprise 均可用，Enterprise 默认关闭；需 watchOS 26 或更高、配对 iPhone 装最新 Claude；手表可独立在 Wi-Fi 或蜂窝网络下使用，约每 14 天需 iPhone 在旁重新登录；可读取位置、日历、提醒事项，不能新建或修改；Team／Enterprise 无位置功能；Claude for Intune、开启 HIPAA／CMEK／FERPA 等组织不可用。
+边界：支持国家／地区与语言帮助文章未列，正文不写。
+## 05 ChatGPT 旧版语音停用（快讯）
+出处：OpenAI 帮助中心 https://help.openai.com/en/articles/20001638 （Retiring Advanced and Standard Voice in ChatGPT，页面显示近期更新，无绝对日期）。
+线索来源：The Rundown AI 12-01 期副标题提到 ChatGPT 语音更新；WebSearch。
+状态「仅预告」依据：停用在 2026-12-11 生效，目前两种语音仍可用。
+原文核对要点：12 月 11 日起不能在设置里选高级和标准语音，已选用户转到 Live voice（GPT-Live 驱动，全双工）；11 月 10 日已通知用户；自定义 GPT 继续用高级语音至 12 月 11 日弃用，实时视频和共享屏幕暂时仍用高级语音；历史对话保留。
+边界：GPT-Live-1.1 新声音和各套餐时长只见于 10 月媒体报道（Notebookcheck 10-16），不是本期新闻，不写；帮助文章没写各套餐差异。
+## 今日趣闻
+候选：Borderlands Science 玩家帮助研究肠道微生物——2K 官方页面内容为 2024 年 Nature Biotechnology 论文的旧新闻；AIToolly 提到的 UCSD／麦吉尔 IBD 新结果未找到可打开的一手页面。不写，本栏空缺。
+## 今天可以试试
+本站自拟「边走路边用语音和 AI 把一件事想清楚」提示词，呼应 Claude 上手表、ChatGPT 语音调整两条快讯。已检索 prompts.html（含常用精选）：相近的「让AI当你的杠精」「吵架之后换位思考」「把大目标拆成小事」主题不同，无语音陪想类。cat 选「成长」。已提醒走路安全、不说敏感信息、大决定不能代替专业人士。
+## 好用工具
+1. safe-anything：git clone --depth 1 https://github.com/erkamyaman/safe-anything ，最近提交 2026-12-02（Release 1.2.1 (#303)）。LICENSE：MIT（Copyright 2026 Erkam Yaman）。README：一条命令查代码漏洞、泄露的密钥、移动端和云配置、依赖漏洞（对照 OSV.dev）和 AI 智能体配置（MCP 明文令牌、bypassPermissions、预批准 Bash、hook 中 curl|sh、读取 ~/.ssh 的技能、不可见 Unicode 等）；cargo install safe-anything 或 npx safe-anything .；macOS／Linux／Windows 原生；不需配置、账号、不上传；--offline 跳过依赖检查；可作 Claude Code 插件和 GitHub Action。GitHub 搜索按星标排序列在 11 月中旬以来新建 MCP 相关项目前列。tools.html 未收录。
+2. openset-llm：git clone --depth 1 https://github.com/opensetlabs/openset-llm ，最近提交 2026-12-02（Changelog: add #163 to 0.3.6）。LICENSE：MIT（含 ggml 作者版权）。README：纯 CPU 推理引擎，8 vCPU／8GB 机器上 27B 三值模型（PrismML Ternary-Bonsai-2-27B）17–20 token/s（作者测量）；仅 Linux 或 WSL2、x86-64 且需 AVX2 或 AVX-512；首次运行下载约 7.3GB 模型并打开聊天页；OpenAI 兼容接口；已发布 0.3.x 多个版本。安装脚本为 curl|bash，正文未写这条命令，只给仓库链接。tools.html 未收录。
+看过没选：w01fb0ss/PiBot（Apache 2.0，12-02 提交，个人项目、会操作电脑，权限面太大）；sandbox-quantum/switch（Rundown 快讯提到，LICENSE 为 SandboxAQ 自有条款，未细读，暂不推荐）；nexu-io/opengame（营销语气重）；gary23w/f-ck_data_brokers（不属 AI 工具）。
+## GitHub 精选：JimLiu/open-artifact
+git clone --depth 1 读取 README、LICENSE；最近提交 2026-12-02（fix(snapshot): allow 40 s for Chrome to start），在 3 个月内。LICENSE：Apache License 2.0。维护者：宝玉（GitHub JimLiu），中文 AI 圈知名开发者，项目前身 baoyu-design。
+README 要点：让任意编程智能体生成可打开、编辑、评论的产物；9 种类型（Slides、Design、Design System、Whiteboard、Sheets、Data、Docs、Motion、Page）；本地守护进程＋页面，导出 PDF／PPTX／PNG／HTML 等；「Send to agent」把评论发回会话；推荐安装方式为下载 Release 里的 open-artifact-plugins.zip（需 Node.js 22.18+）并按各智能体说明安装插件，没有一条通用命令，故 how 字段留空；README 写明一切在本机运行、无账号无上传，页面调用模型用用户自选来源，MCP 连接器工具需逐个允许；docs/agent-guide.md 写明内容当数据看、执行命令或打开外部链接前要先问用户；作者因精力有限不再接受外部 PR。均已在 safety 字段转述。
+为什么入选：许可清楚、当日仍在更新、维护者知名、文档完整，GitHub 搜索按星标排序居 11 月中旬以来新建 MCP 相关项目前列；repos.html 未收录。
+看过没选：erkamyaman/safe-anything、opensetlabs/openset-llm（放进好用工具）；erkamyaman/rust-anything（把应用改写成 Rust，面向开发者面太窄）；INK-Q/agy-fast（Antigravity 加速插件，个人项目、改动客户端行为）；DeadInternetStudios/100x-engineer-skill（宣传语夸张）；obra/superpowers、HKUDS/CLI-Anything、firecrawl（往期已收录）。
+## 今日论文
+Hugging Face 论文接口 https://huggingface.co/api/papers （经搜索结果链接打开，前约 4 万字逐字可读，其余为摘要）：逐字可读部分点赞前列为 Semantic Forcing（2611.41909，55 赞，KlingTeam，11-30）、OPSE（2612.00577，15 赞，UIUC-CS，11-30）、Sage-Interaction（6 赞，12-01）、LegoReview（5 赞）。Semantic Forcing 是视频生成架构、摘要没有具体结果，选更好懂、有明确数字的 OPSE。摘要部分列出的 AgentDoG2（65 赞）等未能逐字核对，不采用。
+核对数字（接口条目摘要）：模型自己出题和提示并自我蒸馏、零外部数据；一轮在三个模型家族、四个数学测试上平均提升 1.5–3.3 个百分点；Qwen3-4B 55.7%→59.0%（一轮）→62.6%（三轮）。机构按接口 organization 字段 UIUC-CS 写作 UIUC。HF 论文页与 arXiv 页未单独打开。
+## AI小词典：激活参数
+glossary.html（含基础词条）有「MoE」「参数」，无「激活参数」。例子对应头条 Amazon Ergo（总 1.1T、激活 55B，模型卡核对）。「大约二十分之一」为 55/1100 的约数。
+## 模型榜单
+https://www.artificialanalysis.ai/leaderboards/models （12-03 查看，经搜索结果链接打开，表格文字）：列名「Artificial Analysis Intelligence Index」「Cost per Task」。Claude Fable 5.2 Max 65／$26.54；GPT-6.2 Astra Max 62／$4.00；Gemini 4 Neon Xhigh 62／$6.44；Gemini 4 Carbon High 60／$7.76；Claude Opus 5.5 Max 59／$10.04；GPT-6.2 Sol Max 57／$1.01。国内最高 Kimi K3.1 Pro 47。Amazon Ergo 38、$1.67，按表格顺序第 16 行；AA 首页更新列表显示 12-01 新增 Ergo 评测。前 6 名与上期一致。
+## 价格表更新
+data/prices.json 新增一行：Amazon／Amazon Ergo，输入 $1、缓存输入 $0.03、输出 $3（每百万 token，USD），备注 Bedrock 价、Turbo 模式价格未公布；来源 AWS 产品页 https://aws.amazon.com/products/ergo/ ，与 Hugging Face 模型卡一致。API 模型名未见，id 留空。checked 改为 2026-12-03。Gemini 4 Carbon 一行已在第15期按官方页面更新，本期未动。
+## 未采用的线索
+Nvidia 与 SpaceX 的太空服务器 Kyber Galaxy、Nvidia 在以色列部署 GPU、MUFG 与 AWS 合作：硬件、基础设施或企业合作，不在范围。
+Nvidia Nemotron 4 家族与 OpenShell 本地智能体环境：搜索结果里没有 Nvidia 官方页面链接，只有媒体与二手站，不写。
+Google 计划把搜索变成个人 AI 智能体：来自媒体对内部文件的报道，无官方原文，不写。
+OpenAI 矩阵乘法指数 2.25 的研究：发布于 11 月下旬，超出本期范围，且是理论结果。
+Meta Muse Charm 299 美元开售：官方页面不在搜索结果中，只有媒体报道，且为硬件，不写。
+Claude Projects（beta）面向 Team／Enterprise：更新日志只写了上线时间和默认开启日期，新功能内容不清楚，不写。
+Truffle 本地微调电脑、Belfort Labs Bel-0（Superhuman 12-01）：未找到官方页面，不写。
+Tacit 无声语音耳机、OpenAI 限制研究员做密码学数学：只有 X 帖或付费媒体报道，不写。
+Apple 起诉 OpenAI 商业秘密、Jensen Huang 国会作证、FoodMarble 融资：法律、人事或融资，不在范围。
+Superhuman 推荐的 Lumin、Letter、Motionflare：为文档签署、访客识别和营销视频工具，未核官方页，且偏商业营销，不选。
+国内厂商：搜索未找到 12-01 至 12-02 阿里、字节、DeepSeek、智谱、月之暗面、MiniMax 的新模型或产品官方发布；Qwen Cloud 模型更新日志最新条目为 11-25，本期无国内快讯。
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；HTMLParser 标签检查与 1280/390 宽度截图检查见提交前记录。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-03.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>
