@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第18期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第18期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-04.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第18期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=3643c8d0"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-04.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第18期核验记录
+核验日期：2026-12-04，Asia/Taipei。本期1条头条＋5条快讯，覆盖12月1日至3日（美国时间）的原始材料。今日趣闻没有找到能核对一手来源的新鲜候选，按规则空缺。
+本次运行无人值守，网页由抓取子任务读取；Hugging Face 论文页和论文接口未能打开（见「今日论文」），被拒的链接没有重试，改用 GitHub 上的公开数据仓库。
+## 头条依据
+各家日报最新一期的头条或第一条：
+- The Rundown AI（12-03 期「Bernie Sanders declares AI a 'national emergency'」）：头条为美国参议员桑德斯称 AI 为「国家紧急状态」（政治新闻）；第一条 AI 产品新闻是 Google 的 Gemini 4 Live 与 Live Translate；速览含 Discovery Loop 融资、NSA 后量子迁移建议、Anthropic 不变子空间反例等
+- The Neuron（12-03「Everything That Happened in AI Today」，页面署 12-02 发布）：第一条为伯克利 FrontierCS 2 研究（智能体重写论文代码）；Gemini 4 Live 列在补充条目；「Top Treats」含 ChatGPT Dots 全球开放、Amazon Ergo（上期已写）、Claude 手表版（上期已写）、AWS 本地部署 Claude
+- Superhuman AI、The Deep View、TLDR AI、Ben's Bites：网页搜索未找到 12-03 当期页面，未能读到
+- 另参考 dev.to「AI Daily Digest December 3, 2026」（第一条 GPT-6.2 Cyber，第五条 Dots 全球开放）、AIToolly 12-03 汇总、aienews.org 12-03 汇总（大量媒体在报道八家公司后量子密码声明）
+Rundown 头条属政治，Neuron 头条为学术评测，均不在本站优先范围。Gemini 4 Live 同时出现在 Rundown（第一条 AI 新闻）、Neuron、AIToolly、aienews，且对普通用户和开发者都直接可用，选为头条。Dots（Neuron、Rundown 工具栏、dev.to）、GPT-6.2 Cyber（dev.to 头条）放进快讯。
+## 01 Gemini 4 Live 与 Gemini 4 Live Translate（头条）
+出处：Google 官方博客 https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/ （2026-12-02，作者 Bo Li、Evan Crew，代表 Gemini Audio 团队）。链接取自网页搜索结果。
+线索来源：The Rundown AI 12-03；The Neuron 12-03；AIToolly 12-03（The Verge 报道）；WebSearch。
+状态「已上线」依据：博客写「rolling out starting today」，Gemini 4 Live 已在 Gemini App 和 Antigravity 可用，Translate 已在全球 Google 翻译 App 推送；开发者为 preview、企业版 coming soon，正文分别写明。
+原文核对要点：首次延迟降到 0.39 秒（上一代一秒以上），比 Gemini 3.8 Live 快 3 倍多；Tau Voice v2 79.6%（上一代 65.1%）；Translate 支持 70 多种语言、2000 多种声音，等待从 3 秒多缩到 2 秒以内；Search Live 未来几周全球推送；智能眼镜现可预订、12 月 10 日上架，眼镜翻译先在美国和韩国；Meet 语音翻译面向符合条件的 Google AI 订阅用户和 Workspace 用户；开发者在 Antigravity、AI Studio、Gemini Live API 预览，自定义声音复刻限 Tier 3 项目并需口头同意验证；Proactive video 在 AI Studio 有开关、Live API 预览；Gemini App 新增美、英、印度、印尼、韩国、巴西本地口音；所有音频带 SynthID 水印。
+边界：所有数字为官方口径，正文标明；博客没有 API 价格和模型名，Google Cloud 价格页（12-04 读取）只有 Gemini 3.8 Live 的价格行，没有 Gemini 4 Live，正文写「未公布」，价格表不动；语言列表、Meet 所需会员档位博客未写；Translate 的各项质量指标只有图表、没有可读数字，不写；Proactive video 的具体行为博客说明有限，只写名称和开放方式；中国大陆可用性官方未提，正文如实写明；The Neuron 称 TestingCatalog 爆料「Google 未确认」，以 Google 12-02 博客为准。
+## 02 ChatGPT Dots 开放给 Plus（快讯）
+出处：OpenAI 官方博客 https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/ （2026-12-02）；背景 https://openai.com/index/introducing-dots/ （2026-09-29，结构：每个 dot 有自己的云端电脑和浏览器、可 24/7 工作）。
+线索来源：The Neuron 12-03 Top Treats；The Rundown 12-03 工具栏；dev.to 12-03 第五条。
+状态「已上线」依据：原文「Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans and are enabled by default on ChatGPT Enterprise」。
+原文核对要点：Plus 全球开放，并扩展到 EEA、英国、瑞士；Enterprise 免费试用到 2027-01-13，1 月 14 日起计费；用量「temporarily extended」，无具体数字；移动端新界面向 Plus、Pro、Business 推送；iMessage／RCS 短信只给符合条件的 Pro 用户，dot 邮箱地址「Soon」。
+边界：价格和额度原文没写，正文写明；ChatGPT Wallet（仅美国 Plus／Pro）与短信、通话等细节为控制篇幅不写。
+## 03 Claude 不变子空间问题反例（快讯）
+出处：Anthropic 官方 GitHub 仓库 anthropics/formal-math，git clone --depth 1 读取 isp-hilbert-spaces/README.md、paper.tex 摘要与引言、根目录 README 与 LICENSE；最近提交 2026-12-02（Merge pull request #72 from anthropics/isp-hilbert-spaces）。
+线索来源：The Rundown AI 12-03「Everything else in AI today」。
+状态「研究」依据：论文＋Lean 形式化，未经同行评审。
+原文核对要点：README 写「The result was discovered by an internal Claude research model」，Lean 4 形式化也由内部 Claude 研究模型写成，Anthropic 研究人员读过并确认论证；论文署名 Claude (Anthropic)；定理：ℓ² 上存在有界算子，其闭不变子空间只有 {0} 和 ℓ²，因此希尔伯特空间上的不变子空间问题答案为否；README 提醒「Lean checks the proofs, but no machine checks that Statement.lean says what the paper says」；文件夹标明研究产物、不维护、不接受贡献；Apache 2.0。
+边界：不写「解决百年难题」之类说法；问题提出年代仓库未写，正文只写「长期没解决」；没有外部数学家评价的一手材料，不写反响；Anthropic 官网是否另有公告未查到，不写。
+## 04 八家公司后量子密码联合声明（快讯）
+出处：Anthropic 官网 https://www.anthropic.com/news/joint-statement-post-quantum-cryptography （2026-12-02，页面修改 12-03）。链接取自网页搜索结果。
+线索来源：aienews.org 12-03 汇总（The Verge、NYT、华盛顿邮报等多家报道）；The Rundown 12-03 速览（NSA 建议）；WebSearch。
+状态「观点」依据：属于企业联合表态，不是产品或研究发布。
+原文核对要点：署名亚马逊、Anthropic、苹果、Cloudflare、Google、微软、OpenAI、甲骨文；支持美国政府指引，改用 NIST 后量子密码标准算法并尽快加速迁移；表示正在帮助各组织和政府落地；无具体算法、无截止日期、无理由说明；唯一相关外链为 CISA 声明 https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities （标题为「近期密码学和网络安全能力进展」，未打开）。
+边界：媒体把声明与 AI 破解加密的担忧、比特币下跌联系起来，原文未写，正文只说「媒体报道」并注明原文没有；CISA 原文未读，不转述其内容；NSA 新闻稿未读，不写。
+## 05 OpenAI 网络安全模型上 Bedrock（快讯）
+出处：OpenAI 官方博客 https://openai.com/index/openai-aws-reinvent-2026/ （2026-12-01，「OpenAI and AWS expand partnership at re:Invent」）。链接取自网页搜索结果。
+线索来源：dev.to 12-03 第一条；WebSearch。
+状态「部分开放」依据：GPT-6 Cyber 只对「Eligible AWS customers」开放；GPT-6.2 Cyber 为「coming soon to Bedrock」。
+原文核对要点：GPT-6 Cyber 经 Daybreak Red 提供，GPT-6 Sol 和 GPT-6 Luna 经 Daybreak Blue 提供；最多 2500 万美元 OpenAI 出资的 AWS 额度，面向关键服务行业合格客户，每家 5 万美元，2027-03-31 到期；另有 AWS Continuum、联合驻场工程团队、AWS AI Factories、Bedrock Managed Agents for OpenAI 公开预览。
+边界：dev.to 说 GPT-6.2 Cyber 已可通过 OpenAI API 和 Codex 使用，官方页面只写「即将上 Bedrock」，按官方写；资格细则页面未写；英国 AISI 测试结果只见于二手汇总，不写；Daybreak 的含义页面未解释，正文不展开。
+## 06 英伟达开放模型（快讯）
+出处：英伟达新闻稿 https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries （2026-12-01，GTC 华盛顿）。链接取自网页搜索结果。
+线索来源：dev.to 12-03 第二条；上期核验记录「未采用的线索」（当时缺官方链接，本期已找到）；WebSearch。
+状态「可下载」依据：Alpamayo 2 Edge「available now」并给出 Hugging Face 链接；CodonFM 5B「now available」并给出 Hugging Face 链接。
+原文核对要点：Nemotron 4 是开放的前沿多模态模型家族，Super 先发、「expected to be available in early 2027」，之后 Ultra、Lightning；Super 吞吐最高提升 5 倍（官方口径）；Nemotron 3.5 Decision 为 80 亿参数决策模型，「planned for release mid-December」；CodonFM 5B 与 Arc Institute 合作，规模为上一版 10 亿参数的 5 倍；Alpamayo 2 Edge 20 亿参数；GR00T 2「early access coming soon」。
+边界：dev.to 称 Nemotron 4 有 Ultra、Super、Lightning 三档且 12 月中旬到，与官方不符，按官方写；新闻稿无许可证名称，正文提醒看模型卡；Kyber Galaxy 太空计算、Kumo、Model Risk Bench 不在范围或为控制篇幅不写。
+## 今日趣闻
+候选：ElevenLabs 与雅典娜研究中心录制克里特方言（Neuron 12-03）——搜索结果只找到 ElevenLabs 5 月的希腊合作旧文，未找到克里特方言官方页；Gossip Goblin 的 AI 电影《Gods Don't Give Gifts》12 月 4 日在洛杉矶上映——只有媒体报道。均不写，本栏空缺。
+## 今天可以试试
+本站自拟「出国前，用语音和 AI 演练一场外语对话」提示词，呼应头条实时语音和同传。已检索 prompts.html（含常用精选）：有「边走路边用语音和 AI 把一件事想清楚」（语音陪想）、「用费曼学习法学懂新东西」，无外语口语演练类。cat 选「学习」。已提醒不说敏感信息、重要场合找真人确认。
+## 好用工具
+1. Ratchet：git clone --depth 1 https://github.com/itsthecsguy/ratchet ，最近提交 2026-12-02（Release v0.1.5 (#14)）。LICENSE：MIT（Copyright 2026 Ratchet Contributors）。README：把 CLAUDE.md／AGENTS.md／SKILL.md 里的规定编译成确定性规则，挂到编程智能体的原生钩子（PreToolUse 等）上，约 1.8 毫秒判定，命令、文件写入、读取受保护文件、MCP 调用都能拦；ratchet lint 检查技能文件的失效路径、链接、矛盾说法；约 4MB Rust 单文件、默认离线、无需 API 密钥；支持 9 种编程智能体＋Git pre-commit＋CI；安装方式 Homebrew（macOS、Linux）、cargo、Linux／macOS 安装脚本、Windows PowerShell 脚本。来自 GitHub 搜索（11 月 15 日后新建的 Claude 技能相关仓库按星标排序）。tools.html 未收录。
+2. skill-distill：git clone --depth 1 https://github.com/sybil-solutions/skill-distill ，最近提交 2026-11-20。LICENSE：MIT（Copyright 2026 Sybil Solutions）。README：在 Claude Code 或 Codex 里调用，把成功会话蒸馏成给开放权重模型用的技能；学生在 tmux 中从干净状态重做，对比、修改，每版三次试验，由用户最终确认；需要 tmux、git、Python 3.10+。来源同上。tools.html 未收录。正文提醒 token 花费为本站判断（会反复调用两边模型）。
+看过没选：openai/mcpfs（Apache 2.0，12-01 首发，README 写明「developer demo, not production ready」，按规则不推荐）；INK-Q/agy-fast（修改 Antigravity 行为的个人插件）；nexu-io/opengame、wrong-nebula/forma（营销语气或 GPL 面向窄）；microsoft/FreeHand（README 写 Alpha、无沙盒，放进论文段介绍，不单独推荐）。
+## GitHub 精选：huggingface/safeagents
+git clone --depth 1 读取 README、LICENSE、docs；最近提交 2026-12-03（build(deps): bump trufflesecurity/trufflehog (#46)），在 3 个月内。LICENSE：Apache License 2.0。维护者：Hugging Face 官方组织。
+README 要点：位于智能体与模型服务之间的本地代理，检查每个工具调用，拦下的替换成文字提示；兼容能设置 base URL 的工具（Claude Code、Pi、Hermes、OpenCode 等），支持 OpenAI Chat Completions 与 Anthropic Messages；三层检查：未声明工具／对话中未出现过的主机／针对代理本身的操作 → atif-scan 规则（默认 high 以上拦截）→ 可选裁判模型；不配裁判时中危调用照常执行、只记警告；--log-only 只记录；被拦和可疑调用记在 ~/.safeagents/calls.jsonl（仅本人可读）；插件以代码形式在进程内运行，需只用可信来源；scrub／publish 隐私抹除为「best-effort」；安装命令照抄 README 的 macOS／Linux／WSL 脚本（另有 Windows PowerShell 脚本）。均已在 safety 字段转述。
+为什么入选：官方组织维护、许可清楚、当日仍在更新、文档完整，且直接回应「智能体乱跑命令、泄露密钥」这个普遍担心；repos.html 未收录。来源：GitHub 搜索 org:huggingface 近期新建仓库。
+看过没选：anthropics/formal-math（研究产物，README 写明不维护，放进快讯）；openai/mcpfs（开发者演示，非生产就绪）；google-gemini/demolab（演示用脚本集合，普通读者用处有限）；microsoft/FreeHand（见上）。
+## 今日论文
+Hugging Face Daily Papers 页面与 https://huggingface.co/api/papers 本次都未能打开（前者抓取权限未及时回应，后者抓取请求被拒），未重试、未绕路。改为 git clone 公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers（该仓库定时抓取 HF 每日论文，最近提交 2026-12-02 20:30 UTC），读 data/daily/2026-12-02.json：点赞数靠前为 VideoRSI（170，11 月论文）、Sage-Interaction（97）、Video Models as Generative Renderers（85，综述）、Freehand（79）。选普通读者和开发者都好懂、结果清楚的 Freehand（https://huggingface.co/papers/2612.02442 ，arXiv 2612.02442）。
+核对数字（数据文件里的 HF 摘要全文）：约 200 字的运行时说明、一个 bash 工具、模型自定超时、自编辑对话历史、每轮计量；5 个测试（Terminal-Bench 4、Terminal-Bench Science、Agents' Last Exam、OSWorld 2.1、AutomationBench），GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbon，11 组设置全部得分最高、成本最低；比各家自带框架平均高 5.1 分、成本低 49%；较弱模型时第一方框架更好；MIT 开源。另 git clone microsoft/FreeHand 核对：LICENSE 为 MIT（Copyright Microsoft Corporation），README 写「Alpha」「Freehand has no sandbox」，最近提交 2026-12-03。
+边界：HF 论文页未打开，机构未从论文页核对，正文不写机构（代码仓库属 Microsoft 组织，但未写成论文机构）；作者的成绩为自测，正文标「据作者」。
+## AI小词典：后量子密码
+glossary.html（含基础词条，共 35 条）无「后量子密码」「密码」相关词条。例子对应快讯 04 八家公司联合声明。解释为通俗常识，不含具体数字。
+## 模型榜单
+https://artificialanalysis.ai/en/leaderboards/models （12-04 查看，经搜索结果链接打开，表格文字）：列名「Artificial Analysis Intelligence Index」「Cost per Task」。Claude Fable 5.2 Max 65／$26.54；GPT-6.2 Astra Max 62／$4.00；Gemini 4 Neon Xhigh 62／$6.44；Gemini 4 Carbon High 60／$7.76；Claude Opus 5.5 Max 59／$10.04；GPT-6.2 Sol Max 57／$1.01。国内最高 Kimi K3.1 Pro 47（$3.68），其次 Qwen4 Max 43（$3.27）。前 6 名与上期一致。Gemini 4 Live 未见于该表。
+## 价格表核对（未改动）
+按任务要求核对 Gemini 4 Carbon：Google Cloud Vertex AI 价格页 https://cloud.google.com/vertex-ai/generative-ai/pricing （12-04 读取）显示「Gemini 4 Carbon (Starting December 1, 2026)」标准档全球端点输入 $4.00、缓存读取 $0.20、输出 $20.00，非全球端点 $4.40／$0.22／$22.00；11 月 30 日前的半价行已过期。data/prices.json 中该行已是 $4／$0.2／$20，备注已无「介绍价」字样，与官方一致，本期不改价格表，checked 也不改。本期没有其他经官方核对的主流模型 API 新价格（Gemini 4 Live 未公布价格）。
+## 未采用的线索
+伯克利 FrontierCS 2（The Neuron 头条）：BAIR 博客链接只出现在线索站页面里，未经搜索结果打开核对，不写。
+桑德斯称 AI 为国家紧急状态（Rundown 头条）、英伟达对华芯片听证、Discovery Loop 12 亿美元种子轮、Pangram 融资、Character.AI 出售、印度相关融资与招聘新闻：政治、融资或人事，不在范围。
+AWS 本地部署 Claude（TechCrunch 12-01）：只有媒体报道，未找到官方页面，不写。
+Mistral「Crashtral」碰撞仿真模型：Mistral 官网物理 AI 相关页面都是 5 月旧文，未提到 Crashtral，只有媒体报道，不写。
+阿里 Qwen4-27B：只见加密货币快讯站和第三方博客称「准备发布」，无官方发布，不写。
+字节 Seed TTS 3.0（火山引擎 12-02）、TRAE 匿名模型 Kuka-T 限时免费、豆包工作「AI 同事」、微信 AI 开源 WePM、生数 Motubrain 2.0、LiblibAI LibTV 桌面端、讯飞 Loomy 2.0：线索来自 ai-bot.cn 12-02／12-03 汇总，官方原文均为微信公众号文章，网页搜索没有返回这些原文链接，只有媒体或第三方页面，按规则不写。本期因此无国内快讯。
+MolmoWeb 2（Ai2，HF 博客 12-02）：搜索结果只有初代 MolmoWeb 页面，未找到第二代官方页，不写。
+OpenAI 与 Intuit 的 NightFalcon、Perplexity 识破自动化 AI 黑客、Google Meet「Capturing」标识：企业案例或媒体报道，篇幅有限不写。
+Mirai 本地 Mac 助手：只有 X 帖，且为封闭测试、需 macOS 27，不写。
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；HTMLParser 标签检查与 1280/390 宽度截图检查在提交前完成。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-04.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>
