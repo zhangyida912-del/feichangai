@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-03",
+  "checked": "2026-12-05",
   "note": "API 标准价，每百万 token。各家计价口径不同（缓存、分档、高峰低谷），以官方页面为准。",
   "rows": [
     {
@@ -166,6 +166,17 @@
       "cur": "CNY",
       "note": "火山方舟在线推理；音频输入另计",
       "src": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
+    },
+    {
+      "vendor": "MiniMax",
+      "model": "MiniMax M4",
+      "id": "",
+      "input": 0.8,
+      "cached": 0.05,
+      "output": 3.1,
+      "cur": "USD",
+      "note": "",
+      "src": "https://www.minimax.io/blog/m4"
     }
   ]
 }

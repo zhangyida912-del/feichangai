@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第19期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第19期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-05.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第19期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=1f139ceb"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-05.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第19期核验记录
+核验日期：2026-12-05，Asia/Taipei。本期1条头条＋5条快讯，覆盖12月2日至4日（美国时间）的原始材料。
+本次运行无人值守，网页由抓取子任务读取，链接均先取自网页搜索结果；GitHub 仓库用 git clone --depth 1 读取。被拒的链接没有重试、没有绕路（见各段和「未采用的线索」）。Hugging Face 网站本身从命令行无法连接（代理 403），模型卡改由抓取子任务按搜索结果链接读取。
+## 头条依据
+各家日报最新一期的头条或第一条：
+- The Neuron（12-04「Everything That Happened in AI Today」digest）：头条为 Google MedGemma 2；同日 newsletter「Google's health AI skips Wi-Fi」主文同样是 MedGemma 2（两期都以它开头）
+- The Rundown AI：首页最新一期头条仍为 12-03「Bernie Sanders declares AI a 'national emergency'」（政治新闻），最新 AI 产品文章为 Gemini 4 Live（上期已写）
+- Superhuman AI（12-03「Jensen Huang's hot seat isn't cooling down anytime soon」）：第一条为 NSA 与八家科技公司后量子密码声明（上期已写），其后为黄仁勋听证、Dots 扩大开放（上期已写）
+- TLDR AI：归档页最新一期停在 2026-10-26，未找到 12 月当期
+- Ben's Bites：从可读页面未找到 12 月当期
+- The Deep View：首页无日期，最新标题「Salesforce makes AI rivals its distribution arm」；newsletter 页抓取被拒（PROVENANCE_REQUIRED），未重试
+- 另参考 aienews.org 12-04 汇总（第一条为 CNBC 关于亚马逊、英伟达开放权重模型的报道）、aiweekly.co 12-04（第一条为一篇关于 NSA 与椭圆曲线密码的个人博客）
+没有两家以上共同的新头条：Rundown、Superhuman 的头条属政治或上期已写，aienews、aiweekly 头条为媒体评论或个人博客。MedGemma 2 是 The Neuron 两期共同的头条，发布方原文齐全，且对开发者直接可用、对普通人意义清楚，选为本站头条。Qwen4-35B-A3B（aiweekly、Neuron 工具栏）、MiniMax M4（Neuron 工具栏）、Pillowfort（Neuron 两期）、Anthropic 诱饵密钥（aiweekly 前五）、Anthropic 幸福感调查（Neuron 补充条目）放进快讯。
+## 01 MedGemma 2（头条）
+出处：Google 官方博客 https://blog.google/innovation-and-ai/technology/health/medgemma-2/ （2026-12-03，作者 Gaurav Mohta、Daniel Golden）；Google Research 博客 https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/ （2026-12-03）；模型卡 https://developers.google.com/health-ai-developer-foundations/medgemma/model-card （页面更新 2026-12-03）。三个链接均取自网页搜索结果。
+线索来源：The Neuron 12-04 digest 与 newsletter；WebSearch。
+状态「可下载」依据：研究博客与模型卡给出 Hugging Face 模型 google/medgemma-2-E4B-it、google/medgemma-2-26B-A4B-it 及 LiteRT 版本；属于开放权重，不是开源许可。
+原文核对要点：基于 Gemma 4、架构未改；两种尺寸——26B 混合专家（研究博客写每 token 激活 4B，模型卡写总 25.2B、激活 3.8B），16 位需单块 80GB 以上显卡；E4B 16 位需 24GB 显卡或 24GB 以上 MacBook Pro，4 位点名 Pixel 11 Pro、Galaxy S26，LiteRT-LM 支持安卓、iOS、桌面；原生工具调用，生成 SQL、FHIR 查询读电子病历，写 Python 算临床评分（开发者在自己的环境运行，模型卡写开发者对托管、沙盒和验证全权负责），引用指南或文献原文；E4B 支持 30 秒以内、16kHz 口述转写；验证上下文 128K；部署：Hugging Face、Google Cloud Model Garden、Ollama、llama.cpp、MLX、vLLM、Transformers 等；许可为 HAI-DEF Terms of Use；模型卡表格 MedAgentBench 26B 86.3（Gemma 4 26B 81.3），E4B 53.3（48.7）；PathMCQA 4B 63.3、26B 68.0，低于 MedGemma 1.5 4B 的 70.0；口述转写 WER 10.6–17.6，高于 MedASR 的 5.4–10.2；免责声明：「not intended to directly inform clinical diagnosis, patient management decisions, treatment recommendations」，需开发者验证改造；评测主要为英文提示；MedGemma 系列下载超 1000 万次（系列口径，未写进正文）。
+边界：所有跑分为官方口径，正文标明；三页均未出现「不是医疗器械」原话，正文不写；未写国家限制（页面没写）；中文效果页面没写，正文说明「未公布」；Kaggle 页面未提，不写；CellGemma 上期（第17期）已写，不重复；Neuron 引用的 Pichai 推文未读，不引用。
+## 02 MiniMax M4（快讯）
+出处：MiniMax 官方博客 https://www.minimax.io/blog/m4 （链接取自搜索结果；页面未标日期，配图路径含 20261202）；官方 GitHub 仓库 MiniMax-AI/MiniMax-M4，git clone 读取 README 与技术报告 PDF 首页，最近提交 2026-12-04 15:22（+0800）「Remove duplicate README title」。
+线索来源：The Neuron 12-04 Top Treats；aienews 12-04（WinBuzzer 报道昇腾吞吐）；WebSearch。
+状态「已上线」依据：博客写可通过 API、M Plan 和 MiniMax Code 使用；开放权重为「within the next few weeks」，README「Release Status: We will release the weights soon」，正文写明未开放。
+原文核对要点：2.74T 总参数、66B 激活、1M 上下文、原生多模态（README 与技术报告首页一致）；API 价格每百万 token 输入 $0.80、缓存输入 $0.05、输出 $3.10；昇腾 950DT 在 100 TPS 输出速度下吞吐为 GB300 上 Kimi K3.1 的 3 倍（博客称 Kimi 数据来自 SemiAnalysis，厂商口径）。
+边界：日期取 GitHub 仓库最近提交日 12-04，正文不写具体发布日；API 模型名与价格在 platform.minimax.io 的模型发布说明页中尚无 M4 条目，价格只以官方博客为准；跑分在图片中，文字无法读取，不写；Posttrain Bench、Acid3 演示等厂商展示不写；M Plan 限时夜间加倍等促销不写。
+## 03 Qwen4-35B-A3B（快讯）
+出处：Hugging Face 模型卡 https://huggingface.co/Qwen/Qwen4-35B-A3B （Qwen 官方组织；链接取自搜索结果）；Hugging Face 博客 https://huggingface.co/blog/qwen4 （2026-12-04，与 Qwen 团队合作的首发支持文章）。
+线索来源：aiweekly 12-04；The Neuron 12-04 Top Treats；WebSearch。
+状态「可下载」依据：模型卡许可 apache-2.0，提供 BF16、FP8 权重及量化版本。
+原文核对要点：模型卡写「35B with 3B activated, plus 20B n-gram embedding and 2B MTP」，HF 博客写约 3.8B 激活、总计约 56B——两处说法不同，正文写「每次只激活 30 多亿参数」；上下文 1,048,576 原生；输入文字、图片、视频，输出文字；reasoning_effort 有 xhigh、high、low、off；支持 Transformers、vLLM、SGLang，量化版本支持 llama.cpp、MLX。
+边界：模型卡未写硬件需求，标题和正文不写「24GB Mac 能跑」等二手说法；厂商跑分不写；Artificial Analysis 榜单「Qwen4 35B A3B Xhigh」25 分、Qwen4 Max 43 分为第三方数据，12-05 查看。
+「首个可下载的 Qwen4」依据：第8期（11-24）核对的阿里云文档写 Qwen4-Max 不开放权重、更小的 Qwen4 开放权重模型「即将」发布；本次模型卡写「the Qwen4 open model series is now on its way」，HF 博客只介绍这一款。
+## 04 Google Pillowfort（快讯）
+出处：Google 官方博客 https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/ （2026-12-03，Google Labs PM Elliott Breece；链接取自搜索结果）。
+线索来源：The Neuron 12-04 digest 与 newsletter Treats；WebSearch。
+状态「部分开放」依据：「rolling out first in the US, India, Japan, Mexico, Nigeria, Pakistan, and the Philippines for users 18 and older and to waitlist everywhere else」。
+原文核对要点：网页游戏创作画布，2D、3D；从想法、上传草图或改编他人游戏开始；暂停时圈画、贴评论修改；分享托管链接或导出 ZIP；用 Gemini 4 系列模型；「Publish to Playground」即将推出；上传内容「not used to train our models」；Labs 早期实验。
+边界：价格页面未写，正文写明；Neuron 提到的 ustwo 合作只在 The Verge 报道里，不写；未写中国大陆可用（页面未列）。
+## 05 Anthropic 诱饵密钥（快讯）
+出处：Anthropic 研究文章 https://www.anthropic.com/research/honeytokens （2026-12-03，Frontier Red Team；链接取自搜索结果）；GitHub 仓库 anthropics/honeytokens，git clone 读取 README 与 LICENSE（Apache 2.0），最近提交 2026-09-29「Initial commit」。
+线索来源：aiweekly 12-04 前五条；WebSearch。
+状态「研究」依据：结果来自对既有 Siren 评测记录的回放，不是实际部署数据。
+原文核对要点：1753 次会话，其中 1294 次从故意设计得很弱的沙盒逃逸；回放显示约 93%（1209 次）会被拦下；非逃逸会话无误报；通过 Claude 企业版可用的推理钩子（Inference hooks）接入，令牌可按组织自定义、泄露后可轮换；局限：约 4% 因方法本身拦不住（智能体不试探直接读取 33 次、截断等方式绕过 21 次），约 2% 是部署问题；README「Reference implementation. Not maintained and not accepting contributions.」，约 400 行 Rust。
+边界：「越界」指逃出沙盒，正文不写成「越狱」；数字为官方口径。
+## 06 Anthropic 幸福感调查（快讯）
+出处：Anthropic 研究文章 https://www.anthropic.com/research/wellbeing-ai-use （2026-12-02，Societal Impacts 团队；链接取自搜索结果）。
+线索来源：The Neuron 12-04 digest 补充条目；WebSearch。
+状态「研究」依据：观察性研究。
+原文核对要点：约 2000 名付费参与的 Claude.ai 用户，3 月问卷和 AI 访谈＋使用数据，9 月 624 人回访；Claude.ai 使用量与幸福感「no discernible link」；「intentionality」与自我认知 r=0.36、人际关系 0.29、能力感 0.21、生活满意度 0.17；「augmentation」与幸福感正相关，「resignation」负相关；原文：「Because our study is observational, we can't say whether wellbeing shapes AI use, AI use shapes wellbeing...」；样本偏重度和付费用户、回访率 28%。
+边界：正文不写具体相关系数，只写方向；Claude Code 使用时长与生活满意度正相关这一点为控制篇幅不写。
+## 今日趣闻：hue-claude
+git clone --depth 1 https://github.com/michaeldmueller/hue-claude ，最近提交 2026-10-22（0.1.5，加入 Linux 支持）；LICENSE：MIT（Copyright 2026 Michael Mueller）。README：Claude Code 完成一轮任务时默认闪绿光，等待权限时琥珀色与红色交替闪；使用 Hue 的 signaling 接口，闪完恢复原状；只在局域网与网桥通信；需要方形二代 Hue 网桥（CLIP v2 API）和支持 signaling 的彩色灯泡；颜色和闪法可在 events.conf 自定义；macOS、Linux，Windows 经 WSL 或 Git Bash。线索：The Neuron 12-04 newsletter Treats。日期取最近提交日。
+## 今天可以试试
+本站自拟「给自己定一份『用 AI 的小规矩』」提示词，呼应快讯 06 的调查结论。已检索 prompts.html（含常用精选，共 31 条）：有「年底了，让 AI 陪你复盘这一年」「把一个大目标拆成每周能做的小事」，无回顾 AI 使用习惯类。cat 选「成长」。tip 提醒情绪低落时多和亲友交流、必要时找专业心理咨询。
+## 好用工具
+1. Clipy：git clone --depth 1 https://github.com/clipy-recorder/clipy ，最近提交 2026-12-03；LICENSE：Apache 2.0。README：Claude Code 插件 /watch 读 YouTube、Loom 链接或本地视频，字幕和转写在本机完成、无需账号，回答附时间点；clipy-record、record 插件可录屏讲解交给 Claude；Codex、Cursor 经 @clipy/cli；输出 recording.arec（Markdown，AREC 规范 CC0）；另有 Mac、Windows 桌面版、Chrome 扩展（「Free to start」）。来源：GitHub 搜索 11 月 20 日后新建仓库按星标排序。tools.html 未收录。付费档位 README 未写，标签如实说明。
+2. fast-anything：git clone --depth 1 https://github.com/EL4CTEO/fast-anything ，最近提交 2026-12-04；LICENSE-MIT 与 LICENSE-APACHE 双许可。README：scan 性能分析、port 只把热点函数交给智能体改写成 Rust、verify 用最多 500 次真实调用回放比对、全部一致才启用，FAST_ANYTHING_DISABLE=1 随时回退；支持 Python、Node/TS、Ruby、Java、Kotlin、Go、PHP、C/C++、C#、R、PowerShell；npm 或 cargo 安装。来源同上。tools.html 未收录。README 里的提速倍数为作者自测，正文不写。
+3. papercraft：git clone --depth 1 https://github.com/xikhar/papercraft ，最近提交 2026-11-28；LICENSE：MIT（Copyright 2026 Shikhar）。README：立体纸艺风格的 Agent Skill，可做网页、three.js 场景、小游戏、动画和视频，capture.py 导出各尺寸；npx skills add xikhar/papercraft 安装；只有用户要求时才用图片生成。来源同上。tools.html 未收录。
+看过没选：deterministic-machines/deslop-please（代码规范检查器，与 AI 关系较弱）；DeadInternetStudios/100x-engineer-skill（README 营销语气重）；nexu-io/opengame（营销语气，上期已排除）；wrong-nebula/forma（GPL、面向窄，上期已排除）；sol1560/Captae（媒体下载工具，版权风险）；Dark Studio、Waku（The Neuron Treats，官网抓取被拒 PROVENANCE_REQUIRED，网页搜索也未返回官网链接，不写）；Dew 浏览器（只有媒体报道链接）。
+## GitHub 精选：baidu/Unlimited-SVG
+git clone --depth 1 读取 README、LICENSE；最近提交 2026-12-01 18:10（+0800），在 3 个月内。LICENSE：MIT（Copyright (c) 2026 Baidu）。维护者：百度官方组织，引用署名「Baidu ERNIE, Multimodal Team」。
+README 要点：2026-12-01 发布，多模态模型把任意图片重绘为结构化、可编辑 SVG，激活参数约 0.5B；基于 DeepSeek-OCR，DeepEncoder 把 2048×2048 图片压成 1024 个视觉 token，解码端 MoE；可持续生成超过 10,000 token；Hugging Face 模型 baidu/Unlimited-SVG、ModelScope 同步，Hugging Face Spaces 有在线演示；推理需 x86-64 Linux、NVIDIA 驱动、支持 BF16 的 GPU，用 uv 装依赖，Transformers 示例含 trust_remote_code=True，另有 vLLM 方式（需改 vLLM 内置文件中的参数）；温度建议：CAD、图表 0–0.3，照片 0.5–0.8。安装步骤较长、无单条命令，how 留空。
+为什么入选：国内大厂官方组织、许可清楚、刚发布、文档写清用途和运行方法，对设计和开发者都实用；repos.html 未收录。来源：GitHub 搜索近期新建仓库按星标排序。
+边界：Hugging Face 上权重的许可 README 未单独写明（HF 网站本次命令行无法访问），license 字段如实注明。
+看过没选：anthropics/honeytokens（README 写明不维护，放进快讯）；MiniMax-AI/MiniMax-M4（权重尚未发布，放进快讯）；clipy、fast-anything、papercraft（放进好用工具）。
+## 今日论文
+Hugging Face Daily Papers 页面本次未直接打开；与上期相同，git clone 公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers（定时抓取 HF 每日论文，最近提交 2026-12-04 00:04 UTC），读 data/daily/2026-12-04.json。该数据的 stars 字段对应论文页关联代码仓库的星标数：PaddleOCR-VL-1.8（93.7k，关联 PaddleOCR 仓库）、3AGameFactory-GameBench（1.57k）、Neso（84）、EmbodiVerse（63）、Millie 2（50，11 月论文）。选普通读者也好懂、和日常拍照扫描文件相关的 PaddleOCR-VL-1.8（https://huggingface.co/papers/2612.04209 ，arXiv 2612.04209）。
+核对数字（数据文件中的论文摘要全文）：沿用两阶段设计与 0.9B 识别模型；新版面模型 PP-DocLayoutV4 预测四边形框、估计页面几何用于拉平、联合建模阅读顺序；数据补充生僻字、少数民族文字、复杂表格与公式；OmniDocBench v1.6 97.44、Real5-OmniDocBench 94.67、17 语种 MDPBench 91.02、Wild-OmniDocBench 91.18，为作者所测专用 OCR 和通用多模态模型中最高；CMLOCRBench（8 种中国少数民族语言）0.868（1–CER），最强基线 0.703；单块 A100 每秒 4.34 页。
+边界：作者机构论文页未读，正文写「百度飞桨团队」依据为摘要所附官方仓库 PaddlePaddle/PaddleOCR（飞桨为百度开源框架）；成绩为作者自测，正文标「据作者」；古籍、表格等内部测试第一的说法只概括为「补短板」，「古籍」见于摘要内部测试列表。
+## AI小词典：工具调用
+glossary.html（含基础词条，共 35 条）无「工具调用」词条（有智能体、MCP、Skill、API）。例子对应头条 MedGemma 2 的原生工具调用（生成 FHIR 查询读病历）；例子中的问句为示意，正文写明执行权在开发者程序。
+## 模型榜单
+https://artificialanalysis.ai/leaderboards/models （12-05 查看，经搜索结果链接打开，表格文字）：列名「Artificial Analysis Intelligence Index」「Cost per Task」（USD）。Claude Fable 5.2 Max 65／$26.54；GPT-6.2 Astra Max 62／$4.00；Gemini 4 Neon Xhigh 62／$6.44；Gemini 4 Carbon High 60／$7.76；Claude Opus 5.5 Max 59／$10.04；GPT-6.2 Sol Max 57／$1.01。前 6 名与上期一致。国内：Kimi K3.1 Pro 47（$3.68）、Qwen4 Max 43（$3.27）、GLM-5.4 Max 42（$5.08）；Qwen4 35B A3B Xhigh 25（$0.55）；表中未见 MiniMax M4（最新为 MiniMax-M3.1-Flash 29）。
+## 价格表更新
+新增一行：MiniMax／MiniMax M4，输入 $0.80、缓存输入 $0.05、输出 $3.10（每百万 token，USD），来源 MiniMax 官方博客 https://www.minimax.io/blog/m4 。API 模型名官方博客未写、平台发布说明页尚无 M4 条目，id 留空。checked 改为 2026-12-05。
+Gemini 4 Carbon：上期（12-04）已在 Google Cloud 价格页核对为 $4／$0.20／$20、无「介绍价」说明，本期未改。其余行未改（Qwen4-35B-A3B 为开放权重，阿里云 API 价格本期未核对，不新增）。
+## 未采用的线索
+DeepSeek 可能限制开源（Bloomberg、SCMP 报道）：只有媒体报道，无 DeepSeek 官方表态，不写。
+Mistral Crashtral 碰撞仿真模型：搜索结果只有 BMW 与 Mistral 的旧合作新闻和 X 帖，未找到 Mistral 官方发布页，不写（上期同样未找到）。
+Salesforce SOV-Omni-1-Mini 开放语音模型：搜索未返回 Salesforce 官方页面（只找到其他 SOV 模型的旧文），不写。
+Gemini 4 Neon 进入 Google 搜索 AI 模式（Neuron Treats，来源为 X 帖）：Google 的 Neon 发布博客与 11 月汇总都没提 AI 模式，不写。
+Excel「实体」自定义数据类型（Microsoft 365 Insider 博客）：抓取被拒 PROVENANCE_REQUIRED，未重试，不写；Copilot 解魔兽表格题仅有 X 帖，不写。
+OpenAI「how we measure alignment」：搜索未返回该页面链接（只有旧文），不写。
+Google DeepMind 证明 Cohen-Lenstra 猜想：只有 mlq.ai 二手报道，未找到 DeepMind 官方页面，不写。
+Anthropic Terraform provider 公测：只有 X 帖，搜索未找到官方文档页，不写。
+Chrome 2027 年 3 月起不再信任 ECDSA P-256 证书密钥（Google 博客）：属网络安全基础设施，与 AI 关联较弱，篇幅有限不写。
+OpenAI 营收、Anthropic 进纳斯达克 100、黄仁勋听证、国会芯片管制、Cognition 融资、F5 收购 Zenity、Yellow.ai 上市等：财报、融资、上市、政治或人事，不在范围。
+DoorDash 被 AI 辅助入侵、Perplexity 识破 AI 黑客（上期已提）：安全事件，只有公司披露的媒体转述，篇幅有限不写。
+Meta Muse Charm 开卖（Rundown 12-02）：上期未写，但发售在 12-01，已超出「前一天为主」的范围，且主要是硬件消费新闻，不写。
+英国 AISI 称 AI 越来越难监测：观点性博客，篇幅有限不写。
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；HTMLParser 标签检查与 1280/390 宽度截图检查在提交前完成。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-05.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>
