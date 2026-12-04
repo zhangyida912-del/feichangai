@@ -430,7 +430,7 @@ def build_library(counts):
 <div class="hub-b"><h3>{emo} {E(title)}</h3><p>{E(desc)}</p><span class="hub-c">{E(count)}</span></div></a>"""
     v, c, m, s = "var(--violet-bg)", "var(--coral-bg)", "var(--mint-bg)", "var(--sun-bg)"
     body = '<div class="hubs">' + "".join([
-        card("looks.html", "🎞️", "风格库", "一种风格一张卡：会动的样张＋可复制的风格配置", f"{counts['looks']} 种风格", [(v, "🌊"), (c, "👾"), (m, "🖌️"), (s, "🌆")]),
+        card("looks.html", "🎞️", "风格库", "会动的风格样张＋风格混搭器", f"{counts['looks']} 种风格", [(v, "🌊"), (c, "👾"), (m, "🖌️"), (s, "🌆")]),
         card("styles.html", "🎨", "风格图鉴", "画风、光线、动效、镜头、转场，叫得出名字", f"{counts['styles']} 种", [(c, "🎨"), (s, "📷"), (v, "✨"), (m, "🎬")]),
         card("prompts.html", "🧪", "提示词库", "拿来就能用的提示词，一键复制", f"{counts['prompts']} 条", [(v, "📋"), (c, "🏠"), (m, "🌱"), (s, "✍️")]),
         card("tools.html", "🧰", "AI 工具箱", "每天推荐的新工具，收费和系统写清楚", f"{counts['tools']} 个", [(c, "💻"), (v, "🤖"), (s, "🎨"), (m, "🔒")]),
@@ -607,10 +607,11 @@ def build_looks():
 <button class="lk-copy" data-src="{cid}">复制风格配置</button>
 </div></article>
 """
-    hero = f'<section class="lk-hero"><div class="lk-pill">风格库 · STYLE LIBRARY</div><div class="lk-grid">{thumbs}</div></section>\n'
+    hero = f'<section class="lk-hero"><div class="lk-pill">风格库 · STYLE LIBRARY</div><div class="lk-grid">{thumbs}</div><a class="lk-mixgo" href="#mix">🧪 试试风格混搭器：挑 2～3 种风格混出新风格 ↓</a></section>\n'
+    mix_html, mix_js = mix_section(looks)
     body = f'<div class="lk-list">{cards}</div>'
     lib_page("looks", "风格库", "🎞️",
-             "一种风格一张卡：上面是会动的样张，下面写清楚它长什么样、适合做什么、配色是什么。看中了点「复制风格配置」，贴给 AI 就能照着做。",
+             "一种风格一张卡：上面是会动的样张，下面写清楚它长什么样、适合做什么、配色是什么。看中了点「复制风格配置」，贴给 AI 就能照着做；也可以用混搭器把几种风格混成你自己的。",
              f"{len(looks)} 种风格 · 持续更新", body,
              "非常AI风格库：浮世绘、像素RPG、水墨、霓虹、录像带、瑞士网格、孟菲斯、玻璃拟态等视频和设计风格，每种都有动态样张和可复制的风格配置。",
              "搜一搜：水墨、像素、霓虹、复古……", chips_html(cats),
@@ -619,6 +620,130 @@ def build_looks():
     h = f.read_text(encoding="utf-8")
     h = h.replace('<main id="main" class="wrap">', '<main id="main" class="wrap wide">')
     h = h.replace('<label class="search">', hero + '<label class="search">', 1)
-    h = h.replace("</body></html>", f'<script src="assets/looks/looks.js?v={B.CSS_V}"></script><script>{LOOKS_JS}</script>\n</body></html>')
+    h = h.replace('<div class="lk-list">', mix_html + '<div class="lk-list">', 1)
+    h = h.replace("</body></html>", f'<script src="assets/looks/looks.js?v={B.CSS_V}"></script><script>{LOOKS_JS}</script><script>{mix_js}</script>\n</body></html>')
     f.write_text(h, encoding="utf-8")
     return len(looks)
+
+
+# ---------- 风格混搭器（放在风格库页面里） ----------
+
+MIX_JS = r"""
+(function(){
+  var D=MIX_DATA, by={}; D.forEach(function(s){by[s.slug]=s});
+  var PARTS=[['base','底子'],['pal','配色'],['el','元素'],['mo','动效'],['fo','字体']];
+  var DEF=[['base','el','fo'],['pal','mo'],['el']];
+  var sel=[], take={};
+  var $=function(id){return document.getElementById(id)};
+  var pick=$('mx-pick'), roles=$('mx-roles'), out=$('mx-out'), prev=$('mx-prev');
+  D.forEach(function(s){
+    var b=document.createElement('button');b.type='button';b.className='mx-s';b.dataset.slug=s.slug;
+    b.innerHTML='<i>'+s.pal.slice(0,5).map(function(p){return '<b style="background:'+p[1]+'"></b>'}).join('')+'</i><span>'+s.name+'</span><em></em>';
+    b.onclick=function(){toggle(s.slug)};pick.appendChild(b);
+  });
+  function toggle(sl){
+    var i=sel.indexOf(sl);
+    if(i>=0){sel.splice(i,1);delete take[sl];}
+    else{if(sel.length>=3){sel.shift();}sel.push(sl);}
+    sel.forEach(function(x,n){if(!take[x])take[x]=DEF[n].slice()});
+    render();
+  }
+  function render(){
+    [].forEach.call(pick.children,function(b){var n=sel.indexOf(b.dataset.slug);b.classList.toggle('on',n>=0);b.querySelector('em').textContent=n>=0?(n===0?'主':String(n+1)):''});
+    roles.innerHTML='';
+    sel.forEach(function(sl,n){
+      var s=by[sl],row=document.createElement('div');row.className='mx-row';
+      row.innerHTML='<div class="mx-rn"><em>'+(n===0?'主':n+1)+'</em>'+s.name+'</div>';
+      var tg=document.createElement('div');tg.className='mx-tg';
+      PARTS.forEach(function(p){var c=document.createElement('button');c.type='button';c.textContent=p[1];
+        if(take[sl].indexOf(p[0])>=0)c.className='on';
+        c.onclick=function(){var a=take[sl],k=a.indexOf(p[0]);if(k>=0)a.splice(k,1);else{sel.forEach(function(o){if(o!==sl){var q=take[o].indexOf(p[0]);if(q>=0&&(p[0]==='base'||p[0]==='pal'||p[0]==='fo'))take[o].splice(q,1)}});a.push(p[0])}render()};
+        tg.appendChild(c)});
+      row.appendChild(tg);roles.appendChild(row);
+    });
+    prev.innerHTML='';
+    sel.forEach(function(sl,n){
+      if(n)prev.insertAdjacentHTML('beforeend','<span class="mx-x">×</span>');
+      var c=document.createElement('canvas');c.width=480;c.height=270;c.dataset.mx=sl;prev.appendChild(c);
+    });
+    gen();
+  }
+  function who(part){return sel.filter(function(sl){return take[sl].indexOf(part)>=0})}
+  function gen(){
+    if(sel.length<2){out.textContent='先在上面挑 2～3 种风格（第一个点的是主风格）。';$('mx-copy').disabled=true;$('mx-name').textContent='';return;}
+    $('mx-copy').disabled=false;
+    var topic=$('mx-topic').value.trim()||'【写你要做的内容】', use=$('mx-use').value, ip=$('mx-ip').value.trim();
+    var mine=[].filter.call(document.querySelectorAll('.mx-c'),function(x){return x.previousElementSibling.checked}).map(function(x){return x.value.toUpperCase()});
+    var names=sel.map(function(sl){return by[sl].name}), main=by[sel[0]];
+    var L=[];
+    L.push('做一个「'+topic+'」的'+use+'，风格是「'+names.join(' × ')+'」混搭：');
+    L.push('');
+    function line(part,label,f){var w=who(part);if(!w.length)return;w.forEach(function(sl){L.push('- '+label+'（借自「'+by[sl].name+'」）：'+f(by[sl]))})}
+    line('base','底子',function(s){return s.base});
+    if(mine.length){L.push('- 配色：用我的配色 '+mine.join(' / ')+(who('pal').length?'，明暗关系参考「'+by[who('pal')[0]].name+'」（深色做底还是浅色做底照它来）':'')+'');}
+    else line('pal','配色',function(s){return s.pal.map(function(p){return p[0]+' '+p[1]}).join(' · ')+'，其他风格原来的颜色全部换成这一套'});
+    line('el','元素',function(s){return s.el});
+    line('mo','动效',function(s){return s.mo});
+    line('fo','字体',function(s){return s.fo});
+    if(ip)L.push('- 个人指纹：我的 IP 形象「'+ip+'」要出现在画面里，用当前风格的画法画它，让它参与动作（比如由它引出标题），不要只贴在角落');
+    L.push('');
+    L.push('混搭规则：');
+    L.push('- 以「'+main.name+'」为主，大约占七成；其他风格只借上面列出来的部分');
+    L.push('- 两种风格打架时，听「'+main.name+'」的');
+    L.push('- 不要：'+main.no+'（这是「'+main.name+'」原本的禁忌；和上面借来的部分冲突时，以借来的为准）');
+    L.push('- 先出一张静态关键帧给我看，确认后再做完整动画');
+    out.textContent=L.join('\n');
+    $('mx-name').textContent=names.join(' × ');
+  }
+  ['mx-topic','mx-use','mx-ip'].forEach(function(id){$(id).addEventListener('input',gen)});
+  [].forEach.call(document.querySelectorAll('.mx-c, .mx-cb'),function(x){x.addEventListener('input',gen)});
+  $('mx-rand').onclick=function(){
+    var pool=D.map(function(s){return s.slug}),a=[];sel=[];take={};
+    var n=Math.random()<.6?2:3;while(a.length<n){var x=pool[Math.floor(Math.random()*pool.length)];if(a.indexOf(x)<0)a.push(x)}
+    a.forEach(toggle);
+  };
+  $('mx-copy').onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(out.textContent).then(function(){var o=b.textContent;b.textContent='已复制 ✓';setTimeout(function(){b.textContent=o},1500)})};
+  var clock=0,last=0;
+  function frame(now){requestAnimationFrame(frame);var dt=last?Math.min((now-last)/1000,.1):0;last=now;clock+=dt;
+    [].forEach.call(prev.querySelectorAll('canvas'),function(c){var f=LOOKS[c.dataset.mx];if(!f)return;var k=c.getContext('2d');k.setTransform(.5,0,0,.5,0,0);k.globalAlpha=1;k.shadowBlur=0;try{f(k,clock%LOOKS_SIZE[2])}catch(e){}})}
+  requestAnimationFrame(frame);
+  toggle('ukiyoe-wave');toggle('neon-synth');
+})();
+"""
+
+
+def mix_section(looks):
+    import re as _re
+    data = []
+    for l in looks:
+        d = {}
+        for ln in l["cfg"].split("\n"):
+            k, _, v = ln.partition("：")
+            d[k] = v
+        base_key = next(k for k in ("质感", "画法", "构图", "版式") if k in d)
+        data.append({"slug": l["slug"], "name": l["name"], "pal": l["pal"], "base": f"{base_key}——{d[base_key]}",
+                     "el": d.get("元素", ""), "mo": d.get("动效", ""), "fo": d.get("字体", ""), "no": d.get("不要", "")})
+    colors = "".join(f'<label><input type="checkbox" class="mx-cb"><input type="color" class="mx-c" value="{c}"></label>'
+                     for i, c in enumerate(["#ff6a3d", "#1f2a44", "#f4e9d8"]))
+    html = f"""<section class="mx" id="mix">
+<div class="mx-h"><h2>🧪 风格混搭器</h2><button type="button" id="mx-rand" class="mx-rand">🎲 随机抽一组</button></div>
+<p class="mx-lede">挑 2～3 种风格两两混搭，就能裂变出新风格。第一个点的是<b>主风格</b>，再决定每种借它的什么，最后加上你自己的配色和 IP 形象。</p>
+<div class="mx-step">① 挑风格（最多 3 个）</div>
+<div class="mx-pick" id="mx-pick"></div>
+<div class="mx-prev" id="mx-prev"></div>
+<div class="mx-step">② 每种借什么（点一下切换）</div>
+<div id="mx-roles"></div>
+<div class="mx-step">③ 加上你自己的东西</div>
+<div class="mx-me">
+<label class="mx-f"><span>做什么</span><input id="mx-topic" placeholder="比如：AI 剪辑三步教程"></label>
+<label class="mx-f"><span>用在</span><select id="mx-use"><option>竖屏短视频（9:16）</option><option>横屏视频（16:9）</option><option>视频封面</option><option>海报</option><option>网页首屏</option></select></label>
+<label class="mx-f"><span>我的 IP 形象</span><input id="mx-ip" placeholder="比如：一只戴耳机的橘猫（可不填）"></label>
+<div class="mx-f"><span>我的配色（勾上才用）</span><div class="mx-cs">{colors}</div></div>
+</div>
+<div class="mx-step">④ 混搭配置 <b id="mx-name"></b></div>
+<pre id="mx-out" class="mx-out"></pre>
+<button type="button" id="mx-copy" class="lk-copy">复制混搭配置</button>
+</section>
+"""
+    js = "var MIX_DATA=" + json.dumps(data, ensure_ascii=False) + ";" + MIX_JS
+    return html, js
