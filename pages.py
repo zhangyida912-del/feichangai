@@ -430,6 +430,7 @@ def build_library(counts):
 <div class="hub-b"><h3>{emo} {E(title)}</h3><p>{E(desc)}</p><span class="hub-c">{E(count)}</span></div></a>"""
     v, c, m, s = "var(--violet-bg)", "var(--coral-bg)", "var(--mint-bg)", "var(--sun-bg)"
     body = '<div class="hubs">' + "".join([
+        card("styles.html", "🎨", "风格图鉴", "画风、光线、动效、镜头、转场，叫得出名字", f"{counts['styles']} 种", [(c, "🎨"), (s, "📷"), (v, "✨"), (m, "🎬")]),
         card("prompts.html", "🧪", "提示词库", "拿来就能用的提示词，一键复制", f"{counts['prompts']} 条", [(v, "📋"), (c, "🏠"), (m, "🌱"), (s, "✍️")]),
         card("tools.html", "🧰", "AI 工具箱", "每天推荐的新工具，收费和系统写清楚", f"{counts['tools']} 个", [(c, "💻"), (v, "🤖"), (s, "🎨"), (m, "🔒")]),
         card("repos.html", "🐙", "GitHub 开源精选", "靠谱的 Skill、MCP 和 AI 开源项目", f"{counts['repos']} 个", [(v, "🐙"), (m, "🧩"), (s, "⭐"), (c, "🔌")]),
@@ -437,12 +438,11 @@ def build_library(counts):
         card("glossary.html", "📖", "AI 小词典", "看不懂的 AI 词，大白话讲清", f"{counts['glossary']} 个词", [(s, "🔤"), (v, "🧠"), (m, "📦"), (c, "💬")]),
         card("prices.html", "💰", "大模型价格表", "主流模型 API 价格，附官方来源", f"{counts['prices']} 个模型", [(m, "$"), (c, "¥"), (v, "📊"), (s, "⚖️")]),
         card("weekly.html", "🗓️", "每周回顾", "每周日梳理一周大事", f"{counts['weekly']} 期", [(v, "🗓️"), (s, "⭐"), (c, "📰"), (m, "✅")]),
-        card("styles.html", "🎨", "风格图鉴", "画风、光线、动效、镜头、转场，叫得出名字", f"{counts['styles']} 种", [(c, "🎨"), (s, "📷"), (v, "✨"), (m, "🎬")]),
         card("start.html", "👋", "AI 新手入门", "第一次用 AI 从这里看起", "3 分钟读完", [(c, "👋"), (m, "💡"), (v, "💬"), (s, "⚠️")]),
     ]) + "</div>"
     news_href = f"news/{B.latest_date()}.html"
     main = f"""<main id="main" class="wrap">
-<section class="lib-head"><h1>📚 资料库</h1><p>每天的日报看完就过去了，好东西都攒在这里：提示词、工具、术语、往期新闻、价格表，随时回来查。</p></section>
+<section class="lib-head"><h1>📚 资料库</h1><p>每天的日报看完就过去了，好东西都攒在这里：风格图鉴、提示词、工具、术语、往期新闻、价格表，随时回来查。</p></section>
 {body}
 </main>
 """
