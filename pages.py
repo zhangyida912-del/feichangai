@@ -430,6 +430,7 @@ def build_library(counts):
 <div class="hub-b"><h3>{emo} {E(title)}</h3><p>{E(desc)}</p><span class="hub-c">{E(count)}</span></div></a>"""
     v, c, m, s = "var(--violet-bg)", "var(--coral-bg)", "var(--mint-bg)", "var(--sun-bg)"
     body = '<div class="hubs">' + "".join([
+        card("looks.html", "🎞️", "风格库", "一种风格一张卡：会动的样张＋可复制的风格配置", f"{counts['looks']} 种风格", [(v, "🌊"), (c, "👾"), (m, "🖌️"), (s, "🌆")]),
         card("styles.html", "🎨", "风格图鉴", "画风、光线、动效、镜头、转场，叫得出名字", f"{counts['styles']} 种", [(c, "🎨"), (s, "📷"), (v, "✨"), (m, "🎬")]),
         card("prompts.html", "🧪", "提示词库", "拿来就能用的提示词，一键复制", f"{counts['prompts']} 条", [(v, "📋"), (c, "🏠"), (m, "🌱"), (s, "✍️")]),
         card("tools.html", "🧰", "AI 工具箱", "每天推荐的新工具，收费和系统写清楚", f"{counts['tools']} 个", [(c, "💻"), (v, "🤖"), (s, "🎨"), (m, "🔒")]),
@@ -442,7 +443,7 @@ def build_library(counts):
     ]) + "</div>"
     news_href = f"news/{B.latest_date()}.html"
     main = f"""<main id="main" class="wrap">
-<section class="lib-head"><h1>📚 资料库</h1><p>每天的日报看完就过去了，好东西都攒在这里：风格图鉴、提示词、工具、术语、往期新闻、价格表，随时回来查。</p></section>
+<section class="lib-head"><h1>📚 资料库</h1><p>每天的日报看完就过去了，好东西都攒在这里：风格库、风格图鉴、提示词、工具、术语、往期新闻、价格表，随时回来查。</p></section>
 {body}
 </main>
 """
@@ -463,6 +464,7 @@ def build_all():
         "weekly": build_weekly_pages(),
         "prices": len(json.loads((B.ROOT / "data" / "prices.json").read_text(encoding="utf-8"))["rows"]),
         "styles": build_styles(),
+        "looks": build_looks(),
     }
     build_prices()
     build_start()
@@ -554,3 +556,69 @@ def build_styles():
     h = h.replace("</body></html>", f'<script src="assets/mp/runtime.js"></script><script>{STYLES_JS}</script>\n</body></html>')
     f.write_text(h, encoding="utf-8")
     return n
+
+
+# ---------- 风格库 ----------
+
+LOOKS_JS = """
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var C=LOOKS_SIZE[2];
+  var tiles=[].slice.call(document.querySelectorAll('canvas[data-look]')).map(function(c){
+    return {c:c,k:c.getContext('2d'),f:LOOKS[c.dataset.look],s:c.width/LOOKS_SIZE[0],vis:false,dirty:true,off:+(c.dataset.off||0)};});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target._t;t.vis=e.isIntersecting;if(t.vis)t.dirty=true})},{rootMargin:'150px 0px'});
+  tiles.forEach(function(t){t.c._t=t;io.observe(t.c)});
+  var clock=0,last=0;
+  function draw(t,u){var k=t.k;k.setTransform(t.s,0,0,t.s,0,0);k.globalAlpha=1;k.globalCompositeOperation='source-over';k.shadowBlur=0;try{t.f(k,u)}catch(e){}}
+  function frame(now){requestAnimationFrame(frame);var dt=last?Math.min((now-last)/1000,.1):0;last=now;if(!reduce)clock+=dt;
+    tiles.forEach(function(t){if(!t.vis||!t.f)return;if(reduce&&!t.dirty)return;t.dirty=false;draw(t,reduce?3.2:(clock+t.off)%C);});}
+  requestAnimationFrame(frame);
+  document.querySelectorAll('.lk-copy').forEach(function(b){b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.src).textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='已复制 ✓';setTimeout(function(){b.textContent=o},1500)})}});});
+})();
+"""
+
+
+def build_looks():
+    looks = json.loads((B.ROOT / "data" / "looks.json").read_text(encoding="utf-8"))
+    cats = []
+    for l in looks:
+        if l["cat"] not in cats:
+            cats.append(l["cat"])
+    thumbs = "".join(f'<a class="lk-th" href="#{l["slug"]}"><canvas width="480" height="270" data-look="{l["slug"]}" data-off="{i * .37:.2f}" aria-hidden="true"></canvas><span>{E(l["name"])}</span></a>'
+                     for i, l in enumerate(looks))
+    cards = ""
+    for i, l in enumerate(looks):
+        pal = "".join(f'<span style="background:{E(c)}" title="{E(n)} {E(c)}"></span>' for n, c in l["pal"])
+        pal_txt = " · ".join(f"{n} {c}" for n, c in l["pal"])
+        cfg = f"风格：{l['name']}（{l['slug']}）\n配色：{pal_txt}\n{l['cfg']}\n画幅：16:9 横屏或 9:16 竖屏都行，竖屏时把主体往中间收，底部和右侧留出平台按钮的位置"
+        cid = f"lk{i}"
+        cards += f"""<article class="lk-card" id="{l['slug']}" data-cat="{E(l['cat'])}">
+<canvas width="960" height="540" data-look="{l['slug']}" aria-label="{E(l['name'])} 动态样张"></canvas>
+<div class="lk-b">
+<div class="lk-t"><h3>{E(l['name'])}</h3><span class="lk-badge">代码样张</span></div>
+<code class="lk-slug">{E(l['slug'])}</code>
+<div class="lk-tags"><span>{E(l['cat'])}</span><span class="lk-tag2">会动</span></div>
+<p class="lk-desc">{E(l['desc'])}</p>
+<dl><dt>适合</dt><dd>{E(l['fit'])}</dd><dt>来源</dt><dd>{E(l['src'])}</dd></dl>
+<div class="lk-pal" aria-label="配色">{pal}</div>
+<details><summary>看风格配置 ▾</summary><pre id="{cid}">{E(cfg)}</pre></details>
+<button class="lk-copy" data-src="{cid}">复制风格配置</button>
+</div></article>
+"""
+    hero = f'<section class="lk-hero"><div class="lk-pill">风格库 · STYLE LIBRARY</div><div class="lk-grid">{thumbs}</div></section>\n'
+    body = f'<div class="lk-list">{cards}</div>'
+    lib_page("looks", "风格库", "🎞️",
+             "一种风格一张卡：上面是会动的样张，下面写清楚它长什么样、适合做什么、配色是什么。看中了点「复制风格配置」，贴给 AI 就能照着做。",
+             f"{len(looks)} 种风格 · 持续更新", body,
+             "非常AI风格库：浮世绘、像素RPG、水墨、霓虹、录像带、瑞士网格、孟菲斯、玻璃拟态等视频和设计风格，每种都有动态样张和可复制的风格配置。",
+             "搜一搜：水墨、像素、霓虹、复古……", chips_html(cats),
+             "所有样张都是非常AI 用代码画的，灵感来源写在每张卡片里。风格配置可以直接贴给 Claude、Codex、ChatGPT、豆包等，做视频、做海报、做网页都能用。")
+    f = B.ROOT / "looks.html"
+    h = f.read_text(encoding="utf-8")
+    h = h.replace('<main id="main" class="wrap">', '<main id="main" class="wrap wide">')
+    h = h.replace('<label class="search">', hero + '<label class="search">', 1)
+    h = h.replace("</body></html>", f'<script src="assets/looks/looks.js?v={B.CSS_V}"></script><script>{LOOKS_JS}</script>\n</body></html>')
+    f.write_text(h, encoding="utf-8")
+    return len(looks)
