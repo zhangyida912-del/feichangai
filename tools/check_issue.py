@@ -247,6 +247,8 @@ def check_prices():
                 err(w, f"{k} 必须是数字")
         if not is_url(r.get("src")):
             err(w, "src 必须是官方网址")
+        elif "feichangai.vip" in r["src"]:
+            err(w, f"{r.get('model')} 的 src 指向本站，应换成官方定价页或公告", strict=False)
 
 
 def check_render(date):
