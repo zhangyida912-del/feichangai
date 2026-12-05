@@ -431,7 +431,7 @@ def build_library(counts):
     v, c, m, s = "var(--violet-bg)", "var(--coral-bg)", "var(--mint-bg)", "var(--sun-bg)"
     body = '<div class="hubs">' + "".join([
         card("looks.html", "🎞️", "风格库", "会动的风格样张＋风格混搭器", f"{counts['looks']} 种风格", [(v, "🌊"), (c, "👾"), (m, "🖌️"), (s, "🌆")]),
-        card("styles.html", "🎨", "风格图鉴", "画风、光线、动效、镜头、转场，叫得出名字", f"{counts['styles']} 种", [(c, "🎨"), (s, "📷"), (v, "✨"), (m, "🎬")]),
+        card("styles.html", "🎬", "动效名词库", "运镜、光线、动效、转场的专业名字，配动画", f"{counts['styles']} 种", [(c, "🎨"), (s, "📷"), (v, "✨"), (m, "🎬")]),
         card("prompts.html", "🧪", "提示词库", "拿来就能用的提示词，一键复制", f"{counts['prompts']} 条", [(v, "📋"), (c, "🏠"), (m, "🌱"), (s, "✍️")]),
         card("tools.html", "🧰", "AI 工具箱", "每天推荐的新工具，收费和系统写清楚", f"{counts['tools']} 个", [(c, "💻"), (v, "🤖"), (s, "🎨"), (m, "🔒")]),
         card("repos.html", "🐙", "GitHub 开源精选", "靠谱的 Skill、MCP 和 AI 开源项目", f"{counts['repos']} 个", [(v, "🐙"), (m, "🧩"), (s, "⭐"), (c, "🔌")]),
@@ -443,11 +443,11 @@ def build_library(counts):
     ]) + "</div>"
     news_href = f"news/{B.latest_date()}.html"
     main = f"""<main id="main" class="wrap">
-<section class="lib-head"><h1>📚 资料库</h1><p>每天的日报看完就过去了，好东西都攒在这里：风格库、风格图鉴、提示词、工具、术语、往期新闻、价格表，随时回来查。</p></section>
+<section class="lib-head"><h1>📚 资料库</h1><p>每天的日报看完就过去了，好东西都攒在这里：风格库、动效名词库、提示词、工具、术语、往期新闻、价格表，随时回来查。</p></section>
 {body}
 </main>
 """
-    html_out = (B.head("资料库 · 非常AI", "非常AI资料库：提示词库、AI工具箱、风格图鉴、新闻搜索、AI小词典、模型价格表、每周回顾、新手入门。",
+    html_out = (B.head("资料库 · 非常AI", "非常AI资料库：提示词库、AI工具箱、风格库、动效名词库、新闻搜索、AI小词典、模型价格表、每周回顾、新手入门。",
                        "https://feichangai.vip/library.html", "")
                 + B.topbar("", news_href, "library") + main + B.bottom("", news_href) + "</body></html>\n")
     (B.ROOT / "library.html").write_text(html_out, encoding="utf-8")
@@ -472,7 +472,7 @@ def build_all():
     return counts
 
 
-# ---------- 风格图鉴 ----------
+# ---------- 动效名词库 ----------
 
 MP_GROUPS = [  # 分类按钮：显示名, 包含的 motion-prompt 包
     ("图片画风", ["artstyle"]), ("摄影与光线", ["photo"]), ("动态图形", ["motion", "motion2"]),
@@ -539,15 +539,15 @@ def build_styles():
 <p class="sty-mean">{E(d)}</p></div></article>
 """
     labels = order + ["外部图鉴"]
-    howto = """<div class="card sty-how"><h3>怎么用这个图鉴</h3>
+    howto = """<div class="card sty-how"><h3>怎么用这个名词库</h3>
 <p><b>1. 叫得出名字。</b>想要"字从下面冒出来"那种效果，在这里找到它叫<b>遮罩显现</b>，复制提示词贴给 AI，比自己描述准得多。</p>
 <p><b>2. 做图也一样。</b>「图片画风」和「摄影与光线」两类是给生图用的：水彩、像素风、赛博朋克、胶片颗粒、逆光……挑中了直接复制。</p>
 <p><b>3. 攒出自己的风格。</b>刷到喜欢的动效，先在这里找到它的名字，再让 AI 只学动作和结构，换成你自己的颜色和内容。</p></div>"""
     n = len(els)
-    lib_page("styles", "风格图鉴", "🎨",
+    lib_page("styles", "动效名词库", "🎬",
              "做视频、做图、做网页时，最难的是叫不出那种效果的名字。这里把各种风格和动效收在一起，每个都会动、有中文名、能一键复制提示词。",
              f"{n} 种风格和动效", howto + f'<div class="grid">{cards}</div>',
-             "非常AI风格图鉴：图片画风、摄影光线、动态图形、镜头转场、图解图表、界面组件、网页特效，每种都有动态样例和中文提示词。",
+             "非常AI动效名词库：图片画风、摄影光线、动态图形、镜头转场、图解图表、界面组件、网页特效，每种都有动态样例和中文提示词。",
              "搜一搜：水彩、打字机、推镜头、玻璃……", chips_html(labels),
              '动态样例和名词来自 <a href="https://github.com/showheyohtaki/motion-prompt" target="_blank" rel="noopener">motion-prompt</a>（MIT License © 2026 Shohei Ohtaki），中文名和示例提示词用的是项目自带的简体中文版。')
     # 动画脚本：在 lib_page 写出的文件里加上 runtime 和动画循环
