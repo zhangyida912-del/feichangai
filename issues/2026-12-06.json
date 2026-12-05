@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-06",
+  "weekday": "星期日",
+  "issue": 20,
+  "minutes": 6,
+  "title": "OpenAI和Anthropic：AI找到加密弱点",
+  "description": "非常AI第20期：OpenAI 和 Anthropic 联合声明，自家未发布的模型在测试中找到了部分互联网加密技术的弱点，两家把后量子迁移提前到 2027 年上半年；外加 OpenAI 内部模型称推翻四维光滑庞加莱猜想、FLUX 3.1 快速改图、Mistral 车祸仿真模型 Crashtral、Databricks「多试几次」测评、智谱 GLM-5.4 上 Mistral 欧洲云，以及账号安全体检提示词、两个工具、Anthony Fu 的照片视差组件、一篇 AI 点屏幕效率论文、AI小词典和模型榜单。",
+  "hello": "早上好 👋 今天 6 分钟：OpenAI 模型称推翻一道著名数学猜想，FLUX 3.1 改图更快了。",
+  "lead": {
+    "id": "item-01",
+    "title": "OpenAI和Anthropic：AI找到加密弱点",
+    "tldr": "OpenAI 和 Anthropic 12 月 5 日发了一份联合声明：两家的研究人员在测试还没发布的模型时，各自发现「保护互联网的部分加密技术」存在弱点，已第一时间报告美国政府。两家说这不是对公众的直接威胁，但会把自家系统换成后量子密码（能扛住量子计算机的新一代加密）的时间提前到 2027 年上半年，并且不公开具体方法。",
+    "paras": [
+      "谁会受影响：这不是一款能用的新产品，而是一则关系到所有上网的人的安全消息。网银、网购、聊天软件背后都靠加密保护。声明说，这些弱点藏在加密算法底层的数学里、「一直都存在」，是测试未发布模型时找到的；但没有点名是哪种加密算法。TechCrunch 等媒体报道，Cloudflare 的 CEO 在 X 上说可以假设 RSA 和椭圆曲线加密都可能受影响，这是他个人的说法，两家公司没有确认。",
+      "有什么变化：两家说已第一时间报告美国政府，美国政府 12 月 2 日的公告就提到了这些发现（当时八家科技公司也发了联合表态，本站第 18 期写过）。现在两家进一步承诺：把自家系统迁移到后量子密码的时间「大幅提前」到 2027 年上半年完成，关键系统更早；同时加强模型防护，不让模型帮人研发攻破常用加密的新方法。声明特别说明，美国 NIST 发布的后量子密码标准用的是不同的数学原理，不受这次发现影响。",
+      "要注意的：两家明确说不公开具体方法，也不公开是什么时候发现的，所以外界目前没法独立核实弱点有多严重。声明给大家的建议只有一句：照美国国家安全局（NSA）列出的步骤，加快换用后量子密码。媒体报道称消息一度引发比特币等加密货币下跌，也有学者认为外界反应过度，同时呼吁行业建立问责和监管机制。"
+    ],
+    "why": "对普通用户：两家都说不是对公众的直接威胁，日常上网暂时不用改变什么；换加密主要靠网站、银行和软件厂商在后台完成，你能做的是让手机、电脑和浏览器保持自动更新，这样新的加密方式推送时能第一时间用上。对开发者：「AI 发现密码学弱点」已经从猜测变成两家头部公司白纸黑字的说法，后量子迁移从长期计划变成近期任务；NIST 的后量子标准不受影响，可以对照 NSA 的指引，先盘点自己的系统和依赖库里用了哪些公钥加密算法。",
+    "facts": [
+      ["迁移期限", "2027 年上半年完成自家系统迁移", true],
+      ["怎么发现的", "测试未发布的模型时，两家各自发现", false],
+      ["官方定性", "「不是对公众的直接威胁」", false],
+      ["NIST 后量子标准", "原理不同，不受影响", false]
+    ],
+    "chip": "Anthropic 与 OpenAI 官方声明已核读，另附媒体报道",
+    "date": "2026-12-05",
+    "links": [
+      ["Anthropic：Joint statement on recent advances in cryptography（英文）", "https://www.anthropic.com/news/joint-statement-cryptography"],
+      ["OpenAI：同一份联合声明（英文）", "https://openai.com/index/joint-statement-recent-advances-cryptography/"],
+      ["TechCrunch 报道（媒体，英文）", "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"]
+    ],
+    "status": "研究",
+    "tags": ["OpenAI", "Anthropic"]
+  },
+  "flash": [
+    {
+      "id": "item-02",
+      "emoji": "🧮",
+      "title": "OpenAI内部模型称推翻四维光滑庞加莱猜想",
+      "text": "OpenAI 12 月 4 日在公开数学仓库 openai/math 里加了 6 篇论文，都由一个还没发布的内部模型产出，结论是数学里的「四维光滑庞加莱猜想」不成立：它构造出了和标准四维球面「拓扑上一样、光滑结构却不同」的「怪球面」。这次还附上了 Lean 形式化证明（见今日小词典），而且证明思路和论文里的不同。仓库说明写着，这些手稿应看作「原始研究数据」，部分结果可能有问题，功劳和优先权交给数学界判断；目前还要等数学家审查。",
+      "chip": "OpenAI GitHub 仓库已克隆核读",
+      "date": "2026-12-04",
+      "url": "https://github.com/openai/math",
+      "status": "研究",
+      "tags": ["OpenAI"]
+    },
+    {
+      "id": "item-03",
+      "emoji": "🎨",
+      "title": "FLUX 3.1改图：4K图不到15秒",
+      "text": "做出 FLUX 系列的 Black Forest Labs 发布 FLUX 3.1 Image，分 fast 和 quality 两档、功能相同：100 万像素的图约 3 秒，1600 万像素（约 4K）不到 15 秒（官方口径）。它能用画笔圈出区域只改那一块，用多张参考图保持人物一致，用色号指定颜色，用方框指定物体放哪，还能改写、翻译图里的文字。现在可以在 Image Studio 和 API 使用，100 万像素每张 fast 0.015 美元、quality 0.03 美元。第三方 Artificial Analysis 改图榜上，quality 档排第 8；官方没说开放权重。",
+      "chip": "Black Forest Labs 官方博客已核读",
+      "date": "2026-12-03",
+      "url": "https://bfl.ai/blog/flux-3-1",
+      "status": "已上线",
+      "tags": ["图片"]
+    },
+    {
+      "id": "item-04",
+      "emoji": "🚗",
+      "title": "Mistral的Crashtral：几秒预测撞车变形",
+      "text": "Mistral 发布物理 AI 模型 Mistral Crash Dynamics（昵称 Crashtral），有 2900 万、3.58 亿和 15 亿参数三个尺寸，用 8 款车的 4 万次整车碰撞仿真训练，能预测正面碰撞时车身每处怎么变形、受多大应力，官方说「几秒」出结果（官方口径，未实测）。现在是早期预览，车企和工程服务商可以联系 Mistral；开放权重计划 2027 年 1 月放到 Hugging Face，许可还没写。目前只管正面碰撞，官方强调认证仍要靠传统仿真和实车测试。",
+      "chip": "Mistral 官方博客已核读",
+      "date": "2026-12-03",
+      "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "status": "测试中",
+      "tags": ["Mistral"]
+    },
+    {
+      "id": "item-05",
+      "emoji": "🔁",
+      "title": "让编程智能体多试几次，排名就变了",
+      "text": "Databricks 做了个「再试一次」测评：编程智能体的答案没通过测试时，只告诉它通过了几项、让它在同一个工作区重试，最多 5 次。结果排名会变：在 SWE-bench-Live 上，Sonnet 5 第一次尝试领先 GPT-6 Sol 近 10 个百分点，到第 5 次反被反超约 5 个百分点；在 Databricks 内部测试里，几个模型第 5 次都收敛到 95%–97%。他们的意思是，只看「一次就对」的榜单，可能低估了会改错的模型。测评代码没公开。",
+      "chip": "Databricks 官方博客已核读",
+      "date": "2026-12-03",
+      "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+      "status": "研究",
+      "tags": ["编程", "智能体"]
+    },
+    {
+      "id": "item-06",
+      "emoji": "🇨🇳",
+      "title": "智谱GLM-5.4上架Mistral欧洲云",
+      "text": "法国的 Mistral 宣布，智谱 GLM-5.4 首日就在 Mistral Cloud 上架，模型名 zai-glm-5-4，走欧洲区域节点、零数据保留，适合要求数据留在欧洲的企业。Mistral 页面标价每百万 token 输入 1.4 美元、缓存命中 0.14 美元、输出 4.4 美元，和 GLM-5.3 一样；最多读 100 万 token、一次输出最多 12.8 万 token，支持思考模式、函数调用和图片输入。第三方榜单 Artificial Analysis 上 GLM-5.4 Max 为 42 分。",
+      "chip": "Mistral 官方新闻与文档已核读",
+      "date": "2026-12-02",
+      "url": "https://mistral.ai/news/glm-5-4/",
+      "status": "已上线",
+      "tags": ["国内厂商", "智谱"]
+    }
+  ],
+  "try": {
+    "title": "让AI陪你做一次账号安全体检",
+    "intro": "今天头条说，AI 已经能找到加密技术的弱点，换新加密主要靠厂商在后台完成。但账号安全里还有很多事是你自己能做的。花 15 分钟，让 AI 帮你列一份适合自己的「账号安全体检」清单，按重要程度一项项过。",
+    "prompt": "请帮我做一次「账号安全体检」。我常用的账号和设备大概有这些（只写名称，不写密码）：\n【比如：微信、支付宝、两张银行卡的手机银行、工作邮箱、个人邮箱、淘宝、iPhone、家里的 Windows 电脑……】\n我现在的习惯是：【比如：好几个网站用同一个密码、没开两步验证、手机系统一直没更新】。\n请这样帮我：\n1. 按「钱相关 > 能找回其他账号的（邮箱、手机号）> 其他」给这些账号排个优先级；\n2. 对排在前面的账号，告诉我该检查的 3–5 件事（比如两步验证、登录设备列表、绑定手机号是否还在用），每件事写清在哪里能找到这个设置（不确定就说「请在该 App 的安全设置里找」，不要编菜单路径）；\n3. 给我一个换密码的顺序和简单的密码管理办法；\n4. 最后列一张能打勾的清单，我照着一项项做。",
+    "tip": "千万不要把真实密码、验证码、银行卡号发给任何 AI。AI 给的设置位置可能过时，以 App 里实际看到的为准；涉及资金安全的问题，直接问银行或平台官方客服。",
+    "cat": "生活"
+  },
+  "tools": [
+    {
+      "name": "GGUF Radar",
+      "desc": "给喜欢从网上下载开源模型、在自己电脑上跑的人：模型文件里除了权重，还有一段「对话模板」（每次对话前先运行的小程序），坏人可能在里面或权重后面藏东西。它不运行模型就能扫描本地 GGUF 文件和 Hugging Face 上的模型，给出「干净、可疑、恶意、出错」四种结论；Hugging Face 上的模型只下载需要的一小部分，几秒就扫完。发现问题还能生成一份权重相同的干净副本，也能放进 CI 自动拦截。",
+      "tag": "开源免费，MIT 许可；pip install gguf-radar，需要 Python 3.10+；个人开发者维护；国内能否直接从 PyPI 和 Hugging Face 下载官网没写",
+      "url": "https://github.com/Root0ne/gguf-radar",
+      "cat": "隐私安全"
+    },
+    {
+      "name": "make-the-film",
+      "desc": "给想让编程 AI 直接「拍」出短片的人：这是一份只有 57 行的 AI 技能（Skill），装进 Claude Code、Codex、Cursor、Gemini CLI 等工具后，说一句想要什么短片，AI 会自己写代码画每一帧、合成配乐和音效，不用任何视频模板；建议先出一个低分辨率带声音的样片给你看，满意了再渲染 1080p 成片。水墨、像素风、黏土定格动画这些风格都能做。",
+      "tag": "开源免费，Apache 2.0 许可；用 npx skills add JamesDimachkie/make-the-film 安装；需要装 ffmpeg，最好有一块英伟达显卡，没有也能做 2D 风格；会消耗你编程 AI 的额度；国内能否直接用官网没写",
+      "url": "https://github.com/JamesDimachkie/make-the-film",
+      "cat": "视频"
+    }
+  ],
+  "repo": {
+    "name": "antfu/img-auto-parallax",
+    "kind": "工具",
+    "url": "https://github.com/antfu/img-auto-parallax",
+    "desc": "知名开源开发者 Anthony Fu 做的网页组件：把网页里普通的 <img> 换成 <img-auto-parallax>，任何一张照片都会自动「立体」起来——浏览器里的小模型先估算照片里每处离镜头多远（深度估计），再随鼠标、滚动或手机倾斜做出前后景错开的视差效果，还能加景深虚化。模型在用户自己的设备上运行，照片不用传到服务器。",
+    "who": "做个人主页、作品集、产品展示页的前端开发者；不会写代码的人可以先在 README 链接的 Playground 里上传照片看效果。",
+    "how": "pnpm add img-auto-parallax",
+    "license": "MIT（代码）；内置的 Depth Anything V2 Small 模型为 Apache 2.0，FastDepth 模型为 MIT",
+    "updated": "2026-12-03",
+    "maintainer": "Anthony Fu（antfu，个人开源开发者，项目由赞助支持）",
+    "safety": "只在浏览器里运行，不执行服务器端代码、不读写本地文件；实时深度估计需要 WebGPU，网页必须用 HTTPS；iOS Safari 上要用户点一下才会请求读取手机陀螺仪；在普通 http 页面或不支持的设备上会退回显示普通图片。若用到不内置的 MiDaS 模型，会从 vgpu.sh 按需下载约 64MB。README 没有单独的免责声明。"
+  },
+  "paper": {
+    "title": "AI点屏幕又慢又不准：离人类还差得远",
+    "text": "让 AI 替你操作电脑和手机，第一步是在屏幕上找准该点哪儿。这篇论文不光看准不准，还看快不快：他们从真实录屏里整理出 9160 个任务，覆盖 Windows、macOS、Ubuntu、iOS、iPadOS 和安卓 6 个平台，其中 4011 个有时间限制，比如在广告能跳过、撤销按钮消失前点到。请 11 位熟练用户做一遍当参照后，测了 38 个模型。据作者，表现最好的 Qwen3.5-397B-A17B 准确率只有 42.2%，人类是 99.0%；让模型「多想想」或放大截图往往更准，但更慢，综合得分反而下降。",
+    "name": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
+    "url": "https://huggingface.co/papers/2611.41659",
+    "date": "2026-12-05"
+  },
+  "word": {
+    "term": "形式化证明",
+    "short": "让电脑逐行检查的数学证明",
+    "plain": "数学家平时写证明，用的是自然语言加公式，靠同行一行行读来判断对不对，复杂的证明可能要审好几年。形式化证明是把证明翻译成 Lean 这类专门的「证明语言」，每一步推理都写得足够死板，让电脑程序自动检查；只要检查通过，就说明从给定的定义和前提出发，推理没有漏洞。缺点是写起来非常费劲，一页论文可能要写很多页代码；而且它只保证「推理对」，定义和题目本身有没有写对，仍要人来把关。",
+    "example": "今天快讯里，OpenAI 的内部模型声称推翻四维光滑庞加莱猜想，同时附上了 Lean 形式化证明，这让数学家可以先用电脑核对推理，再集中精力检查定义和题目表述是不是真的对应原猜想。"
+  },
+  "board": {
+    "title": "AI智能排行榜 · 前6名",
+    "note": "第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费（页面标为每任务成本，单位美元）。今天前 6 名和每题成本与上期完全一致。国内方面，上期快讯里的 MiniMax M4 已经上榜，47 分、每题 1.74 美元，和月之暗面 Kimi K3.1 Pro（47 分、3.68 美元）并列国内第一，成本不到一半；其后是阿里 Qwen4 Max（43 分）和智谱 GLM-5.4 Max（42 分）。12月6日查看（页面数据为 12 月 5 日缓存）。",
+    "rows": [
+      ["Claude Fable 5.2（Max）", "65", "$26.54"],
+      ["GPT-6.2 Astra（Max）", "62", "$4.00"],
+      ["Gemini 4 Neon（Xhigh）", "62", "$6.44"],
+      ["Gemini 4 Carbon（High）", "60", "$7.76"],
+      ["Claude Opus 5.5（Max）", "59", "$10.04"],
+      ["GPT-6.2 Sol（Max）", "57", "$1.01"]
+    ],
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+  }
+}

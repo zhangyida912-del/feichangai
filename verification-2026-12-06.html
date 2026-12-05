@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第20期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第20期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-06.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第20期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-06.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第20期核验记录
+核验日期：2026-12-06，Asia/Taipei。本期1条头条＋5条快讯，覆盖12月2日至5日（美国时间）的原始材料；12月2日、3日的几条为上期未收录、本期才找到官方原文的内容。
+本次运行无人值守，网页由抓取子任务读取，链接均先取自网页搜索结果；GitHub 仓库用 git clone --depth 1 读取。被拒的链接没有重试、没有绕路（见「未采用的线索」）。本期未收录今日趣闻（没有找到可回到原始材料核对的轻松新闻）。
+## 头条依据
+各家日报最新一期的头条或第一条（今天是周日，多数日报最新一期停在 12-04 或 12-05）：
+- The Neuron：最新一期为 12-05「The Neuron Academy - Dedicated Send」（课程推广，无新闻）；最新常规日报为 12-04「Google's health AI skips Wi-Fi」，头条 MedGemma 2（上期已写）
+- The Rundown AI：最新一期 12-04「AI discoveries trigger Big Tech's encryption alarm」，头条为大型科技公司和 AI 实验室在 AI 相关密码学发现后呼吁换用后量子加密
+- Superhuman AI：首页最新一期 12-04「Sabi unveils Brain-LLM, a thought-reading model」；正文抓取因权限请求超时被拒，未重试
+- TLDR AI：搜索未找到 12 月当期
+- Ben's Bites：搜索结果只有无日期的文章列表，无法确认 12 月当期，未采用
+- The Deep View：首页无日期，未找到 12-05 当期
+- 另参考 aienews.org 12-05 汇总（第一条：Anthropic 和 OpenAI 提前后量子迁移）、Sam on AI 12-05 简报（第一条：Salesforce 工作流进入 ChatGPT）
+Rundown 12-04 头条与 aienews 12-05 头条都是「AI 发现密码学弱点、提前换后量子加密」这条线；12-05 两家公司发布联合声明，是这条线最新、最直接的官方材料，TechCrunch、The Decoder、Engadget、Bloomberg 当天均有报道，选为本站头条。上期（第18期）已写过 12-02 八家公司联合表态，本期正文写明是后续进展、不重复旧内容。
+## 01 OpenAI 和 Anthropic 联合声明（头条）
+出处：Anthropic https://www.anthropic.com/news/joint-statement-cryptography （2026-12-05）；OpenAI https://openai.com/index/joint-statement-recent-advances-cryptography/ （2026-12-05，内容与 Anthropic 版基本一致，作者顺序不同）。两个链接取自网页搜索结果。媒体补充：TechCrunch https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/ （Anthony Ha，2026-12-05）。
+线索来源：The Rundown AI 12-04 头条；aienews.org 12-05 头条；WebSearch。
+状态「研究」依据：不是产品发布，是关于研究发现的声明。
+原文核对要点：两家研究人员「separately found weaknesses in some of the cryptography that protects the internet」；弱点在底层数学中、一直存在；在测试未发布模型时发现；「aren't an immediate threat to the public」；已及时报告美国政府，政府 12 月 2 日公告提及；两家把自家系统迁移到后量子密码「aggressively bringing forward」到 2027 年上半年完成，关键系统更早；加强防护，避免模型帮助开发针对常用密码的新攻击；限制发现的访问，不公开方法和发现时间线，披露时间与美国政府密切协商；NIST 后量子标准依赖不同数学原理、不受影响；建议按 NSA 列出的步骤推进；与 Anthropic 近期格密码论文无关（未写进正文）。
+媒体补充（正文标明为媒体报道）：Cloudflare CEO 在 X 上说可假设 RSA 和椭圆曲线加密可能受影响（TechCrunch 转述，两家未确认）；报道称引发比特币等加密货币抛售（TechCrunch 引 NYT）；社会学者 Zeynep Tufekci 认为外界反应过度、同时呼吁问责与监管（TechCrunch 转述，正文未点名）。
+边界：官方声明未写具体算法，正文写明「没有点名」；Bloomberg 标题写「June 2027」，官方原文为「first half of 2027」，正文按官方写「2027 年上半年」；why 中「保持系统和浏览器自动更新」为本站一般性建议，不是声明原话，正文措辞未归于官方。
+## 02 OpenAI 数学仓库：四维光滑庞加莱猜想（快讯）
+出处：GitHub 仓库 openai/math（OpenAI 官方组织），git clone 读取 README.md、history.md、CONTENTS.md、lean/docs/381.md、LICENSE（Apache 2.0）；最近提交 2026-12-04 17:03（-0800）「Merge pull request #7 from openai/codex/update-12-04」，前一提交「Add six manuscripts on exotic four-spheres and the accompanying Lean formalization」。仓库链接取自网页搜索结果。
+线索来源：aienews.org 12-05（Unite AI 报道）；WebSearch。
+状态「研究」依据：未经同行评审的研究手稿。
+原文核对要点：history.md「December 4, 2026」新增 family 381「Exotic four-spheres and the smooth Poincaré conjecture」，6 篇手稿（Khovanov 同调、非阿贝尔单极子两条路线）；CONTENTS.md 写「The smooth four-dimensional Poincaré conjecture is false」；Lean 证明「establishes that a smooth four-manifold exists which is homeomorphic but not diffeomorphic to the standard four-sphere」，lean/docs/381.md 写形式化证明与论文论证不同；README：由「unnamed internal OpenAI model」产出，「best understood as a form of raw research data」，「Some of the unformalized results could have issues」，功劳与优先权「defer to the math community completely」。
+边界：正文不写「几十年难题」等仓库未写的背景；未读论文 PDF 细节；数学界尚无公开审查结论，正文写「还要等数学家审查」。
+## 03 FLUX 3.1 Image（快讯）
+出处：Black Forest Labs 官方博客 https://bfl.ai/blog/flux-3-1 （2026-12-03，链接取自搜索结果）。
+线索来源：The Rundown AI 12-04 条目；WebSearch。
+状态「已上线」依据：「available today in Image Studio」及 BFL API。
+原文核对要点：fast、quality 两档「with the same features」；1 MP 约 3 秒、16 MP 不到 15 秒；遮罩局部编辑、多参考图一致性、十六进制色号、边框定位、风格迁移、图中文字编辑与翻译；价格 fast「$0.015 per image at 1 MP」、quality「$0.030 per image at 1 MP」；厂商称超过 Nano Banana 2.1、为最快前沿图像模型（厂商说法，正文未写）。第三方：Artificial Analysis 改图榜（12-05 数据）FLUX 3.1 Image (Quality) 第 8、Elo 1171，(Fast) 第 9、Elo 1163。
+边界：页面未写开放权重，正文写明「官方没说开放权重」；其他分辨率价格页面未写，正文只写 1 MP 价格；抓取结果后半段为模型摘要，正文只用前半段原文中的数字。
+## 04 Mistral Crash Dynamics（快讯）
+出处：Mistral 官方博客 https://mistral.ai/news/mistral-crash-dynamics/ （链接取自搜索结果；页面未标日期，正文日期取多家媒体 12-03 报道日）；演示站 https://crash-dynamics.mistral.ai/ （页面为脚本渲染，未读到具体内容）。
+线索来源：The Rundown AI 12-04 条目；aienews.org 12-04（MarkTechPost）；上期「未采用的线索」中因未找到官方页而未写，本期找到。
+状态「测试中」依据：官方写「early preview」，有兴趣的车企和工程服务商「can contact us」。
+原文核对要点：S 29M、M 358M、L 1.5B 参数；用 8 款车 40,000 次整车有限元仿真预训练；输出节点位移、壳单元 von Mises 应力与塑性应变；预测「in seconds」「millimeter-scale accuracy」（官方口径）；开放权重计划 2027 年 1 月上 Hugging Face，之后可经 Mistral Forge 微调；Stellantis 用自家数据评估、TCS 探索合作；仅正面碰撞，更大模型将覆盖侧面、后部等；「Conventional simulation, physical testing, and engineering sign-off remain the basis」。
+边界：许可页面未写，正文写明；价格未写；误差比基线降低若干百分比等厂商数据正文未写。
+## 05 Databricks「Try Again」测评（快讯）
+出处：Databricks 官方博客 https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard （2026-12-03，链接取自搜索结果）。
+线索来源：The Rundown AI 12-04 条目；WebSearch。
+状态「研究」依据：评测方法研究。
+原文核对要点：失败后只告知通过的检查数和「try again」类反馈，同一工作区继续，最多 5 次；SWE-bench-Live（97 题）与 Databricks Bench V2（100 题，内部）；Codex、Claude Code 搭配 OpenAI、Anthropic 模型；SWE-bench-Live 上 Sonnet 5 首次领先 GPT-6 Sol「nearly 10 percentage points」，第 5 次 GPT-6 Sol 领先「5 percentage points」；Bench V2 上三个模型第 5 次收敛到 95%–97%。
+边界：页面未链接评测代码，正文写「测评代码没公开」；「提升 50% 以上」等概括说法未写。
+## 06 GLM-5.4 上架 Mistral Cloud（快讯）
+出处：Mistral 官方新闻 https://mistral.ai/news/glm-5-4/ （2026-12-02）；Mistral 文档 https://docs.mistral.ai/models/zai-glm-5-4 。两个链接取自搜索结果。
+线索来源：Sam on AI 12-05 简报；WebSearch。
+状态「已上线」依据：Mistral Cloud 按需、承诺用量或专属容量可用。
+原文核对要点：标题「GLM-5.4 is now available on Mistral Cloud, on day zero」；模型名 zai-glm-5-4；欧洲基础设施、EU 区域端点、零数据保留；价格每百万 token 输入 $1.4、缓存输入 $0.14、输出 $4.4，「Same list API pricing as GLM-5.3」；最多 1M token 输入、128K 输出；思考模式、函数调用、结构化输出、上下文缓存、图片输入。第三方：Artificial Analysis GLM-5.4 Max 42 分（12-05 数据）。
+边界：Mistral 页面未写 GLM-5.4 权重是否开放，正文不写；价格为 Mistral 平台价，智谱自家 API 价格本期未核对，价格表不新增；第8期（11-24）写过 GLM-5.4 上线、API 未开，本期是第三方云上架，不重复。
+## 今天可以试试
+本站自拟「让 AI 陪你做一次账号安全体检」提示词，呼应头条。已检索提示词库与往期 try 标题，无账号安全类重复（检查脚本通过）。cat 选「生活」。tip 提醒不要把密码、验证码、卡号发给 AI，资金问题找官方客服；提示词要求 AI 不确定时不要编菜单路径。
+## 好用工具
+1. GGUF Radar：git clone --depth 1 https://github.com/Root0ne/gguf-radar ，最近提交 2026-12-04；LICENSE：MIT（代码），文档、标志和 YARA 规则 CC BY 4.0。README：不运行模型和模板，扫描本地 GGUF 与 Hugging Face 模型（只下载需要的部分），四种结论 CLEAN、SUSPICIOUS、MALICIOUS、ERROR，sanitize 生成同权重干净副本，compare-template 对比原模型模板，退出码可用于 CI；pip install gguf-radar，Python 3.10+。来源：GitHub 搜索 11-26 后新建仓库按星标排序。tools.html 未收录。维护者为个人开发者，正文写明。
+2. make-the-film：git clone --depth 1 https://github.com/JamesDimachkie/make-the-film ，最近提交 2026-12-04；LICENSE：Apache 2.0。README：57 行 Agent Skill，自写渲染器、合成同步立体声，不用视频框架和模板；npx skills add JamesDimachkie/make-the-film；需要 ffmpeg、ffprobe，推荐英伟达显卡，CPU 也可做 2D；建议先出 960x540 带声样片再渲染 1920x1080。来源同上。tools.html 未收录。
+看过没选：firecrawl/yoji（README 写「yoji is early software」，按规则不推荐）；seeARMS/keystone（绕过 Ubiquiti 付费硬件功能的非官方项目，风险说不清）；sarvarbekabdupattoyev/dictator-win（需要较高系统权限、读写 Telegram，个人项目）；mocasus/unprompted（营销语气重）；microsoft/FreeHand（Alpha、无沙盒，上期已排除）。
+## GitHub 精选：antfu/img-auto-parallax
+git clone --depth 1 读取 README、LICENSE、package.json 与 models/NOTICE.md；最近提交 2026-12-03 11:48（+0900）「chore: release v0.3.2」。LICENSE：MIT（Copyright (c) 2025-PRESENT Anthony Fu）；内置 Depth Anything V2 Small（Apache 2.0，NOTICE 写明 Base、Large 为 CC-BY-NC-4.0 未内置）与 FastDepth（MIT）；MiDaS v2.1 small 按需从 vgpu.sh 下载（64 MB）。维护者：Anthony Fu 个人账号（package.json 作者，有赞助链接）。
+README 要点：<img> 的替代 WebComponent，在设备上做深度与视差效果；pnpm add img-auto-parallax；需要 HTTPS（WebGPU 与陀螺仪要求安全上下文），无 WebGPU 时可提供预先生成的深度图走 WebGL；iOS Safari 需用户手势授权陀螺仪；http 下退回普通 <img>。
+为什么入选：知名开源开发者维护、许可清楚、刚更新、用途和安装写清，对做网页的人马上能用。来源：GitHub 搜索近期新建仓库按星标排序。repos.html 未收录。
+看过没选：openai/mcpfs（README 写明「developer demo and is not production ready」）；microsoft/FreeHand（Alpha、无沙盒）；google/anneal（Rust 程序的 Lean 形式化验证，面向窄、星标少）；alibaba/gc-moe（MoE 推理内核，面向窄）；Root0ne/gguf-radar、JamesDimachkie/make-the-film（放进好用工具）。
+## 今日论文
+Hugging Face Daily Papers 页面本次未直接打开；与前几期相同，git clone 公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers（定时抓取 HF 每日论文，最近提交 2026-12-05 06:28 UTC），读 data/daily/2026-12-05.json（78 篇）。该数据 stars 字段为论文关联代码仓库星标：USDCraft v2（106）、DR Tulu 2（78，第16期已写）、Recurloop Transformer（61）、Seoul World Model 2（40）、Time to Ground（36）。选普通读者也好懂、和「让 AI 操作电脑手机」直接相关的 Time to Ground（https://huggingface.co/papers/2611.41659 ）。
+核对数字（数据文件中的摘要全文）：ScreenSpot-Efficiency 9,160 个任务、36 类场景、6 个平台；4,011 个有有效操作时间窗；11 位专家完成全部任务作参照；38 个模型、87 种推理配置、7 种 GPU；最佳 Qwen3.5-397B-A17B（H200）H-GATE 43.0、准确率 42.2%，人类专家 66.2、99.0%；思考和放大一般降低效率，放大在 9 组对比中都提高准确率、都降低 H-GATE。
+边界：作者机构数据文件未写，正文不写；成绩为作者自测，正文标「据作者」；论文编号为 11 月，日期取 HF 每日论文列表日 12-05。
+## AI小词典：形式化证明
+glossary.html 与往期词条无「形式化证明」（有后量子密码、工具调用等）。例子对应快讯 02 的 Lean 形式化证明；「只保证推理对、定义和题目仍要人把关」为一般性说明。
+## 模型榜单
+https://artificialanalysis.ai/leaderboards/models?deprecation=all （链接取自搜索结果；抓取结果为 2026-12-05 12:16 UTC 缓存，12-06 查看）：列名「Artificial Analysis Intelligence Index」「Cost per Task」（USD）。Claude Fable 5.2 Max 65／$26.54；GPT-6.2 Astra Max 62／$4.00；Gemini 4 Neon Xhigh 62／$6.44；Gemini 4 Carbon High 60／$7.76；Claude Opus 5.5 Max 59／$10.04；GPT-6.2 Sol Max 57／$1.01。前 6 名与上期一致。国内：Kimi K3.1 Pro 47（$3.68）、MiniMax-M4 47（$1.74，新上榜）、Qwen4 Max 43（$3.27）、GLM-5.4 Max 42（$5.08）。抓取结果后半段为模型摘要且与表格原文矛盾，只采用原文表格部分。
+## 价格表
+本期未改。FLUX 3.1 为按张计价的图像模型，不属于本表（每百万 token）；GLM-5.4 的 Mistral 平台价不是智谱官方定价，不新增。检查脚本提醒 Gemini 4 Hydrogen 一行的 src 指向本站，本期未找到并核对 Google 官方定价页，暂未更换。
+## 未采用的线索
+DeepSeek《AI 系统性风险管理政策摘要》（三级门槛，前沿级模型可能不开放权重）：只找到 IT之家（凤凰网转载）、China Daily 等报道；官方 PDF 链接未出现在任何搜索结果中，子任务直接抓取被拒（PROVENANCE_REQUIRED），未重试、未绕路，回不到原文，不写。
+Salesforce SOV-Omni-1-Mini 开放语音模型：搜索仍只有媒体报道，未找到 Salesforce 官方页面（搜索到的 salesforce.com 链接是 2025 年 xGen-small 旧文），不写。
+OpenAI 与 Salesforce 扩大合作（ChatGPT 内 Salesforce 工作流测试版）：官方页面链接来自简报而非搜索结果，抓取被拒，未重试；且 ChatGPT 发布说明显示该项 12-02 已上线，不写。
+Microsoft Copilot Code 个人账号预览：官方文档与支持页显示 10–11 月已发布预览，12-05 只是媒体报道 Windows Insider 推送，不算新变化，不写。
+Superhuman 头条 Sabi Brain-LLM：只找到媒体报道和首页简介，未找到官方页面，正文抓取被拒，不写。
+Anthropic「Claude Science」：官方发布于 2026-06-30，不是新消息，不写。
+Anthropic Enterprise Frontier Safeguards：官方页面发布于 9 月、12-02 仅更新页面，不写。
+OpenAI「Disrupting a coordinated model-distillation campaign」：官方日期 2026-09-30，旧文，不写。
+OpenAI 与八家公司后量子联合声明（12-02）、英伟达 Nemotron、MiniMax M4、Qwen4-35B-A3B、Ai2 DR Tulu 2、亚马逊 Ergo、Meta Muse Charm：往期已写或已排除。
+MiniCPM5-15B-A2.5B：搜索显示 11 月中旬已上架，不是新消息，本期未核对，不写。
+Databricks 以外的评测、Meta 广告检索模型、AWS Continuum、Gray Swan 风险追踪、YC 新公司：面向企业或篇幅有限，不写。
+OpenAI 收入目标、IPO、Cognition 融资、比特币下跌、FBI 警告等：财报、融资、政治或非 AI 产品新闻，不在范围。
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-06.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>

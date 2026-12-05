@@ -14,13 +14,29 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-05.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-06.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb"><a href="library.html">资料库</a> / AI 工具箱</nav>
-<section class="lib-head"><h1>🧰 AI 工具箱</h1><p>每期「好用工具」都收在这里：给谁用、能干什么、收不收费、支持什么系统，一眼看清。</p><span class="count">已收录 26 个 · 每天更新</span></section>
-<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：写代码、视频、Mac……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="智能体">🤖 智能体</button><button class="chip-btn" aria-pressed="false" data-cat="编程">💻 编程</button><button class="chip-btn" aria-pressed="false" data-cat="图片">🎨 图片</button><button class="chip-btn" aria-pressed="false" data-cat="隐私安全">🔒 隐私安全</button><button class="chip-btn" aria-pressed="false" data-cat="其他">🧩 其他</button><button class="chip-btn" aria-pressed="false" data-cat="办公">📊 办公</button><button class="chip-btn" aria-pressed="false" data-cat="视频">🎬 视频</button><button class="chip-btn" aria-pressed="false" data-cat="学习">📚 学习</button></div>
-<div class="grid"><article class="pcard" data-cat="智能体" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
+<section class="lib-head"><h1>🧰 AI 工具箱</h1><p>每期「好用工具」都收在这里：给谁用、能干什么、收不收费、支持什么系统，一眼看清。</p><span class="count">已收录 28 个 · 每天更新</span></section>
+<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：写代码、视频、Mac……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="隐私安全">🔒 隐私安全</button><button class="chip-btn" aria-pressed="false" data-cat="视频">🎬 视频</button><button class="chip-btn" aria-pressed="false" data-cat="智能体">🤖 智能体</button><button class="chip-btn" aria-pressed="false" data-cat="编程">💻 编程</button><button class="chip-btn" aria-pressed="false" data-cat="图片">🎨 图片</button><button class="chip-btn" aria-pressed="false" data-cat="其他">🧩 其他</button><button class="chip-btn" aria-pressed="false" data-cat="办公">📊 办公</button><button class="chip-btn" aria-pressed="false" data-cat="学习">📚 学习</button></div>
+<div class="grid"><article class="pcard" data-cat="隐私安全" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🔒</div><div><span class="tag">隐私安全</span><h3>GGUF Radar</h3></div></div>
+<p style="font-size:15px">给喜欢从网上下载开源模型、在自己电脑上跑的人：模型文件里除了权重，还有一段「对话模板」（每次对话前先运行的小程序），坏人可能在里面或权重后面藏东西。它不运行模型就能扫描本地 GGUF 文件和 Hugging Face 上的模型，给出「干净、可疑、恶意、出错」四种结论；Hugging Face 上的模型只下载需要的一小部分，几秒就扫完。发现问题还能生成一份权重相同的干净副本，也能放进 CI 自动拦截。</p>
+<p class="preview" style="-webkit-line-clamp:unset">开源免费，MIT 许可；pip install gguf-radar，需要 Python 3.10+；个人开发者维护；国内能否直接从 PyPI 和 Hugging Face 下载官网没写</p>
+<div class="foot"><span>第20期推荐 · <a href="news/2026-12-06.html#tools">原文</a></span>
+<a class="mini-copy" style="text-decoration:none" href="https://github.com/Root0ne/gguf-radar" target="_blank" rel="noopener">官网 ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="视频" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🎬</div><div><span class="tag">视频</span><h3>make-the-film</h3></div></div>
+<p style="font-size:15px">给想让编程 AI 直接「拍」出短片的人：这是一份只有 57 行的 AI 技能（Skill），装进 Claude Code、Codex、Cursor、Gemini CLI 等工具后，说一句想要什么短片，AI 会自己写代码画每一帧、合成配乐和音效，不用任何视频模板；建议先出一个低分辨率带声音的样片给你看，满意了再渲染 1080p 成片。水墨、像素风、黏土定格动画这些风格都能做。</p>
+<p class="preview" style="-webkit-line-clamp:unset">开源免费，Apache 2.0 许可；用 npx skills add JamesDimachkie/make-the-film 安装；需要装 ffmpeg，最好有一块英伟达显卡，没有也能做 2D 风格；会消耗你编程 AI 的额度；国内能否直接用官网没写</p>
+<div class="foot"><span>第20期推荐 · <a href="news/2026-12-06.html#tools">原文</a></span>
+<a class="mini-copy" style="text-decoration:none" href="https://github.com/JamesDimachkie/make-the-film" target="_blank" rel="noopener">官网 ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="智能体" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
 <div class="top"></div><div class="inner">
 <div class="row"><div class="ico" aria-hidden="true">🤖</div><div><span class="tag">智能体</span><h3>Clipy</h3></div></div>
 <p style="font-size:15px">给想让 AI 看懂视频和屏幕的人：在 Claude Code 里装上它的插件，用 /watch 加一个 YouTube、Loom 链接或本地视频，就能直接问「这段教程的安装步骤是什么」，AI 回答时附上时间点方便核对；还能边录屏边讲，把你看到的 bug、设计或操作流程连同语音、点击和关键截图一起交给 AI。也支持 Codex、Cursor，录屏结果是一份普通的 Markdown 文件，任何能读文件的 AI 都能用。</p>
@@ -233,7 +249,7 @@
 <p class="lib-note">工具信息以推荐当天的官网为准，价格和功能之后可能变化。本站推荐不收费。</p>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-05.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-06.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>
