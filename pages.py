@@ -508,16 +508,19 @@ STYLES_JS = """
 def build_styles():
     mp = json.loads((B.ROOT / "data" / "motion_prompt.json").read_text(encoding="utf-8"))
     group_of = {p: g for g, ps in MP_GROUPS for p in ps}
+    for pk in mp["packs"]:  # 原项目以后新增的包：用它自己的中文包名当分类
+        group_of.setdefault(pk["pack"], pk["title"])
     colors = {"图片画风": ("var(--coral)", "var(--coral-bg)"), "摄影与光线": ("var(--sun)", "var(--sun-bg)"),
               "动态图形": ("var(--violet)", "var(--violet-bg)"), "镜头与转场": ("var(--mint)", "var(--mint-bg)"),
               "图解图表": ("var(--ink)", "var(--bg)"), "界面组件": ("var(--violet)", "var(--violet-bg)"),
               "网页特效": ("var(--coral)", "var(--coral-bg)")}
     order = [g for g, _ in MP_GROUPS]
+    order += [g for g in dict.fromkeys(group_of[pk["pack"]] for pk in mp["packs"]) if g not in order]
     els = sorted(mp["elements"], key=lambda e: (order.index(group_of[e["pack"]]), e["id"]))
     cards = ""
     for e in els:
         g = group_of[e["pack"]]
-        col, bg = colors[g]
+        col, bg = colors.get(g, ("var(--violet)", "var(--violet-bg)"))
         pid = f"mp{e['id']}"
         ask = f"用 motion-prompt #{e['id']}（{e['name']} / {e['en']}）：{e['ask']}"
         cards += f"""<article class="pcard sty" data-cat="{g}" style="--accent:{col};--accent-bg:{bg}">
@@ -612,7 +615,7 @@ def build_looks():
     body = f'<div class="lk-list">{cards}</div>'
     lib_page("looks", "风格库", "🎞️",
              "一种风格一张卡：上面是会动的样张，下面写清楚它长什么样、适合做什么、配色是什么。看中了点「复制风格配置」，贴给 AI 就能照着做；也可以用混搭器把几种风格混成你自己的。",
-             f"{len(looks)} 种风格 · 持续更新", body,
+             f"{len(looks)} 种风格 · 每周更新", body,
              "非常AI风格库：浮世绘、像素RPG、水墨、霓虹、录像带、瑞士网格、孟菲斯、玻璃拟态等视频和设计风格，每种都有动态样张和可复制的风格配置。",
              "搜一搜：水墨、像素、霓虹、复古……", chips_html(cats),
              "所有样张都是非常AI 用代码画的，灵感来源写在每张卡片里。风格配置可以直接贴给 Claude、Codex、ChatGPT、豆包等，做视频、做海报、做网页都能用。")
