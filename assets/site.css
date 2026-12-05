@@ -121,7 +121,7 @@ background:radial-gradient(280px 150px at 20% 40%,rgba(107,78,255,.16),transpare
 .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:0 16px;margin:20px 0 14px;height:52px;box-shadow:0 4px 18px rgba(29,27,38,.05)}
 .search:focus-within{border-color:var(--violet)}
 .search input{flex:1;border:0;outline:0;background:transparent;font-size:16px;color:var(--ink);font-family:inherit;height:100%}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 8px}
 .chips::-webkit-scrollbar{display:none}
 .chip-btn{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;min-height:38px}
 .chip-btn:hover{border-color:var(--violet)}
