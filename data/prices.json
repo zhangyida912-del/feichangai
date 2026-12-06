@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-05",
+  "checked": "2026-12-07",
   "note": "API 标准价，每百万 token。各家计价口径不同（缓存、分档、高峰低谷），以官方页面为准。",
   "rows": [
     {
@@ -177,6 +177,17 @@
       "cur": "USD",
       "note": "",
       "src": "https://www.minimax.io/blog/m4"
+    },
+    {
+      "vendor": "阶跃星辰",
+      "model": "Step 5",
+      "id": "step-5",
+      "input": 1.0,
+      "cached": 0.1,
+      "output": 2.7,
+      "cur": "USD",
+      "note": "阶跃开放平台（国际站）价；输出含思考 token；Step 5 Preview 同价",
+      "src": "https://platform.stepfun.ai/docs/en/pricing/details"
     }
   ]
 }
