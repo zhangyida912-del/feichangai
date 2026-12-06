@@ -1,4 +1,4 @@
-/* 非常AI 风格库 · 16 种风格的代码样张。每个样张是时间 t（0–6 秒循环）的纯函数，画在 960×540 的画布上。 */
+/* 非常AI 风格库 · 18 种风格的代码样张。每个样张是时间 t（0–6 秒循环）的纯函数，画在 960×540 的画布上。 */
 (function (g) {
   var W = 960, H = 540, C = 6, TAU = Math.PI * 2;
   function cl(x, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return Math.max(a, Math.min(b, x)); }
@@ -485,6 +485,139 @@
     rr(k, 30, 26, 220, 54, 14); k.fillStyle = '#2B1B12'; k.fill(); txt(k, 'STAGE 1-1', 140, 54, '900 30px ' + SANS, '#FFD23F', 'center');
     var score = 100 * (Math.floor(t / 2) + 1) + Math.floor(eo(P(t % 2, .6, .9)) * 100);
     txt(k, 'SCORE ' + String(score).padStart(6, '0'), 930, 54, '900 30px ' + MONO, '#2B1B12', 'right');
+  };
+
+  /* 17 包豪斯构成 */
+  var BH = { cr: '#F0E9DA', r: '#D7372B', b: '#1F4E9C', y: '#F2B705', k: '#1A1A1A' };
+  var BTILE = [
+    ['r', 'cr', 0, 0], ['k', 'y', 1, 1], ['b', 'cr', 2, 2], ['y', 'r', 0, 3],
+    ['cr', 'b', 1, 2], ['y', 'k', 3, 0], ['r', 'y', 2, 1], ['cr', 'k', 0, 3],
+    ['b', 'y', 2, 0], ['cr', 'r', 3, 3], ['k', 'cr', 1, 2], ['r', 'b', 0, 1]
+  ];
+  S['bauhaus-shapes'] = function (k, t) {
+    var ph = t / C * TAU;
+    k.fillStyle = BH.cr; k.fillRect(0, 0, W, H);
+    k.fillStyle = 'rgba(60,40,20,.06)'; SPECK.forEach(function (s) { k.fillRect(s[0], s[1], s[2], s[2]); });
+    txt(k, '包豪斯 · 几何构成', 60, 58, '900 30px ' + SANS, BH.k);
+    txt(k, 'NO.17', 540, 58, '700 18px ' + MONO, BH.r, 'right');
+    var T = 120, ox = 60, oy = 92;
+    BTILE.forEach(function (d, i) {
+      var c = i % 4, r = Math.floor(i / 4), x = ox + c * T, y = oy + r * T, dl = (c + r) * .08, turns = 0;
+      for (var n = 0; n < 4; n++) turns += eio(P(t, .6 + n * 1.5 + dl, 1.1 + n * 1.5 + dl));
+      k.fillStyle = BH[d[0]]; k.fillRect(x, y, T, T);
+      k.save(); k.beginPath(); k.rect(x, y, T, T); k.clip();
+      k.translate(x + T / 2, y + T / 2); k.rotate((d[3] + turns) * Math.PI / 2);
+      k.fillStyle = BH[d[1]]; k.beginPath();
+      if (d[2] === 0) { k.moveTo(-60, -60); k.arc(-60, -60, 120, 0, Math.PI / 2); k.closePath(); }
+      else if (d[2] === 1) { k.arc(0, -60, 60, 0, Math.PI); k.closePath(); }
+      else if (d[2] === 2) { k.arc(0, 0, 38 + 6 * Math.sin(ph * 2 + i), 0, TAU); }
+      else { k.moveTo(-60, -60); k.lineTo(60, -60); k.lineTo(-60, 60); k.closePath(); }
+      k.fill(); k.restore();
+    });
+    k.strokeStyle = BH.k; k.lineWidth = 4; k.strokeRect(ox, oy, T * 4, T * 3);
+    var sx = 590;
+    txt(k, 'BAUHAUS', sx, 120, '900 66px Futura,"Century Gothic",Helvetica,Arial,' + SANS, BH.k);
+    var bw = 320 * eo(P(t, .2, .9)) * (1 - eio(P(t, 5.5, 5.95)));
+    k.fillStyle = BH.k; k.fillRect(sx, 162, bw, 12);
+    k.fillRect(sx + 18, 174, 4, 280);
+    var cxr = 690 + Math.sin(ph) * 40;
+    k.fillStyle = BH.r; k.beginPath(); k.arc(cxr, 262, 66, 0, TAU); k.fill();
+    k.save(); k.translate(838, 270); k.rotate(ph / 4); k.fillStyle = BH.b; k.fillRect(-48, -48, 96, 96); k.restore();
+    k.save(); k.translate(770, 392); k.rotate(-ph / 3); k.fillStyle = BH.y; k.beginPath();
+    for (var v = 0; v < 3; v++) { var a = -Math.PI / 2 + v * TAU / 3; k[v ? 'lineTo' : 'moveTo'](Math.cos(a) * 62, Math.sin(a) * 62); }
+    k.closePath(); k.fill(); k.restore();
+    k.strokeStyle = BH.k; k.lineWidth = 3; k.beginPath(); k.moveTo(sx + 20, 454); k.lineTo(sx + 20 + 300 * eio(P(t, .8, 1.8)), 454); k.stroke();
+    var lab = ['圆', '方', '三角'], li = Math.floor(t / 2);
+    txt(k, '红 · 黄 · 蓝', sx + 40, 486, '700 26px ' + SANS, BH.k);
+    k.globalAlpha = eo(P(t % 2, .1, .4)) * (1 - P(t % 2, 1.7, 1.95));
+    rr(k, sx + 210, 470, 100, 34, 0); k.fillStyle = [BH.r, BH.b, BH.y][li]; k.fill();
+    txt(k, lab[li], sx + 260, 488, '900 22px ' + SANS, li === 2 ? BH.k : BH.cr, 'center'); k.globalAlpha = 1;
+    txt(k, 'FORM · COLOUR · GRID — 1919', 60, 498, '600 16px ' + MONO, BH.k);
+  };
+
+  /* 18 蜡笔童画 */
+  var GRAIN = arr(2600, 18, function (R) { return [R() * W, R() * H, .8 + R() * 1.6]; });
+  function cray(k, pts, col, w, seed, prog) {
+    var n = Math.max(2, Math.ceil(pts.length * (prog === undefined ? 1 : cl(prog)))); if (prog !== undefined && prog <= 0) return;
+    k.save(); k.strokeStyle = col; k.lineCap = 'round'; k.lineJoin = 'round';
+    for (var j = 0; j < 4; j++) {
+      var R = rng(seed * 13 + j); k.globalAlpha = .45 + R() * .3; k.lineWidth = w * (.35 + R() * .3);
+      k.setLineDash([3 + R() * 9, 1 + R() * 2.5]); k.beginPath();
+      for (var i = 0; i < n; i++) { var x = pts[i][0] + (R() - .5) * w * .7, y = pts[i][1] + (R() - .5) * w * .7; if (i) k.lineTo(x, y); else k.moveTo(x, y); }
+      k.stroke();
+    }
+    k.restore();
+  }
+  function scrib(k, path, col, x0, y0, x1, y1, seed, prog, step) {
+    if (prog <= 0) return; step = step || 9;
+    k.save(); path(); k.clip(); var R = rng(seed), pts = [], rows = Math.ceil((y1 - y0) / step);
+    var m = Math.ceil(rows * cl(prog));
+    for (var i = 0; i <= m; i++) { var yy = y0 + i * step; pts.push([i % 2 ? x1 + 10 : x0 - 10, yy + (R() - .5) * 6]); }
+    cray(k, pts, col, 10, seed); k.restore();
+  }
+  function ring(cx, cy, rx, ry, n) { var o = []; for (var i = 0; i <= n; i++) { var a = i / n * TAU; o.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } return o; }
+  S['crayon-doodle'] = function (k, t) {
+    var ph = t / C * TAU, boil = Math.floor(t * 8), out = 1 - eio(P(t, 5.45, 5.95));
+    var CR = { p: '#FFFDF5', r: '#E8443A', y: '#FFC83D', b: '#4FA3E0', g: '#5DB84C', br: '#8A5A3B' };
+    k.fillStyle = CR.p; k.fillRect(0, 0, W, H);
+    scrib(k, function () { k.beginPath(); k.moveTo(0, 0); k.lineTo(W, 0); k.lineTo(W, 44); for (var x = W; x >= 0; x -= 40) k.lineTo(x, 44 + Math.sin(x / 50) * 8); k.closePath(); }, CR.b, 0, -4, W, 56, 3 + boil % 3, 1, 8);
+    scrib(k, function () { k.beginPath(); k.moveTo(0, H); for (var x = 0; x <= W; x += 40) k.lineTo(x, 446 + Math.sin(x / 90) * 10); k.lineTo(W, H); k.closePath(); }, CR.g, 0, 430, W, H + 6, 5 + boil % 3, 1, 9);
+    var sr = 52;
+    k.save(); k.translate(840, 112); k.rotate(ph / 12);
+    for (var i = 0; i < 12; i++) { var a = i * TAU / 12, l = 78 + (i % 2) * 16 + Math.sin(ph * 2 + i) * 6; cray(k, [[Math.cos(a) * 64, Math.sin(a) * 64], [Math.cos(a) * l, Math.sin(a) * l]], i % 2 ? CR.r : CR.y, 9, i + boil * 3); }
+    k.restore();
+    scrib(k, function () { k.beginPath(); k.arc(840, 112, sr, 0, TAU); }, CR.y, 780, 56, 900, 168, 7 + boil % 2, 1, 7);
+    cray(k, ring(840, 112, sr, sr, 24), CR.r, 8, 11 + boil);
+    cray(k, [[822, 104], [826, 104]], CR.br, 8, 12 + boil); cray(k, [[852, 104], [856, 104]], CR.br, 8, 13 + boil);
+    cray(k, [[822, 124], [839, 134], [858, 124]], CR.br, 7, 14 + boil);
+    [[580, 88, 1], [690, 222, -1]].forEach(function (c, n) {
+      var cx = c[0] + Math.sin(ph + n * 2) * 28 * c[2];
+      var pts = []; for (var j = 0; j <= 30; j++) { var a = j / 30 * TAU; pts.push([cx + Math.cos(a) * (62 + Math.sin(a * 5) * 10), c[1] + Math.sin(a) * (26 + Math.sin(a * 5) * 6)]); }
+      cray(k, pts, CR.b, 8, 20 + n + boil);
+    });
+    scrib(k, function () { k.beginPath(); k.rect(150, 300, 190, 146); }, CR.y, 150, 300, 340, 446, 31 + boil % 2, 1, 10);
+    cray(k, [[150, 300], [340, 300], [340, 446], [150, 446], [150, 300]], CR.br, 9, 32 + boil);
+    scrib(k, function () { k.beginPath(); k.moveTo(128, 302); k.lineTo(245, 206); k.lineTo(362, 302); k.closePath(); }, CR.r, 120, 200, 370, 304, 33 + boil % 2, 1, 8);
+    cray(k, [[124, 302], [245, 204], [366, 302], [124, 302]], CR.br, 9, 34 + boil);
+    scrib(k, function () { k.beginPath(); k.rect(220, 370, 50, 76); }, CR.br, 220, 370, 270, 446, 35 + boil % 2, 1, 7);
+    scrib(k, function () { k.beginPath(); k.rect(176, 326, 46, 42); }, CR.b, 176, 326, 222, 368, 36 + boil % 2, 1, 7);
+    cray(k, [[199, 326], [199, 368]], CR.br, 6, 37 + boil); cray(k, [[176, 347], [222, 347]], CR.br, 6, 38 + boil);
+    scrib(k, function () { k.beginPath(); k.rect(426, 330, 26, 116); }, CR.br, 426, 330, 452, 446, 41 + boil % 2, 1, 7);
+    var tp = []; for (var j = 0; j <= 36; j++) { var a2 = j / 36 * TAU; tp.push([439 + Math.cos(a2) * (66 + Math.sin(a2 * 6) * 9), 286 + Math.sin(a2) * (60 + Math.sin(a2 * 6) * 8)]); }
+    scrib(k, function () { k.beginPath(); tp.forEach(function (p, i) { k[i ? 'lineTo' : 'moveTo'](p[0], p[1]); }); k.closePath(); }, CR.g, 370, 222, 510, 350, 42 + boil % 2, 1, 9);
+    cray(k, tp, CR.g, 7, 43 + boil);
+    var kx = 640, ky = 300, wave = Math.sin(ph * 3) * .5;
+    cray(k, ring(kx, ky, 28, 28, 20), CR.br, 7, 50 + boil);
+    cray(k, [[kx - 10, ky - 4], [kx - 8, ky - 4]], CR.br, 7, 51 + boil); cray(k, [[kx + 8, ky - 4], [kx + 10, ky - 4]], CR.br, 7, 52 + boil);
+    cray(k, [[kx - 10, ky + 9], [kx, ky + 15], [kx + 10, ky + 9]], CR.r, 6, 53 + boil);
+    cray(k, [[kx - 26, ky + 34], [kx + 26, ky + 34], [kx + 34, ky + 104], [kx - 34, ky + 104], [kx - 26, ky + 34]], CR.r, 9, 54 + boil);
+    cray(k, [[kx - 14, ky + 104], [kx - 18, ky + 148]], CR.br, 8, 55 + boil); cray(k, [[kx + 14, ky + 104], [kx + 18, ky + 148]], CR.br, 8, 56 + boil);
+    cray(k, [[kx - 26, ky + 44], [kx - 66, ky + 74]], CR.br, 8, 57 + boil);
+    var ax = kx + 26 + Math.cos(-.9 + wave) * 50, ay = ky + 44 + Math.sin(-.9 + wave) * 50;
+    cray(k, [[kx + 26, ky + 44], [ax, ay]], CR.br, 8, 58 + boil);
+    cray(k, ring(ax + 4, ay - 8, 8, 8, 10), CR.br, 6, 59 + boil);
+    [[560, 432, CR.r], [740, 440, CR.b], [820, 430, CR.y], [890, 446, CR.r]].forEach(function (f, n) {
+      var gp = bk(P(t, 1.6 + n * .3, 2.2 + n * .3)) * out; if (gp <= .02) return;
+      var top = f[1] - 54 * gp; cray(k, [[f[0], f[1]], [f[0] + Math.sin(ph + n) * 4, top]], CR.g, 6, 60 + n + boil);
+      for (var p = 0; p < 5; p++) { var a3 = p * TAU / 5 + ph * .5; cray(k, ring(f[0] + Math.cos(a3) * 11 * gp, top + Math.sin(a3) * 11 * gp, 8 * gp, 8 * gp, 10), f[2], 7, 70 + p + n * 5 + boil); }
+      cray(k, ring(f[0], top, 4 * gp, 4 * gp, 8), CR.y, 6, 90 + n + boil);
+    });
+    [[300, 178], [360, 160]].forEach(function (b, n) {
+      var bx = b[0] + Math.sin(ph + n) * 20, by = b[1] + Math.cos(ph * 2 + n) * 8, fl = Math.sin(ph * 6 + n) * 8;
+      cray(k, [[bx - 18, by - 4 - fl], [bx, by], [bx + 18, by - 4 - fl]], CR.br, 5, 95 + n + boil);
+    });
+    var title = '今天天气真好！', tn = Math.floor(title.length * P(t, .3, 1.8) + .001);
+    if (tn > 0 && out > 0) {
+      var s = title.slice(0, tn); k.save(); k.globalAlpha = out;
+      k.font = '700 56px ' + HAND; k.textAlign = 'left'; k.textBaseline = 'middle';
+      var R = rng(200 + boil % 3);
+      for (var q = 0; q < 3; q++) { k.fillStyle = q === 2 ? CR.r : 'rgba(232,68,58,.45)'; k.fillText(s, 60 + (R() - .5) * 3, 102 + (R() - .5) * 3); }
+      k.restore();
+      if (tn === title.length) { var uw = 330 * eo(P(t, 1.8, 2.3)); if (out > .35) cray(k, [[62, 148], [62 + uw / 2, 154], [62 + uw, 146]], CR.b, 8, 210 + boil); }
+    }
+    k.fillStyle = CR.p; GRAIN.forEach(function (d) { k.fillRect(d[0], d[1], d[2], d[2]); });
+    rr(k, 700, 492, 240, 40, 8); k.fillStyle = CR.p; k.fill(); cray(k, [[700, 492], [940, 492], [940, 532], [700, 532], [700, 492]], CR.br, 5, 300 + boil);
+    txt(k, '我的画 · 小班美术课', 820, 513, '700 22px ' + HAND, CR.br, 'center');
   };
 
   g.LOOKS = S; g.LOOKS_SIZE = [W, H, C];
