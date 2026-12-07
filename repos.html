@@ -14,13 +14,24 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-07.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-08.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb"><a href="library.html">资料库</a> / GitHub 开源精选</nav>
-<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 13 个 · 每天更新</span></section>
-<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
-<div class="grid"><article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 14 个 · 每天更新</span></section>
+<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
+<div class="grid"><article class="pcard" data-cat="框架" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">框架</span><h3 style="overflow-wrap:anywhere">microsoft/FreeHand</h3></div></div>
+<p style="font-size:15px">微软开源的智能体运行框架（harness，套在模型外面、负责让它执行命令和管理上下文的那层程序）Freehand，思路是「少管模型」：不写长篇规则、不给几十个预设工具，只给前沿模型一段约 200 词的环境说明、一个 bash 命令行工具，让它自己决定超时、自己管理上下文。README 称，在 5 个测评、GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbon 三家模型上，它比 Codex、Claude Code、Gemini CLI 等官方框架得分更高、成本更低（据作者）；但换成较弱的模型，官方框架反而更好。有终端、网页和桌面版（桌面版为 Beta）。</p>
+<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>已经在用 Codex、Claude Code 等编程智能体、想对比不同「外壳」效果的开发者；研究智能体框架设计的人；手头有 ChatGPT Plus/Pro 或 OpenAI、Anthropic API 密钥的用户。</p><pre>pip install freehand-ai
+freehand login
+cd your/project
+freehand</pre>
+<p class="preview" style="-webkit-line-clamp:unset">📄 MIT · 🕒 2026-12-07 · 👤 Microsoft（微软官方 GitHub 组织）<br>⚠️ 会在你的电脑上运行模型写出的任意命令。README 明确写着：目前是 Alpha 阶段，没有沙箱，也没有确认提示，命令以你的身份运行，能访问你的文件、网络、凭据和环境变量；运行不可信代码时应放进容器或虚拟机。仓库里的 AGENTS.md 和技能只在你信任过的文件夹加载。README 称没有遥测，只连接你配置的模型服务和 MCP 服务器（网页和桌面界面会向 Google 拉取链接网站的小图标）。原生 Windows 暂不支持。</p>
+<div class="foot"><span>第22期推荐 · <a href="news/2026-12-08.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
 <div class="top"></div><div class="inner">
 <div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">theNetworkChuck/the-burrow</h3></div></div>
 <p style="font-size:15px">知名科技 YouTube 博主 NetworkChuck 开源的「家庭指挥中心」：一个装在自家电脑、NAS 或树莓派上的网页，手机上打开是家庭门户，旧平板或墙上的大屏打开是厨房看板，有家庭日历、家务打卡和奖励积分、购物清单和晚餐计划、照片回忆、手写留言板、房屋平面图开关灯等模块。最大的特点是「让 AI 帮你改」：仓库附带 6 段现成提示词，丢给 Claude Code、Codex 或 Cursor，AI 会先采访你家的情况，再把整个系统改成你家的样子。</p>
@@ -135,7 +146,7 @@ bun start</pre>
 <p class="lib-note">Skill 和 MCP 服务器可能会在你的电脑上运行代码、读写文件。安装前先看代码、限制权限；本站推荐不收费。</p>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-07.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-08.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>

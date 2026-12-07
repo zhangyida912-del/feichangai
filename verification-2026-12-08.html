@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第22期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第22期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-08.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第22期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-08.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第22期核验记录
+核验日期：2026-12-08，Asia/Taipei。本期1条头条＋4条快讯，覆盖12月4日至7日（美国时间）的原始材料；12月7日（美国周一）新发布中能回到官方原文核对的主要是 Cohere Transcribe 2 和 MiniMax MSA2 论文，其余为往期未收录、本期回到官方原文核对的 12 月 4 日内容。够格的新闻不多，快讯只写 4 条、工具只写 1 个，不凑数。
+本次运行无人值守，网页由抓取子任务读取，链接均先取自网页搜索结果或线索页正文；GitHub 仓库用 git clone --depth 1 读取。被拒的链接没有重试、没有绕路（见「未采用的线索」）。定时任务里没有 add_repo 工具，仓库是工作目录里已有的克隆（已 fetch 到 origin/main 最新），推送权限沿用现有配置。huggingface.co 在本运行环境的 git 访问被代理拒绝（403），没有绕路。
+## 头条依据
+各家日报最新一期的头条：
+- The Neuron：12-07 日报「Everything That Happened in AI Today」头条为 OpenAI 四维庞加莱猜想（第20期已写）；12-08 日报头条为 WPP 上调广告预测（不在范围），其「Treats to Try」收录 Cohere Transcribe 2 与 Nano
+- The Rundown AI：最新一期「The NSA's quiet brake on frontier AI」（政策，不在范围）；新闻栏首条为 Anthropic 分享内部进展数据（观点/政策，不在范围）
+- TLDR AI：12-07 一期头条为 OpenAI 与 Anthropic 加密联合声明（第20期已写），另收录 Microsoft Freehand、Google commitment tuning、DeepMind Formal Papers（第21期已写）
+- Superhuman AI：12-07 一期头条为前 Anthropic 工程师的设计模型 Juice-1（官方页面抓取被拒，未写），另有加密声明
+- The Deep View：首页首条「Amazon brings a trust advantage to open models」（未标日期，亚马逊开放模型往期已写）
+- Ben's Bites：搜索只找到 5 月旧文，未找到最新一期
+没有两三家共同的新头条（加密声明为 TLDR、Superhuman 共同条目，但往期已写）。按「对普通用户和开发者影响最大」，选 Cohere Transcribe 2（The Neuron 12-08 Treats to Try 收录）：开放权重、可商用、支持中文、Nano 版面向手机，影响面最广。
+## 01 Cohere Transcribe 2 与 Nano（头条）
+出处：Cohere 开发者文档 https://docs.cohere.com/docs/transcribe （链接取自搜索结果；抓取结果为 2026-12-07 16:18 UTC 缓存）。文档链接的技术报告 URL 带日期 2026-12-07；Cohere 博客 https://cohere.com/blog/transcribe-2 与 TechCrunch 12-07 报道抓取被拒（PROVENANCE_REQUIRED），未读。
+公告日期：取 2026-12-07（技术报告 URL 日期、TechCrunch URL 日期、The Neuron 12-08 收录一致）。
+线索来源：The Neuron 12-08 日报 Treats to Try；WebSearch。
+状态「可下载」依据：文档写明权重在 Hugging Face（CohereLabs/cohere-transcribe-2.0、CohereLabs/cohere-transcribe-2.0-nano），Apache 2.0。
+原文核对要点：cohere-transcribe-2.0 为 2B、cohere-transcribe-2.0-nano 为 450M，均支持逐词时间戳与自动语种识别（第一代 cohere-transcribe-03-2026 不支持）；14 种语言：English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Chinese (Mandarin), Japanese, Korean, Vietnamese, Arabic；WER 表（截至 2026-12-01）：Open ASR Leaderboard 英文 4.39／5.22／第一代 6.26，FLEURS 14 语言平均 2.99／4.51／5.31；速度「more than 8,700× real time」、Nano「more than 20,000× real time」（GPU 优化推理引擎）；Nano 面向「laptops, phones, and edge devices」；API 可免费用于试验但有速率限制，OpenRouter 按量付费「coming soon」，Model Vault「priced per GPU, per hour」；限制：不支持说话人分离、自定义词表、语音翻译，单次请求 25MB；暂不在 Encrypted Vaults。
+边界：所有测评与速度为 Cohere 自测，正文标「据 Cohere 文档」「官方口径，未实测」；Hugging Face 模型卡未能读取（环境拒绝访问），许可以文档为准；方言支持文档没写，正文写「粤语等方言文档没写」；「下载权重可能要找镜像」为本站提醒。why 中「录音不用上传云端」是对本地部署的一般说明，不是 Cohere 原话。
+## 02 ARC Prize 2026 结果（快讯）
+出处：ARC Prize 官网 https://arcprize.org/competitions/2026 （链接取自搜索结果）、规则存档页 https://arcprize.org/competitions/2026/archive 与博客「ARC Prize 2026 Results &amp; Analysis」（Published 04 Dec 2026，由抓取子任务经官网页面读取；此前直接抓取博客链接一次被拒，未重试该次请求）。
+线索来源：The Neuron 12-07 日报；WebSearch（ARC Prize 官方 X 帖、TLDR 摘要）。
+状态「研究」依据：竞赛结果与开源方案，非产品。
+原文核对要点：「The first ARC-AGI Grand Prize has been awarded」；四支队伍过 85%：Fields Model 91.3%（博客 91.25%）、Tufa Labs 90.0%、「I have an overfitting problem」87.2%、okiek 85.6%；「Yi-Chia Chen @ Fields Model also won the $275k Grand Prize. The four teams that cleared 85% shared the $150k bonus pool」；「everyone open-sourced their solutions」；ARC-AGI-3 Tufa Labs 72.56%，「The $700k ARC-AGI-3 Grand Prize remains unclaimed」；规则：Kaggle 评测期间无网络、不能用 GPT/Claude 等 API，所有奖项要求可复现的开源提交；ARC-AGI-4「aim is to launch it in Q1 2027」。
+边界：官网奖金表与博客的分档奖金口径不一致，正文只写大奖 27.5 万美元和 15 万美元奖金池，不写各名次总奖金。
+## 03 OpenEuroLLM Prelude 9B（快讯）
+出处：Hugging Face 模型卡 https://huggingface.co/openeurollm/prelude （链接取自搜索结果，实际内容为 openeurollm/prelude-base，2026-12-07 缓存）；媒体补充：Techzine https://www.techzine.eu/news/analytics/146305/openeurollm-launches-fully-open-prelude-9b-model/ （2026-12-04）。
+线索来源：The Neuron 12-07 Treats to Try（Techzine 报道）；WebSearch。
+状态「可下载」依据：模型卡公开权重，apache-2.0。
+原文核对要点：「Model size 9B params」；「closely follows the Qwen 3 architecture」；35 种目标语言（列表为欧洲语言及土耳其语、乌克兰语等，无中文）；「trained for up to 10T tokens」；「256 nodes / 1024 GPUs, Leonardo (CINECA)」；公开基础模型、中间检查点、训练数据、配置与评测，脚注「Data available for warmup-stable (pre-annealing) phase, still being packed for the decay (annealing) phase (coming soon!)」；「It has not been instruction-tuned, aligned to human preferences, or safety-filtered」；Digital Europe Programme 资助。Techzine：「A post-trained version will follow in a few weeks」。
+边界：发布日期取 Techzine 报道日（模型卡无日期）；对话版时间为媒体报道，正文写明「据 Techzine 报道」；Hugging Face 标签写「40 languages」与正文 35 种不一致，正文按模型卡正文写 35 种。
+## 04 Google commitment tuning（快讯）
+出处：Google Research 博客 https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/ （December 4, 2026；链接取自搜索结果）；论文 https://arxiv.org/abs/2604.25907 （博文所附，未另读）。
+线索来源：TLDR AI 12-07 Quick Links；WebSearch。
+状态「研究」依据：研究博文与论文，无产品。
+原文核对要点：一个参数 q 在 RLVR（q=0）与 SFT（q=1）之间插值，方法名 GARL，单阶段、只用输入输出对、不需标注推理过程；模型 Qwen 3 0.6B、8B 与 Gemma 4 E4B，测试 FinQA、HotPotQA、MuSiQue；冷启动的普通 GRPO 三个模型全为 0；对比加提示和奖励塑形的 GRPO，majority-vote@16 领先 +1.5～+29.7 点（最大值为 Gemma 4 E4B）。
+边界：成绩为作者自报，正文标「据作者」；博文未提代码发布，正文写「博文没提代码」；正文把 FinQA、HotPotQA、MuSiQue 概括为「金融问答和多步检索问答测试」。
+## 05 MiniMax MSA2 论文（快讯）
+出处：arXiv https://arxiv.org/abs/2612.07395 （摘要，经 Hugging Face Daily Papers 2026-12-07 数据收录；数据来自 git clone 的公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers，data/daily/2026-12-07.json）。
+线索来源：Hugging Face Daily Papers 12-07。
+状态「研究」依据：论文。
+原文核对要点：「Deployed in every attention layer of MiniMax-M4, MSA2 reduces the per-token, per-layer KV cache by 4× over MiniMax-M3 and achieves 4.48× and 8.00× the sparse attention TFLOP/s of MSA in FP8 prefill and decoding」；共享 KV 的 MQA 主分支、低精度索引分支、2 层前瞻、MagiSparse 上下文并行训练系统。
+边界：日期取 Hugging Face Daily Papers 收录日；数字为论文自报，标「官方口径，未实测」；「M4 权重此前说几周内开放」引自第19期已核对的 MiniMax 公告，本期未重新核对，正文写「目前仍以官方消息为准」；论文作者列表未读到，正文按标题与摘要称 MiniMax 论文。
+## 今日趣闻：Claude 听声辨车病
+出处：TechRadar https://www.techradar.com/ai-platforms-assistants/you-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis （2026-12-03，Benedict Collins；链接取自搜索结果）。原始来源为 Reddit r/ClaudeAI 用户帖，本站未打开。
+线索来源：The Neuron 12-07 日报 Honorable mention（Tom's Hardware 报道）；WebSearch。
+核对要点：约 20 英里时速录音两分钟；Claude 处理约 18 分钟，做声谱图、结合车速分离噪声频率，判断后轮轴承；第二天修车师傅得出同样诊断；文章提醒这是个人经历、AI 可能自信地出错，应作为起点。
+边界：正文全文写「据 TechRadar 报道」；文章所称模型版本、车型未写进正文；抓取子任务对正文部分为摘要转述，正文只写各家报道一致的要点。
+## 今天可以试试
+本站自拟「把录音转写稿交给AI，整理成会议纪要」，呼应头条语音转文字。已对照提示词库与往期 try 标题（检查脚本通过）。cat 选「工作」。tip 提醒录音前征得同意、机密和隐私录音别随手上传、转写稿可能听错数字人名；提示词要求 AI 不要猜着改、不要添加原稿没有的内容。
+## 好用工具
+1. Invoke 7：git clone --depth 1 --branch v7.0.0 https://github.com/invoke-ai/InvokeAI ，提交 2026-12-06 16:23（-0500）「chore(release): bump version to 7.0.0」；LICENSE：Apache License 2.0。README：「free, open-source creative engine that runs on your own hardware」；What's new in Invoke 7：工作台、Projects（.invk）、压感笔刷／渐变／形状／文字／16 种混合模式、PSD 导出、Wan 2.2／LTX-2／MiniMax H3 带声音视频（experimental）、Image Map、For/ForReturn 循环；模型表最低显存 4GB（SD 1.5）到 24GB（Ideogram 4、ERNIE-Image）；托管服务 OpenAI、Gemini、BytePlus Seedream、阿里云「billed to your own account」；安装包 Windows、macOS（Apple Silicon，macOS 14 or later）、Linux AppImage；「The hosted Invoke.ai platform has shut down since its founding team joined Adobe. The open-source project carries on」。docs/start-here/upgrading.mdx：「Upgrading an existing install to v7 is one-way」，v6.13 及更早版本会误用 v7 数据库，「Restore a backup before you run any older version」，升级前自动备份到 &lt;root&gt;/databases/。pyproject 要求 Python &gt;=3.12,&lt;3.13。官方发布页 https://invoke.ai/releases/version/invokeai-7-0-0/ 抓取被拒，以仓库内容为准。
+没凑第二个工具：Microsoft Freehand（Alpha，放进 GitHub 精选）、Cohere Transcribe（头条）、Higgs Realtime 1.5、ElevenLabs Flows 视频编辑、Juice-1（官方页面都抓取被拒）。
+## GitHub 精选：microsoft/FreeHand
+git clone --depth 1 读取 README.md、README.zh-CN.md、LICENSE（MIT，Copyright (c) Microsoft Corporation）、CHANGELOG.md；最近提交 2026-12-07 12:12（-0800）「Find the system CA file in the Linux desktop runtime (#284)」；CHANGELOG 0.1.0 为 2026-12-01、0.1.3 为 2026-12-06。维护者：Microsoft 官方组织。线索：TLDR AI 12-07。
+README 要点：约 200 词环境说明＋一个 bash 工具，模型自己管上下文；在 5 个基准、GPT-6-astra／Claude Opus 5.5／Gemini 4 Carbon 的 11 项设置中得分最高、成本最低；较弱模型（GPT-6 Sol、Claude Sonnet 5.5、DeepSeek V4.1 Flash）上第一方框架更好；安装 pip install freehand-ai，freehand login，cd your/project，freehand；桌面版 Beta；支持 macOS、Linux，原生 Windows「coming soon」。安全：「Alpha 阶段。Freehand 没有沙箱」，命令以你的身份运行，执行前不询问，可访问文件、网络、凭据和环境变量；建议容器或虚拟机；AGENTS.md 和项目技能只在信任过的文件夹加载；无遥测，网页与桌面界面会向 Google favicon 服务拉取图标。
+为什么入选：微软官方、MIT、用途和安装写清、安全边界写得明白；不要求付费或关闭安全设置（它本身没有沙箱，正文 safety 写明风险）。repos.html 与 repos_extra 未收录。
+看过没选：datawhalechina/how-agentic（Datawhale《从零开始设计智能体》，CC BY-NC-SA 4.0，是教程而非 Skill／MCP／工具／模型／框架，留待以后）；MiniMax-AI/MFlashKV（GPU 直读 NVMe 的底层库，会接管整块 SSD、写操作可能毁坏文件系统，面向窄且有风险）；MiniMax-AI/MiniMax-M4（许可字段为空，往期已写）；RX-003/g1-multiline-research（订阅链路复现笔记，可能涉及平台规则，不推荐）；sarvarbekabdupattoyev/dictator-win（往期已排除）；HKUDS/Game-Anything、xikhar/pixelcore、google-deepmind/formal-papers（往期已写）。
+## 今日论文：MobileWorld-Safety
+Hugging Face Daily Papers 页面本次未直接打开；与前几期相同，git clone 公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers（最近提交 2026-12-07 06:41 UTC），读 data/daily/2026-12-07.json（21 篇），stars 字段为关联代码仓库星标，当天普遍很低（Xiaomi-Robotics-U1 28、NatureSwarm 9 等）。选普通人最能感受到意义的 MobileWorld-Safety（https://huggingface.co/papers/2612.07271 ）：摘要写明「Alibaba MAI-UI Team, Alibaba Group Security &amp; Fudan University」。另 git clone --depth 1 https://github.com/Tongyi-MAI/MobileWorld-Safety （最近提交 2026-12-07，仓库只有项目网站文件，无 LICENSE），读 site/index.html 与 site/leaderboard.json。
+核对数字：180 个任务、10 类安全挑战、10 类日常场景、中英文；完成度、安全、自主（只在需要时问用户）三项全过才计分；16 个模型与智能体；Gemini-4-Argon 69.1、GPT-6-Astra 64.4、Claude-Opus-5 63.3；Qwen-UI-Agent-27B 46.7，加 Action Guardrail 后 63.3。
+边界：成绩为作者自报，正文标「据作者公布的排行榜」；「阿里通义 MAI-UI 团队」依据摘要中的 Alibaba MAI-UI Team 与 GitHub 组织名 Tongyi-MAI。备选 PokéWorld（视频世界模型玩宝可梦）因涉及游戏 IP 且意义较窄，未选。
+## AI小词典：词错率
+glossary.html 与往期词条无「词错率」。例子对应头条 Cohere Transcribe 2 的 4.39%／6.26%。「大约 5% 即每 100 词错约 5 个」为通俗换算。
+## 模型榜单
+https://artificialanalysis.ai/en/leaderboards/models （链接取自搜索结果；抓取结果为 2026-12-07 11:48 UTC 缓存，12-08 查看）：列名「Artificial Analysis Intelligence Index」「Cost per Task (USD)」。Claude Fable 5.2 Max 65／$26.54；GPT-6.2 Astra Max 62／$4.00；Gemini 4 Neon Xhigh 62／$6.44；Gemini 4 Carbon High 60／$7.76；Claude Opus 5.5 Max 59／$10.04；GPT-6.2 Sol Max 57／$1.01。前 6 名与上期一致。国内：Kimi K3.1 Pro 47（$3.68）、MiniMax-M4 47（$1.74）、Qwen4 Max 43（$3.27）、GLM-5.4 Max 42（$5.08）、Step 5 40（$1.48）。
+## 价格表
+本期新闻没有主流模型 API 新价格或调价（Cohere Transcribe 2 无公开单价），data/prices.json 未改。
+## 未采用的线索
+Juice-1（Superhuman 12-07 头条、TLDR 12-07 收录）：官网 tryjuice.ai 抓取被拒（PROVENANCE_REQUIRED），未重试；只有媒体描述，不写。
+ElevenLabs Flows 视频编辑：更新说明页抓取被拒，只读到 6 月的 Flows Agent 旧文和 Flows 文档（Alpha），新功能无法核对，不写。
+Higgs Realtime 1.5（Boson AI）、InvokeAI 官方发布页、Cohere 博客、TechCrunch Cohere 报道：抓取被拒，未重试、未绕路。
+阿里「百慕大」科研大模型系统（12-04）：只找到科技日报、人民网（环球网）、环球时报等媒体报道，没有找到阿里官方公告或使用入口，申请方式与是否收费都没写，不写。
+InfiX-V1（209B MoE，12-01 发布、12-07 开放 API 申请）：Hugging Face 模型卡抓取被拒，许可名称在可读来源中都没写，不写。
+Mistral 把 Le Chat 改名 Vibe：官方公告为 2026-05-28 旧闻（dev.to 摘要误作 12 月），不写。
+Ai2 Molmo 3、Vidu S3、Spirit v1.8、Slashy 写作模型：未找到可核对的官方原文或发布日期，不写。
+Meta FAIR Mini-Frontier-Lab：搜索只找到第三方文章，未找到 Meta 官方页面，不写。
+NeurIPS Sejnowski-Hinton 奖、Caris 乳腺癌模型、川崎养老机器人、ChatGPT 首尔快闪店：学术奖项、医疗研究预告和线下活动，不在本期范围或不够格。
+WPP 广告预测、DatologyAI 与 AI Hay 融资、Cognition 估值、OpenAI 基金会资助计划、NSA 相关报道、Apple 智能体商店传闻：财报融资、政策或传闻，不在范围。
+加密联合声明、四维庞加莱猜想、DeepMind Formal Papers、YouTube AI 音乐、Chronos-3：往期已写。Gemini 4 Neon 用量创新高（Pichai 表态的用量数据）：不是新功能，不写。
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-08.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>

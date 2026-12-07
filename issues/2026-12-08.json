@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-08",
+  "weekday": "星期二",
+  "issue": 22,
+  "minutes": 6,
+  "title": "Cohere开源新语音转文字模型，小号能上手机",
+  "description": "非常AI第22期：Cohere 放出开放权重的语音转文字模型 Transcribe 2 和 4.5 亿参数的 Nano 版，支持中文等 14 种语言、自带逐词时间戳；外加 ARC 大奖第一次被领走、欧洲开放模型 Prelude 9B、Google 只用「题目＋答案」训练推理模型、MiniMax 公开 M4 的稀疏注意力论文，以及 Claude 听声辨车病的趣闻、录音整理纪要提示词、Invoke 7、微软 Freehand、手机智能体安全测评论文、AI小词典和模型榜单。",
+  "hello": "早上好 👋 今天 6 分钟：ARC 大奖首次被领走，欧洲开放模型 Prelude 9B 来了。",
+  "lead": {
+    "id": "item-01",
+    "title": "Cohere开源新语音转文字模型，小号能上手机",
+    "tldr": "做企业 AI 的加拿大公司 Cohere 放出第二代语音识别（把说话转成文字）模型：20 亿参数的 Transcribe 2 和只有 4.5 亿参数的 Transcribe 2 Nano，都是开放权重、Apache 2.0 许可，支持中文普通话在内的 14 种语言，新增逐词时间戳和自动识别语种。",
+    "paras": [
+      "谁能用：开发者可以直接在 Hugging Face 下载两个模型的权重（Apache 2.0 许可，可商用），自己部署；也可以调 Cohere 的 API。支持的 14 种语言是英语、法语、德语、意大利语、西班牙语、葡萄牙语、希腊语、荷兰语、波兰语、中文（普通话）、日语、韩语、越南语和阿拉伯语。Cohere 文档说 Nano 是给笔记本、手机和边缘设备（离用户近的小设备）准备的。",
+      "多少钱、有什么变化：官方 API 目前可以免费试用，但有调用频率限制；OpenRouter 上的按量付费「即将推出」；企业专属部署 Model Vault 按 GPU 小时计费，文档没写具体单价。和第一代相比，新版会给每个词标上时间点（做字幕、剪视频很方便），还能自己判断说的是哪种语言。据 Cohere 文档，英文测评词错率（见今日小词典）从第一代的 6.26% 降到 4.39%，Nano 为 5.22%，14 种语言平均 2.99%；在优化过的 GPU 推理引擎上，转写速度是实时的 8700 多倍（官方口径，未实测）。",
+      "要注意的：不能区分「谁在说话」（说话人分离），不能自定义专有词表，也不做翻译；API 每次请求的音频不能超过 25MB，长录音要压成 FLAC、MP3 或切段。中文只支持普通话，粤语等方言文档没写。另外，Hugging Face 在国内通常无法直接访问，下载权重可能要找镜像。"
+    ],
+    "why": "对普通用户：以后各种录音转文字、自动字幕、会议纪要类 App 有了一个能免费商用的好底子，小号模型还可能直接跑在手机里，录音不用上传云端，更省心也更保隐私。对开发者：想做本地语音输入、视频字幕或客服质检，可以直接拿 Apache 2.0 的权重来改，自带时间戳省掉一个对齐模型；但需要区分说话人或识别方言的场景，还得另配工具。",
+    "facts": [
+      [
+        "英文词错率",
+        "4.39%（第一代 6.26%，官方口径）",
+        true
+      ],
+      [
+        "两个尺寸",
+        "20 亿参数 / Nano 4.5 亿参数",
+        false
+      ],
+      [
+        "许可",
+        "Apache 2.0，开放权重",
+        false
+      ],
+      [
+        "语言",
+        "14 种，含中文普通话",
+        false
+      ]
+    ],
+    "chip": "Cohere 开发者文档已核读",
+    "date": "2026-12-07",
+    "links": [
+      [
+        "Cohere 开发者文档：Transcribe（英文）",
+        "https://docs.cohere.com/docs/transcribe"
+      ]
+    ],
+    "status": "可下载",
+    "tags": [
+      "Cohere",
+      "语音"
+    ]
+  },
+  "flash": [
+    {
+      "id": "item-02",
+      "emoji": "🧩",
+      "title": "ARC大奖第一次被领走，四支队伍过线",
+      "text": "专测 AI「举一反三」能力的 ARC Prize 12 月 4 日公布 2026 年结果：在不联网、不准调用 GPT、Claude 等 API 的 Kaggle 比赛里，四支队伍在不公开的 ARC-AGI-2 题库上超过 85% 门槛，大奖第一次被领走。第一名 Yi-Chia Chen（Fields Model）得分 91.25%，拿下 27.5 万美元大奖；四支过线队伍再平分 15 万美元奖金池，且都已按规则开源方案。更难的 ARC-AGI-3 最高分是 Tufa Labs 的 72.56%，70 万美元大奖仍没人拿走。主办方说下一代 ARC-AGI-4 计划 2027 年第一季度推出。",
+      "chip": "ARC Prize 官网与博客已核读",
+      "date": "2026-12-04",
+      "url": "https://arcprize.org/competitions/2026",
+      "status": "研究",
+      "tags": [
+        "测评"
+      ]
+    },
+    {
+      "id": "item-03",
+      "emoji": "🇪🇺",
+      "title": "欧洲开放模型Prelude 9B放出权重",
+      "text": "欧盟资助的 OpenEuroLLM 项目放出第一个模型 Prelude 9B：90 亿参数，架构参照 Qwen 3，在意大利 Leonardo 超算上用 1024 块 GPU 训练了约 10 万亿 token，覆盖 35 种欧洲语言（不含中文），Apache 2.0 许可。项目说会公开中间检查点、训练代码和训练数据，但模型卡注明最后阶段的数据还在整理、「即将」放出。注意这是基础模型，没做对话微调和安全过滤，不能直接当聊天助手用；据 Techzine 报道，对话版几周后推出。",
+      "chip": "Hugging Face 模型卡已核读，另附媒体报道",
+      "date": "2026-12-04",
+      "url": "https://huggingface.co/openeurollm/prelude",
+      "status": "可下载",
+      "tags": [
+        "开放权重",
+        "欧洲"
+      ]
+    },
+    {
+      "id": "item-04",
+      "emoji": "🎯",
+      "title": "Google：只给题目和答案，也能练出推理",
+      "text": "训练会推理的模型，通常要先准备大量人工写好的解题过程。Google Research 12 月 4 日介绍一种叫 commitment tuning 的方法：只用「题目＋最终答案」，靠一个参数在强化学习和普通监督训练之间调配，一步训练出推理能力。在 Qwen 3（0.6B、8B）和 Gemma 4 E4B 三个小模型、金融问答和多步检索问答测试上，不加提示直接用常见强化学习方法 GRPO 从零训练全是 0 分，新方法能「冷启动」；和加了提示等辅助的 GRPO 比，多次作答投票的准确率最多高出 29.7 个百分点（据作者）。论文已公开，博文没提代码。",
+      "chip": "Google Research 博客已核读",
+      "date": "2026-12-04",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "status": "研究",
+      "tags": [
+        "Google",
+        "推理"
+      ]
+    },
+    {
+      "id": "item-05",
+      "emoji": "🇨🇳",
+      "title": "MiniMax公开M4提速秘诀：KV缓存省4倍",
+      "text": "MiniMax 公开论文，讲 M4 模型里用的第二代稀疏注意力 MSA2（只挑最相关的一部分前文来「看」，省算力）。它和 GPU 硬件特点一起设计，用在 M4 的每一层注意力上：据论文，每个 token 每层的 KV 缓存（模型记住前文用的内存）比上一代 M3 小 4 倍，FP8 精度下稀疏注意力的计算吞吐在读入阶段和逐字生成阶段分别是第一代 MSA 的 4.48 倍和 8 倍（官方口径，未实测）。对开发者来说，这意味着跑长上下文更省显存；M4 的权重 MiniMax 此前说会在几周内开放，目前仍以官方消息为准。",
+      "chip": "arXiv 论文摘要已核读",
+      "date": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.07395",
+      "status": "研究",
+      "tags": [
+        "国内厂商",
+        "MiniMax"
+      ]
+    }
+  ],
+  "fun": {
+    "title": "录两分钟车声，Claude听出轴承坏了",
+    "text": "据 TechRadar 报道，一位车主开车时总听到一阵低沉的「嗡嗡」声，就在时速约 20 英里时录了两分钟音频交给 Claude。Claude 处理了大约 18 分钟，做出声谱图（把声音画成频率随时间变化的图），结合车速算出噪声频率，判断是后轮轴承快坏了；第二天修车师傅检查，结论一样。车主把经过发在 Reddit 的 Claude 版块。文章也提醒：这只是一个人的经历，不是正式测试，AI 也可能一本正经地判断错，最好当成去修车厂前的参考，帮你学会怎么跟师傅描述问题。",
+    "chip": "TechRadar 报道已核读",
+    "date": "2026-12-03",
+    "url": "https://www.techradar.com/ai-platforms-assistants/you-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis"
+  },
+  "try": {
+    "title": "把录音转写稿交给AI，整理成会议纪要",
+    "intro": "今天头条的语音转文字模型越来越准，很多手机和办公软件也自带录音转写。转出来的稿子往往又长又乱、口头禅一堆。把它丢给聊天 AI，让它按固定格式整理成纪要，几分钟就能发给同事。",
+    "prompt": "下面是一段会议录音的自动转写稿，可能有错字、口头禅和没标清的发言人：\n【粘贴转写稿】\n会议主题是【比如：下季度活动安排】，参会的人有【比如：小王、小李、我】。\n请帮我整理成会议纪要：\n1. 用三五句话写出会议结论；\n2. 列出讨论过的主要议题，每个议题一两句话概括各方观点；\n3. 列出待办事项，写清「谁、做什么、什么时候前完成」，原稿没说清的写「待确认」；\n4. 把转写稿里明显听错的词、前后矛盾的数字单独列出来提醒我核对，不要自己猜着改；\n5. 不要添加原稿里没有的内容。",
+    "tip": "录音前先征得参会人同意；涉及公司机密或客户隐私的录音，别随手发给不清楚数据政策的 AI 服务。转写稿本身就可能听错数字和人名，纪要发出前请自己再对一遍。",
+    "cat": "工作"
+  },
+  "tools": [
+    {
+      "name": "Invoke 7",
+      "desc": "给想在自己电脑上用 AI 画图、做视频的人：老牌开源绘图工具 Invoke 发布 7.0 正式版，界面整合成一个可拼装面板的工作台；新画布支持压感笔刷、渐变、文字和 16 种混合模式，能导出 PSD；可以用 Wan 2.2、LTX-2、MiniMax H3 生成带声音的视频（标为实验功能）；还有按画面相似度排布所有图片的「图片地图」。也能接 FLUX、Qwen-Image 等开放模型，或填自己的账号调用 GPT Image、Gemini 等付费模型。注意：升级到 7.0 是单向的，旧版 6.x 不能再直接打开新数据库，升级前它会自动备份，回退前要先恢复备份。",
+      "tag": "开源免费，Apache 2.0 许可（各模型许可另计，有的仅限非商用）；Windows、macOS（Apple Silicon，macOS 14 以上）、Linux；本地跑模型需要显卡，显存要求从 4GB 到 24GB 不等；原托管平台已关闭，现由社区维护；国内能否直接用官网没写",
+      "url": "https://github.com/invoke-ai/InvokeAI",
+      "cat": "图片"
+    }
+  ],
+  "repo": {
+    "name": "microsoft/FreeHand",
+    "kind": "框架",
+    "url": "https://github.com/microsoft/FreeHand",
+    "desc": "微软开源的智能体运行框架（harness，套在模型外面、负责让它执行命令和管理上下文的那层程序）Freehand，思路是「少管模型」：不写长篇规则、不给几十个预设工具，只给前沿模型一段约 200 词的环境说明、一个 bash 命令行工具，让它自己决定超时、自己管理上下文。README 称，在 5 个测评、GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbon 三家模型上，它比 Codex、Claude Code、Gemini CLI 等官方框架得分更高、成本更低（据作者）；但换成较弱的模型，官方框架反而更好。有终端、网页和桌面版（桌面版为 Beta）。",
+    "who": "已经在用 Codex、Claude Code 等编程智能体、想对比不同「外壳」效果的开发者；研究智能体框架设计的人；手头有 ChatGPT Plus/Pro 或 OpenAI、Anthropic API 密钥的用户。",
+    "how": "pip install freehand-ai\nfreehand login\ncd your/project\nfreehand",
+    "license": "MIT",
+    "updated": "2026-12-07",
+    "maintainer": "Microsoft（微软官方 GitHub 组织）",
+    "safety": "会在你的电脑上运行模型写出的任意命令。README 明确写着：目前是 Alpha 阶段，没有沙箱，也没有确认提示，命令以你的身份运行，能访问你的文件、网络、凭据和环境变量；运行不可信代码时应放进容器或虚拟机。仓库里的 AGENTS.md 和技能只在你信任过的文件夹加载。README 称没有遥测，只连接你配置的模型服务和 MCP 服务器（网页和桌面界面会向 Google 拉取链接网站的小图标）。原生 Windows 暂不支持。"
+  },
+  "paper": {
+    "title": "手机AI助手：把事办完不等于办得安全",
+    "text": "让 AI 帮你在手机上点外卖、转账、订票，它会不会乱花钱、泄露隐私？阿里通义 MAI-UI 团队、阿里集团安全部和复旦大学做了一套测评 MobileWorld-Safety：180 个中英文任务，覆盖购物、金融、出行、通讯等 10 类日常场景和 10 类安全挑战，比如有害请求、应用规则、隐私、没被要求就替你做承诺、出错后能否安全恢复。每个任务同时看三点：事办完没有、有没有越界、该问用户时问了没有，三项全过才算分。据作者公布的排行榜，16 个模型和智能体里最好的 Gemini-4-Argon 也只有 69.1%，GPT-6-Astra 64.4%、Claude-Opus-5 63.3%；给阿里手机智能体加一道「动作护栏」后，分数从 46.7% 升到 63.3%。",
+    "name": "MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents",
+    "url": "https://huggingface.co/papers/2612.07271",
+    "date": "2026-12-07"
+  },
+  "word": {
+    "term": "词错率",
+    "short": "语音转文字时，转错的词占多少",
+    "plain": "词错率（英文缩写 WER）是衡量语音识别准不准的常用指标：把机器转出来的文字和人工标准稿对比，数一数多了几个词、少了几个词、错了几个词，加起来除以标准稿的总词数。数字越低越好。大约 5% 的词错率，意思是每 100 个词大约错 5 个；中文常改用「字错率」，按字来数。要注意，不同测试集的难度差很多，安静朗读和嘈杂会议录音的分数不能直接比。",
+    "example": "今天头条里，Cohere 说 Transcribe 2 在英文测评上的词错率是 4.39%，第一代是 6.26%，也就是每 100 个英文词大约少错 2 个。这是厂商自己的测评结果，换成你的录音环境，实际效果可能不同。"
+  },
+  "board": {
+    "title": "AI智能排行榜 · 前6名",
+    "note": "第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费（页面标为每任务成本，单位美元），越低越省钱。今天前 6 名和每题成本与上期完全一致。国内方面，月之暗面 Kimi K3.1 Pro 和 MiniMax M4 仍以 47 分并列第一，其后是阿里 Qwen4 Max（43 分）、智谱 GLM-5.4 Max（42 分）、阶跃 Step 5（40 分）。12月8日查看（页面数据为 12 月 7 日缓存）。",
+    "rows": [
+      [
+        "Claude Fable 5.2（Max）",
+        "65",
+        "$26.54"
+      ],
+      [
+        "GPT-6.2 Astra（Max）",
+        "62",
+        "$4.00"
+      ],
+      [
+        "Gemini 4 Neon（Xhigh）",
+        "62",
+        "$6.44"
+      ],
+      [
+        "Gemini 4 Carbon（High）",
+        "60",
+        "$7.76"
+      ],
+      [
+        "Claude Opus 5.5（Max）",
+        "59",
+        "$10.04"
+      ],
+      [
+        "GPT-6.2 Sol（Max）",
+        "57",
+        "$1.01"
+      ]
+    ],
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+  }
+}
