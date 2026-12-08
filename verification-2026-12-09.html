@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第23期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第23期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-09.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第23期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-09.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第23期核验记录
+核验日期：2026-12-09，Asia/Taipei。本期1条头条＋4条快讯，覆盖12月4日至8日（美国时间）的原始材料，以12月8日为主。够格且能回到发布方原文核对的新闻不多，快讯只写 4 条、工具只写 1 个，不凑数。
+本次运行无人值守，网页由抓取子任务读取，链接均先取自网页搜索结果或线索页正文；被拒的链接没有重试、没有绕路（见「未采用的线索」）。GitHub 仓库用 git clone --depth 1（部分用 --filter=blob:none）读取；gh api 对本站以外的仓库无权限，未绕路。定时任务里没有 add_repo 工具，仓库是工作目录里已有的克隆（已 fetch 到 origin/main 最新），推送权限沿用现有配置。
+## 头条依据
+各家日报最新一期的头条：
+- The Neuron：12-08 日报「Everything That Happened in AI Today」头条为 WPP Media 上调广告增长预测（不在范围）；其 Treats to Try 收录 Cohere Transcribe 2（第22期已写）、ElevenLabs Flows、Vidu S3、Spirit v1.8、InvokeAI 7（第22期已写）等；首页截至抓取时没有 12-09 一期
+- The Rundown AI：首页首位通讯「The NSA's quiet brake on frontier AI」（政策，不在范围），未标日期；新闻栏 12-08 首条为 AI 电影《Gods Don't Give Gifts》观众测试（本期用作趣闻线索）
+- TLDR AI：12-08 一期头条为 OpenAI 把部分 Codex 用户路由到未公布的 GPT 6.3 Astra（TestingCatalog 报道，抓取被拒，无官方确认，不写）；另收录 Cohere Transcribe 2、Grok Build 多人智能体、Copilot Fusion、Meta Mini-Frontier-Lab、vLLM Sleep、Interoperable Context 倡议等
+- Superhuman AI：最新条目 12-08「SpaceXSI debuts Grok University」（教程资源，不够格）；12-07 为 Juice-1（第22期已说明未写）
+- The Deep View：首页首条「The AI boom is running into economic reality」（观点，未标日期）
+- Ben's Bites：未找到最新一期
+没有两三家共同的新头条。按「对普通用户和开发者影响最大」，选 Google Nano Banana 3：12-08 在 Gemini App、搜索、Google Pics、Flow 和开发者平台同时上线，面向所有 18 岁以上 Gemini 用户；线索来自 AI Weekly 12-08 一期和网页搜索（Google 官方 X 帖、Search Engine Journal 等）。
+## 01 Google Nano Banana 3（头条）
+出处：Google 博客「Introducing Nano Banana 3 and a fresh new image experience in Gemini」https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/ （Dec 08, 2026）；「Create and edit images in Search with Nano Banana 3」https://blog.google/products-and-platforms/products/search/nano-banana-3-search/ （Dec 08）；「Nano Banana 3 comes to Google Pics」https://blog.google/products-and-platforms/products/workspace/nano-banana-google-pics/ （Dec 08）；「Bringing Nano Banana 3 to Google Flow」https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/ （Dec 08）；Google Cloud 文档「Develop with Gemini Nano Banana 3」https://docs.cloud.google.com/gemini/platform/models/guides/gemini-nano-banana-3 （2026-12-08 缓存，中段约 10 万字符只读到模型摘要）。均取自搜索结果。
+未能读取：模型总公告 https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ （站点报错）；Google Cloud 博客 announcing-nano-banana-3 （PROVENANCE_REQUIRED）；AI Studio 模型文档（站点报错）；Android Authority 报道（站点报错）。均未重试。
+公告日期：2026-12-08（各博文日期一致）。
+线索来源：AI Weekly 12-08；WebSearch（Google 官方 X 帖、Search Engine Journal、OpenRouter 模型页）。
+状态「已上线」依据：Gemini 博文「All Gemini users 18 and older have access to Nano Banana 3, though limits vary depending on your subscription」；搜索博文「Starting today ... rolling out globally in Google Search」。
+原文核对要点：Gemini 博文：物体识别后可选中单个元素编辑（「select and edit specific elements」）、「transparent backgrounds out of the box」、上传参考图或保存「favorite colors and fonts」做风格、@ 调用；「up to four images at once — or up to 10 for Google AI Pro and Ultra subscribers」；「imperceptible SynthID watermark alongside C2PA Content Credentials」；无跑分。搜索博文：已登录 18 岁以上、「in all supported AI Mode locations and languages」。Pics 博文：「Split images into layers」；「Available in English for Google AI Pro, Ultra, and AI Pro for Education (18+) subscribers, and Google Workspace Business Standard/Plus, Enterprise Standard/Plus」。Flow 博文：「Layer extraction」「clean vector SVG extraction」「generate natively in either 1K or 2K and upscale up to 8K」「up to 14 reference images」、批量编辑最多 5 张、新编辑器与 Flow Tools 网页版、高级功能给 AI Pro 和 Ultra。Cloud 文档：模型 ID gemini-nano-banana-3、只支持全局端点；imageSize 1K/2K/4K/8K；「Full 8K RGBA PNGs can reach 80 to 155 MB and take several minutes」；透明背景输出改为 PNG；SVG_LAYERING；提示词可用 HEX 色值；Express 模式 API 密钥不支持；文档未写价格。
+价格：开发者价格只见于 Search Engine Journal（2026-12-08，Matt G. Southern）转述 Google Cloud「$0.034 per image at 1K」、与 Nano Banana 2.1 同价；OpenRouter 模型页列 Google AI Studio 为提供方、按 token 计价（图片输出每百万 30 美元）。官方定价页未读到，正文写明「据 Search Engine Journal 报道」「本站未在官方定价页核对到」，facts 标「媒体报道」，不标红。
+边界：「图层拆分」只写在 Pics 与 Flow 场景；hex 色值、SVG 只写在开发者文档或 Flow；Gemini App 介绍未提图层，正文已分开写。字体按名称调整只见于 Search Engine Journal 报道，正文只写官方的「保存颜色、字体做风格」。国内访问为本站提醒。
+## 02 Meta Muse Ember 1.1（快讯）
+出处：Meta 开发者模型页 https://dev.meta.ai/models/muse-ember （1.1 定价表）与 1.0 页（同站链接）；媒体补充：9to5Mac https://9to5mac.com/2026/12/08/muse-ember-1-1-improves-coding-and-ai-agents-free-through-december-15/ （2026-12-08）。均取自搜索结果或其同站链接。
+线索来源：AI Weekly 12-08；WebSearch（AI at Meta、Meta for Developers X 帖）。
+状态「已上线」依据：模型页与 9to5Mac 均写已在 Meta Model API 提供。
+原文核对要点：1.1 定价 $0.07 输入／$0.002 缓存输入／$0.35 输出，上下文 1M，model id muse-ember-1.1；1.0（200k 以内）$0.10／$0.004／$0.50，超 200k $0.30／$0.012／$1.50 —— 1.1 比 1.0 便宜 30%，长文本加价取消（9to5Mac「removes the long-context premium」与官方表一致）。测评表（官方）：Terminal-Bench 4.1-AA 54.0 vs 1.0 41.9、Haiku 5.5 33.3；AutomationBench-AA 42.2；FrontierCode 2.0.1-AA 29.7，低于 Haiku 5.5 的 34.9。免费到 12 月 15 日出自 9to5Mac 及其引用的扎克伯格帖子，官方模型页未写，正文写「据 9to5Mac 报道」。模型页未提开放权重，正文写「没有开放权重」。
+边界：research.meta.ai 博文未读；测评为官方口径。
+## 03 阿里 HappyWan（快讯）
+出处：千问 AI 平台模型更新记录 https://platform.qianwenai.com/docs/changelog/models （2026年12月7日条目：happywan「支持文生视频、首帧/尾帧/首尾帧生视频、多模态参考生视频、视频编辑和视频延长」、happywan-prime「任务完成更快」）；阿里云百炼「模型上架与更新」https://help.aliyun.com/zh/model-studio/newly-released-models （12-07 条目「最长 45 s，480P/720P/1080P」）。媒体补充：21世纪经济报道 https://www.21jingji.com/article/20261208/herald/2b81f503e099b58344f5f673ef90cfd5.html （2026-12-08）、XiaoHu.AI 解读。均取自搜索结果。
+线索来源：TLDR AI 12-08 Quick Links（HappyWan）；WebSearch。
+状态「已上线」依据：平台已上架模型。
+原文核对要点：平台条目确认 45 秒、三档分辨率、能力范围；12-07 为平台上架日（北京时间），对外发布为 12-08（媒体一致），正文写 12 月 8 日发布。70 个参考素材（50 图、10 视频、10 音频）、数十种语言和方言、每秒 0.3／0.6／1.2 元均出自 21 世纪经济报道（与 XiaoHu.AI 一致），正文写「据 21 世纪经济报道」；「45 秒 1080P 54 元」为本站按报道单价计算。
+边界：官方发布文档（钉钉文档）和 happywan.cn 未读；免费额度没写；开放权重发布时没提（据报道）。
+## 04 生数科技 Vidu S3（快讯）
+出处：GitHub https://github.com/shengshu-ai/Vidu-S3 （git clone，最近提交 2026-12-07 22:26 +0800「Add ModelScope badge to README」）；README、LICENSE。论文 https://arxiv.org/abs/2612.05429 摘要（经 Hugging Face Daily Papers 12-08 数据）。
+线索来源：The Neuron 12-08 Treats to Try；Hugging Face Daily Papers 12-08（第22期因无法核对未写，本期改从 GitHub 仓库核对）。
+状态「可下载」依据：README 列出 Hugging Face 与 ModelScope 权重。
+原文核对要点：Avatar（人像对口型、肢体动作、对话中按指示拿道具）与 Editing（文字／参考图实时改摄像头画面或视频）；Pro 为 MoE，Avatar 132.8B 总参数／23.6B 激活，Editing 125.0B／15.8B；Mini 19.2B／12.8B；「Real-time 1080p ... on multiple consumer GPUs」；Studio 自带配置「8 NVIDIA GPUs ... (≥32 GB VRAM each recommended)」，首次 70–150 GB；LICENSE「Vidu S3 Community Model License Agreement」，release/License date December 6, 2026；「Excluded Territories」为欧盟、英国、美国、韩国；年收入超 100 万美元（Annual Revenue Threshold）须另获书面授权；商用产品须显示「Vidu S3」。
+边界：日期取许可文件写的发布日 12-06；「生数科技」依据 GitHub 组织 shengshu-ai 与官网 vidu.com；Hugging Face 权重页本环境未读。
+## 05 Meta Mini-Frontier-Lab（快讯）
+出处：GitHub https://github.com/facebookresearch/Mini-Frontier-Lab （git clone，最近提交 2026-12-06 05:58 -0800「Merge pull request #9 ...readme-citation-title」）；README、LICENSE（MIT，Copyright (c) Meta Platforms, Inc. and affiliates）。
+线索来源：TLDR AI 12-08；第22期曾因未找到 Meta 官方页面而未写，本期以官方 GitHub 组织仓库为准。
+状态「研究」依据：测评基准。
+原文核对要点：「benchmark of LLM training work for AI agents」；29 个任务分预训练、中训练与 SFT、强化学习、智能体、对齐与部署；「carries one model through five stages, from random weights to a finished assistant」；「Frontier level, the reproduced result of a strong reference recipe」；任务表 GPU 多为 8×H100 或 8×H200，时长 3–14 小时；mfl15 12 小时预训练、mfl42 763B 模型单节点部署。
+边界：README 无各模型成绩，配套报告 mini-frontier-lab.ai/paper 未读，正文写「README 没列出各家模型的成绩」；日期取最近提交日。
+## 今日趣闻：首部全 AI 画面长片进影院
+出处：CBS News https://cbsnews.com/news/gods-dont-give-gifts-first-fully-ai-movie-theaters （December 4, 2026，Kelly O'Grady；链接取自搜索结果）。
+线索来源：The Rundown AI 12-08 新闻栏。
+核对要点：洛杉矶「limited release ... this week before receiving a wider release in January」；「about 31 people worked on the movie」；「a full team spending a year working 60-hour weeks」；「produced by Fable Studios」；「ineligible for the animated Oscars category under rules that define animation as a human craft」；「voices, music and manpower behind the film are still human」。
+边界：全文写「据 CBS 新闻报道」；Rundown 引用的观众调查数据未采用。
+## 今天可以试试
+本站自拟「用AI做透明背景贴纸」，呼应头条透明背景功能；已对照提示词库与往期 try 标题（检查脚本通过）。cat 选「生活」。提示词要求不用品牌标志、已有动漫角色和真人肖像；tip 提醒核对错字、商用前看条款、别照抄他人原创角色和商标。
+## 好用工具
+1. Google Flow 图像编辑器：依据 Google 博客「Bringing Nano Banana 3 to Google Flow」（Dec 08）：「precise object selection and manipulation, native color and text controls, object extraction, and batch editing, up to 5 images」「Layer extraction」「Generate, download and upscale PNG images with transparent background」「generate natively in either 1K or 2K and upscale up to 8K」「support for up to 14 reference images」「clean vector SVG extraction」、Style Packs；「our new Image Editor and Flow Tools are web-only, with more advanced capabilities for Google AI Pro and Ultra subscribers」；语言与市场见官方帮助页（未读）。tag 中免费额度官网没写，写「Google 账号可用，更高级的功能需要订阅」；国内访问为本站提醒。
+没凑第二个工具：Canva Cora（官方 newsroom 抓取被拒，见下）、Product Hunt 12-08 当日产品（Mira、PandaProbe、dl.new 等，只有机器人汇总、官网未核对）、Nothing Ear (note)（未找到官方页面）。
+## GitHub 精选：NVlabs/nanolize
+git clone --depth 1 读取 README.md、LICENSE（Apache 2.0，Copyright (c) 2026 NVIDIA CORPORATION &amp; AFFILIATES）、SECURITY.md、docs/manual.zh-CN.md；最近提交 2026-12-08 05:12 +0000「The README's "Tech Report" button opens the paper on arXiv」。维护者：NVIDIA 官方 NVlabs 组织。线索：Hugging Face Daily Papers 12-08（论文 2612.10354）。
+README 要点：「rewrites a repository from scratch into a nano one. Half the tokens, and preserve all (selected) behaviors」；需要 Python 3.11+、Git、已登录的编程智能体，Claude Code 与 Gemini runner 需要 bwrap；安装与插件命令照抄 README；「Runs never touch your checkout or branch ... nanolize-runs/&lt;repository&gt;/ ... no merges or uploads unless requested」；23 个示例仓库「all 23 pass 1,318/1,318 frozen checks」，token 平均 −45.3%（9 个完整 Python 仓库）与 −58.8%（14 个多语言仓库）。中文手册：bwrap 沙箱「整机只读，没有网络」、看不到登录凭据；无 bwrap 时「以调用者的权限运行」；默认角色模型 claude-fable-5-2；nanolize stop 停止本机全部遗留进程、建议先 --dry-run。
+为什么入选：英伟达官方、Apache 2.0、用途和安装写清、不要求付费订阅之外的东西或关闭安全设置；safety 写明会消耗模型额度、无沙箱时以用户权限运行。repos.html 与 repos_extra 未收录。
+看过没选：facebookresearch/Mini-Frontier-Lab（放进快讯；需要多卡 GPU 集群，不适合普通读者）；shengshu-ai/Vidu-S3（放进快讯；自定义许可、地区限制、需 8 卡）；actava-ai/verticalexploit（论文配套，任务包含可用漏洞利用路径，不推荐普通读者运行）；microsoft/FreeHand 等（往期已写）。
+## 今日论文：VerticalExploit
+Hugging Face Daily Papers 页面本次未直接打开（HF API 缓存只到 12-04）；与前几期相同，git clone 公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers（最近提交 2026-12-08 10:05 UTC），读 data/daily/2026-12-08.json（45 篇），该数据没有点赞数，stars 字段为关联代码仓库星标（Vidu S3 286、nanolize 256，其余多在 30 以下）。选普通人最能感受到意义的 VerticalExploit（https://huggingface.co/papers/2612.08340 ）。另 git clone https://github.com/actava-ai/verticalexploit （最近提交 2026-12-07 21:28 -0800，Apache-2.0）读 README。
+核对数字：157 个任务、35 个开源企业应用、六个领域；七个前沿智能体 Exploit@1 为 20%–64%；「Asking an agent that stopped ... to continue leads to 44% more exploits on average」；「Only 1.5% of the final reports of exploit runs tell the user」；表中 Claude Opus 5.5／Claude Code 0.26，Claude Sonnet 5.5 0.20，最高 Daybreak Blue／Codex 0.64；摘要「GPT agents are more aggressive ... Claude agents are more likely to stop at security boundaries」。
+边界：成绩为作者自报，正文标「据作者」；Daily Papers 数据未列机构，正文不写机构。备选 Vidu S3、nanolize 已用于快讯和 GitHub 精选。
+## AI小词典：Alpha 通道
+glossary.html 与往期词条无「Alpha 通道」。例子对应头条透明背景与 Google Cloud 文档「Full 8K RGBA PNGs can reach 80 to 155 MB」；「选了透明背景，输出自动改成 PNG」见 Cloud 文档（该句来自文档摘要部分）。
+## 模型榜单
+https://artificialanalysis.ai/en/leaderboards/models （链接取自搜索结果；抓取结果为 2026-12-08 12:27 UTC 缓存，12-09 查看）：Claude Fable 5.2 Max 65／$26.54；GPT-6.2 Astra Max 62／$4.00；Gemini 4 Neon Xhigh 62／$6.44；Gemini 4 Carbon High 60／$7.76；Claude Opus 5.5 Max 59／$10.04；GPT-6.2 Sol Max 57／$1.01。前 6 名与上期一致。国内：Kimi K3.1 Pro 47（$3.68）、MiniMax-M4 Max 47（$1.74）、Qwen4 Max 43（$3.27）、GLM-5.4 Max 42（$5.08）、Step 5 40（$1.48）。页面没有 Muse Ember 1.1（只有 Muse Ember Max 36）。
+## 价格表更新
+data/prices.json 新增一行 Meta Muse Ember 1.1：输入 0.07、缓存 0.002、输出 0.35 美元／百万 token，src 为官方模型定价页 https://dev.meta.ai/models/muse-ember ；checked 改为 2026-12-09。Nano Banana 3 只有媒体转述的每张价格、且非 token 计价，未加入。
+## 未采用的线索
+OpenAI 把部分 Codex 用户路由到 GPT 6.3 Astra（TLDR 12-08 头条）：TestingCatalog 抓取被拒，无官方确认，不写。
+Canva Cora 智能体（12-08）：官方 newsroom 页抓取被拒（PROVENANCE_REQUIRED），搜索 canva.com 也没找到可读的官方页；只有 TechCrunch、9to5Mac 报道，套餐与价格均未写，不写。
+GitHub Copilot Fusion 登顶编程智能体榜、vLLM Sleep 释放显存：官方博文抓取被拒，未重试，不写。
+Interoperable Context 倡议（Notion、微软、OpenAI 等）、Anthropic 密码分析用途政策调整、英国 AISI 评测 Kimi K3.1 Pro：页面抓取被拒，搜索也没找到可读的原文，不写。
+Roblox Build 登陆美国、Nothing Ear (note) 录音耳机：TechCrunch 抓取被拒，未找到官方页面，不写。
+Qwen-Audio-3.1-Understanding（千问平台 12-08 上架）：只有更新记录一句话，模型文档页没有它的说明，不够写成一条。
+Grok 4.8：只有预告，未发布。Cognition Devin Red Teaming：未找到官方原文。Emma 数字人（Shaq 视频聊天）：用户视频与旧闻，不够格。
+WPP 广告预测、DatologyAI 与 AI Hay 融资、Nvidia 出口管制、NSA 相关报道、Foundation 诉讼、ChatGPT 首尔快闪店、川崎养老机器人：财报融资、政策、人事或线下活动，不在范围。
+Cohere Transcribe 2、InvokeAI 7、Gemini 4 Live、Qwen4-35B-A3B、MiniMax M4、GLM-5.4、Grok Build：往期已写。
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-09.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>
