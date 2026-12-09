@@ -14,13 +14,25 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-09.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-10.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb"><a href="library.html">资料库</a> / GitHub 开源精选</nav>
-<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 15 个 · 每天更新</span></section>
+<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 16 个 · 每天更新</span></section>
 <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
 <div class="grid"><article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">NousResearch/hermes-agent</h3></div></div>
+<p style="font-size:15px">Nous Research（做开源 Hermes 系列模型的团队）开源的个人 AI 智能体 Hermes Agent。可以在终端里聊，也能接到 Telegram、Discord、Slack、WhatsApp、Signal 上随时找它；做完复杂任务会自己总结成「技能」下次复用，用的过程中还会改进，能记住你的偏好、搜索过去的对话；内置定时任务（比如每天自动出一份报告），能派子智能体并行干活。模型随你选：OpenRouter、OpenAI、自己搭的接口都行，用 hermes model 一条命令切换。README 说它能跑在 5 美元一个月的云服务器上，不用一直开着自己的电脑；还能从 Claude Code、Codex、Cursor 导入设置、记忆和技能。附中文 README。</p>
+<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>想要一个常驻云端、在聊天软件里随叫随到、会自己积累经验的 AI 助手的开发者和爱折腾的人；已经在用 Claude Code 之类的工具、想换个能自由选模型的智能体的人。</p><pre>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+source ~/.bashrc
+hermes
+hermes model
+hermes setup</pre>
+<p class="preview" style="-webkit-line-clamp:unset">📄 MIT · 🕒 2026-12-09 · 👤 Nous Research（官方 GitHub 组织）<br>⚠️ 会在你的机器上执行命令、读写文件、联网，并且可以通过聊天软件远程指挥它。仓库的 SECURITY.md 写得很直白：默认的终端后端直接在本机运行命令，能碰到你账户能碰到的一切；内置的「审批关卡」只能拦常见的危险命令，不算安全边界，面对恶意的模型输出，唯一可靠的边界是操作系统级隔离——所以建议改用 Docker、SSH 或云沙箱后端运行。接聊天平台时，在设置允许名单之前它不会响应、也不会转发输出，务必只放自己的账号。需要你自己的模型 API 密钥（或付费订阅 Nous Portal），会产生费用。安装脚本是用 curl 下载后直接执行的，介意的话先下载下来看一遍。</p>
+<div class="foot"><span>第24期推荐 · <a href="news/2026-12-10.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
 <div class="top"></div><div class="inner">
 <div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">NVlabs/nanolize</h3></div></div>
 <p style="font-size:15px">英伟达研究团队开源的 nanolize，用你已经在用的编程智能体（Claude Code、Codex 或 Gemini 的 Antigravity CLI），把一个代码仓库从头重写成「迷你版」：你勾选要保留的功能，它负责删繁就简，并用一批「冻结的行为检查」确认改写后功能没坏。README 称在 23 个示例仓库上，代码 token 量平均少了约 45% 到 59%，1318 项检查全部通过（据作者）；改写好的迷你版仓库都公开在 GitHub 的 nanolize 组织下。代码越精简，智能体以后读、改、跑这份代码就越省 token。附完整中文手册。</p>
@@ -158,7 +170,7 @@ bun start</pre>
 <p class="lib-note">Skill 和 MCP 服务器可能会在你的电脑上运行代码、读写文件。安装前先看代码、限制权限；本站推荐不收费。</p>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-09.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-10.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>
