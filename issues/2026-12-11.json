@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-11",
+  "weekday": "星期五",
+  "issue": 25,
+  "minutes": 6,
+  "title": "Claude Explore：别人做的小工具拿来就用",
+  "description": "非常AI第25期：Anthropic 推出 Explore 页面（测试版），可以逛别人用 Claude 做的小网页、小工具，打开就用，还能改成自己的版本；外加 Claude Duet 结束预览、在 150 多个国家开放给付费用户，Google 把 Gemini 智能体推向全球企业并预览 AI 同事 Minis，Google 新转写模型 Gemini Transcribe 1，Midjourney V9 成为默认版本，Claude API 异步工具，阿里 Qwen-SVG 研究，以及做一个能分享的小工具的提示词、Synthesia 视频水印检测、MiniMax Code 开源编程智能体、AI 能不能看脸读心跳的论文、AI小词典和模型榜单。",
+  "hello": "早上好 👋 今天 6 分钟：Claude Duet 正式开放，Gemini 智能体推向全球企业。",
+  "lead": {
+    "id": "item-01",
+    "title": "Claude Explore：别人做的小工具拿来就用",
+    "tldr": "Anthropic 12 月 9 日在 Claude 更新日志宣布，Explore 页面进入测试：这里集中摆着大家用 Claude 做出来的 artifact（Claude 生成、能直接打开使用的小网页、小工具和文档），你可以打开就用，也可以「做成自己的」再改。网页版和桌面版可用。",
+    "paras": [
+      "谁能用：帮助中心写明，公开合集任何人都能在网页上逛，登不登录都行。用 Team 和 Enterprise 套餐的公司，在 Explore 开启后还能看到同事分享到公司内部的 artifact；管理指南写的是 Team 默认开、Enterprise 默认关，要管理员自己决定。官方还提醒，部分地区只能用到一部分功能，或者完全用不了，但没列具体是哪些地区。",
+      "有什么变化：以前 artifact 只能一条条发链接分享，现在有了一个集中入口，看到合用的计算器、清单、小网页可以直接拿来，再按自己的需要改一版。分享范围照旧分档：Team 和 Enterprise 可以选「只给受邀的人」「全公司」或「有链接的人」，Pro、Max、Ultra 个人套餐只有「只有自己」和「有链接的人」两档。官方页面没提要另外收费。",
+      "要注意的：这是测试版，功能还可能改。分享到公司的 artifact，作者离职后仍会保留：Team 上继续留在 Explore，Enterprise 要看当时有没有打开「在 Explore 展示」等设置。手机上的 Claude App 不能改分享设置。有媒体报道说还能认领用户名，但本站读到的官方帮助文档里没写，先不当真。"
+    ],
+    "why": "对普通用户：不会写代码，也能捡到别人做好的小工具直接用；但打开陌生人做的 artifact 时，别往里填密码、身份证号这类隐私信息。对开发者和团队：内部小工具多了一个类似「应用商店」的分发渠道，做一次全公司都能用；管理员要先想好开不开 Explore、谁能分享到全公司，分享前也要确认里面没有嵌着客户数据。",
+    "facts": [
+      [
+        "宣布时间",
+        "12 月 9 日，测试版",
+        false
+      ],
+      [
+        "公开合集",
+        "登不登录都能逛",
+        true
+      ],
+      [
+        "公司内分享",
+        "Team 默认开，Enterprise 默认关",
+        false
+      ],
+      [
+        "平台",
+        "网页版和桌面版",
+        false
+      ]
+    ],
+    "chip": "Claude 更新日志与帮助中心已核读",
+    "date": "2026-12-09",
+    "links": [
+      [
+        "Claude 更新日志：Explore 进入测试（英文）",
+        "https://claude.com/changelog/explore-is-now-in-beta"
+      ],
+      [
+        "Claude 帮助中心：artifact 和 Explore 是什么（英文）",
+        "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+      ],
+      [
+        "Claude 帮助中心：Team 和 Enterprise 的 artifact 管理指南（英文）",
+        "https://support.claude.com/en/articles/16994751"
+      ]
+    ],
+    "status": "测试中",
+    "tags": [
+      "Anthropic",
+      "办公"
+    ]
+  },
+  "flash": [
+    {
+      "id": "item-02",
+      "emoji": "🤝",
+      "title": "Claude Duet结束预览，150多国开放",
+      "text": "Claude Duet 是 Anthropic 10 月推出的主动型工作智能体（AI 助手不等你开口，会盯着你连上的邮箱、日历等工具，主动接活），之前只能排队试用。12 月 10 日官方宣布它结束研究预览：Pro、Max、Ultra 和 Team 订阅用户不用再排队，iOS、Android、Mac 和网页都能用，覆盖 150 多个国家；欧洲经济区、英国和瑞士暂时不行，官方说正在争取。企业客户可以找销售申请私测。不另收费，但和 Claude、Claude Code 共用额度，做财务模型这类复杂任务会用得更多。官方口径的改进：处理邮件、日历、文档时来问你的次数少了大约三分之一；可以给它定规矩，比如「在某个 Slack 频道发言不用问我」；能看它的浏览器操作、随时接手。付款、删除这类高风险操作会先问你，但官方也说不是每次都问，比如你自己预约好的任务。免费版不在名单里。",
+      "chip": "Claude 更新日志与官方文章已核读",
+      "date": "2026-12-10",
+      "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+      "status": "已上线",
+      "tags": [
+        "Anthropic",
+        "智能体"
+      ]
+    },
+    {
+      "id": "item-03",
+      "emoji": "🧑‍💼",
+      "title": "Gemini智能体推向全球企业，Minis预览",
+      "text": "Google 12 月 9 日宣布，Gemini 智能体开始在全球分阶段推给企业，网页和手机都能用，桌面应用稍后推出。你给它定目标，它在云端一直干，可以预约周期任务、合上电脑回头收结果；在 Workspace 里能整理 Gmail 收件箱、起草回复、把邮件整理进表格、约会议，发出去之前会停下来等你确认。新自助开通的 Business Standard 和 Plus 客户先在 Workspace 里用上，Business Starter 先只有独立的 Gemini 智能体，其他已有客户「未来几周」陆续开通；Enterprise Starter、教育版和个人 Google One 账号这一轮都没有。同时开始预览 Minis（AI 同事）：团队 Mini 有自己的公司邮箱、云端硬盘和日历，默认看不到任何人的私人邮件和文件，要一项项授权；企业版默认关闭。管理员现在就能给它接上 Anthropic 的 Claude 模型，OpenAI 模型下周进入预览。Google 说个人版「很快」推出，没给日期。",
+      "chip": "Google 官方博客与 Workspace、Cloud 博客已核读",
+      "date": "2026-12-09",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "status": "部分开放",
+      "tags": [
+        "Google",
+        "智能体",
+        "办公"
+      ]
+    },
+    {
+      "id": "item-04",
+      "emoji": "🎙️",
+      "title": "Google新转写模型：一次转8小时录音",
+      "text": "Google 12 月 10 日发布两个语音转文字模型的模型卡。Gemini Transcribe 1 管录好的音频：单个文件最长 8 小时，支持 93 种语言，给出逐词时间戳，还能分出最多 8 个说话人（这个功能只限 15 分钟以内的录音）。Gemini Transcribe Live 1 管实时转写：支持 88 种语言，也能处理 8kHz 的电话录音。前者在 Google AI Studio、Gemini API、企业版 Gemini 和 YouTube 上提供，后者还进了 Gemini App、Antigravity 和 Chrome。模型卡自己也提醒：方言、低资源语言和嘈杂环境下准确率会打折扣，也可能凭空编出内容。媒体和第三方页面称新模型比上一代便宜，但本站没在 Google 官方定价页核到价格，请以 Gemini API 定价页为准。",
+      "chip": "Google DeepMind 模型卡已核读，价格未核到",
+      "date": "2026-12-10",
+      "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+      "status": "已上线",
+      "tags": [
+        "Google",
+        "语音"
+      ]
+    },
+    {
+      "id": "item-05",
+      "emoji": "🎨",
+      "title": "Midjourney V9成默认，新增思考模式",
+      "text": "Midjourney 的官方文档写明：V9 在 12 月 9 日成为默认版本。最大的新东西叫 Thinking（思考）模式，官方说法是让生成过程「多动点脑子」，在提示词后加 --thinking，或者在图像菜单里打开开关就行。费用按 GPU 时间算（Midjourney 用 GPU 分钟数扣套餐额度）：文档写 V9 出一张高清图算 2 分钟 GPU 时间，放大到 4K 算 2.5 分钟。媒体报道还提到边打字边出预览图、价格上调，这些官方文档里没写，本站没核到，先不算数。",
+      "chip": "Midjourney 官方文档已核读",
+      "date": "2026-12-09",
+      "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+      "status": "已上线",
+      "tags": [
+        "Midjourney",
+        "图片"
+      ]
+    },
+    {
+      "id": "item-06",
+      "emoji": "⏳",
+      "title": "Claude API能「边等工具边干活」了",
+      "text": "给开发者：Anthropic 12 月 9 日在 Messages API 上线异步工具。以前 Claude 调用一个慢吞吞的工具（比如跑几分钟的测试、查一个大数据库），整段对话只能干等；现在你的程序可以先回一个状态为「running」（运行中）的工具结果，Claude 接着做别的，等结果出来再补发给它。还要在 tools 里声明一个新的「等待」工具，Claude 手头没事可做时会调用它。哪些模型支持，要用 Models API 查模型的 async_tools 能力。同一天，托管智能体服务 Claude Managed Agents 也加上了异步工具（测试版），还给自定义工具加了「自动执行」和「每次都先问」两种权限策略（测试版）。",
+      "chip": "Claude 平台更新说明已核读",
+      "date": "2026-12-09",
+      "url": "https://platform.claude.com/docs/release-notes/overview",
+      "status": "已上线",
+      "tags": [
+        "Anthropic",
+        "开发者"
+      ]
+    },
+    {
+      "id": "item-07",
+      "emoji": "🧩",
+      "title": "阿里Qwen-SVG：一份代码同时画画、动画和发声",
+      "text": "阿里通义千问团队 12 月 10 日在 GitHub 发布 Qwen-SVG 技术报告：让一个模型把图片、视频、文字和声音都写成同一份 SVG 代码（网页常用的矢量图格式，本质是一段文本）。画面用路径和渐变画出来，动画用关键帧控制，书法用笔画路径写，声音则存成一串数字系数，再由一段 JavaScript 程序还原成波形。好处是生成结果能直接读、直接改：挪一个控制点，线条就变；改一个系数，声音就变。团队自己也承认，SVG 表达能力有限，还远不能还原真实世界的复杂度，只是「初步探索」。目前仓库里只有说明和技术报告，没有模型权重、代码、API 和许可文件，普通人还用不上。",
+      "chip": "Qwen 官方 GitHub 仓库已核读",
+      "date": "2026-12-10",
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "status": "研究",
+      "tags": [
+        "国内厂商",
+        "阿里",
+        "研究"
+      ]
+    }
+  ],
+  "try": {
+    "title": "让AI做个小网页工具，顺手分享给同事",
+    "intro": "今天头条的 Explore，本质是把大家做的小工具摆到一起。你也可以先做一个：把工作里反复手算、反复解释的事，交给 AI 做成一个打开就能用的小网页，比如会议成本计算器、报销填写指引、值班排班表。",
+    "prompt": "请帮我做一个能在浏览器里直接打开的小网页工具。\n用途：【比如：算一场会议花了公司多少钱】\n使用的人：【比如：部门同事，大多不懂技术】\n需要输入：【比如：参会人数、平均时薪、会议时长】\n需要输出：【比如：总成本，并换算成「相当于几杯咖啡」】\n要求：\n1. 界面简洁，手机上也能用，按钮和说明都用中文；\n2. 输入不合理时（比如人数填了负数）给出友好提示；\n3. 不要收集或上传任何数据，所有计算都在页面里完成；\n4. 页面底部写一行「使用说明」和「数据仅供参考」；\n5. 做完后告诉我怎么测试，列出 3 个可以用来验证结果的例子。",
+    "tip": "分享前自己先用几组数字验算一遍，再请一位同事试用。工具里别写进客户名单、内部价格这类敏感信息；涉及钱、合同和人事规定的结论，还是要以财务、法务或人事的正式说法为准。",
+    "cat": "工作"
+  },
+  "tools": [
+    {
+      "name": "Synthesia AI 视频检测",
+      "desc": "做 AI 数字人视频的 Synthesia 放出的免费检测页：上传一个 MP4、MOV 或 WebM 视频，它会查里面有没有 C2PA 内容凭证（一种记录「这东西是谁、用什么做的」的数字标签）和 Synthesia 自家的隐形水印，告诉你这段视频是不是用 Synthesia 做的。要说清楚的是：它只认 Synthesia 自己的标记，官方明说它不能检测其他 AI 工具做的视频；查不到标记也不代表视频不是 AI 做的，剪辑或上传到社交平台都可能把凭证弄丢。隐形水印从 12 月 1 日才开始加，更早的视频可能查不到。官方说上传的视频只用来做这次检测，处理完就删除。",
+      "tag": "免费，不用注册；网页版，浏览器打开就能用，只能上传本地文件；只能识别 Synthesia 做的视频；国内能否直接用官网没写",
+      "url": "https://www.synthesia.io/features/ai-video-detector",
+      "cat": "隐私安全"
+    }
+  ],
+  "repo": {
+    "name": "MiniMax-AI/minimax-code",
+    "kind": "工具",
+    "url": "https://github.com/MiniMax-AI/minimax-code",
+    "desc": "MiniMax 开源的终端编程智能体 MiniMax Code（命令叫 mcode），12 月 10 日仓库补上了技术报告。它能在终端里读代码、改文件、跑命令，有计划模式、/review 查改动、按 token 预算跑多轮任务，支持 MCP、插件和钩子，也能用 TypeScript、Python 的 SDK 嵌进自己的程序或 CI 流程。模型可以用 MiniMax 账号的 Token Plan，也可以自带 OpenAI、Anthropic、Google Gemini 协议的 API 密钥。技术报告里，团队用同一个 MiniMax M4 模型在 230 个任务上对比了 8 种编程工具，称 MiniMax Code 质量和 Claude Code 相当、少用 57% 的 token（官方口径，未实测）。附中文 README。",
+    "who": "习惯在终端写代码、想找一个能自由换模型的开源编程智能体的开发者；已经在用 MiniMax 模型，想把编程智能体接进 CI 或自己产品里的团队。",
+    "how": "curl -fsSL https://filecdn.minimax.chat/public/install.sh | bash\nmcode --version\nmcode --help\nmcode login",
+    "license": "MIT（第一方代码；第三方依赖和文件级许可以各自声明为准）",
+    "updated": "2026-12-10",
+    "maintainer": "MiniMax（官方 GitHub 组织 MiniMax-AI）",
+    "safety": "这是编程智能体，会在你的电脑上执行命令、读写文件、联网，后台命令最长能跑 24 小时。权限分「询问」「自动」「完全放开」三档（ask、auto、full），建议先用询问模式；可选开启系统级沙箱。仓库 SECURITY.md 说明这是「源码预览版」，没有承诺安全响应时限，还特别提醒：权限设置和沙箱不能代替你自己审查来路不明的插件、MCP 服务器和命令。API 密钥会以明文写在本机数据目录的 config.yaml 里，注意别提交到代码仓库。用 Token Plan 需要账号有余额，自带密钥会产生对应平台的费用。Windows 用 PowerShell 安装命令，海外账号登录用 mcode login --region global。安装脚本是 curl 下载后直接执行的，介意的话先下载下来看一遍。"
+  },
+  "paper": {
+    "title": "AI看视频能读出你的心跳吗？基本不能",
+    "text": "现在有人用视觉语言模型（能同时看图和读字的 AI）看视频判断人的状态，比如司机是不是犯困。这篇论文做了一套 1 万多道题的测试，看 31 个模型能不能从人脸和上半身视频里读出心率、呼吸、血氧，以及专注、困倦、刚运动过这些状态。据作者，模型认表情、看眼睛睁闭还行，但对心率这类生理信号基本是在蒙：最好的心率误差每分钟 15 次，只比永远猜同一个数（误差 16.2 次）好一点点，有个模型 86% 的时候都回答 72 次。有意思的是，脉搏信息其实就藏在画面里，一个不用训练的传统方法就能读出来，是在模型处理图像的环节里丢掉了；作者加了两个小改动的模型，把误差降到每分钟 4.9 次。所以，号称「看脸测心率」的 AI 应用，先别太当真。",
+    "name": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
+    "url": "https://huggingface.co/papers/2612.13820",
+    "date": "2026-12-10"
+  },
+  "word": {
+    "term": "异步",
+    "short": "不干等结果，先去做别的，结果来了再接着处理",
+    "plain": "同步像在银行窗口排队：业务没办完，你只能站在那儿等。异步像餐厅取号：点完单拿个号去逛街，饭好了叫号再回来。程序里也一样，遇到慢操作（下载大文件、跑长时间计算）时，异步的写法不让整个程序卡住，而是先处理别的事，结果到了再接上。",
+    "example": "今天快讯里的 Claude API 异步工具：工具要跑好几分钟时，程序先告诉 Claude「还在跑」，Claude 就接着干别的，比如先写报告的其他部分，等结果回来再补上，不用整段对话卡着干等。"
+  },
+  "board": {
+    "title": "AI智能排行榜 · 前6名",
+    "note": "第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费（页面标为每任务成本，单位美元），越低越省钱。今天前 6 名和每题成本与上期完全一致，第 7 到 10 名是 Claude Sonnet 5.5（55 分）、Gemini 4 Hydrogen（54 分）、GPT-6.1 Terra 和 Gemini 4 Argon（都是 51 分）。国内方面，MiniMax M4 和月之暗面 Kimi K3.1 Pro 仍以 47 分并列第一，其后是阿里 Qwen4 Max（43 分）、智谱 GLM-5.4 Max（42 分）、阶跃 Step 5（40 分）、腾讯 Hy4（35 分）。12月11日查看（页面数据为 12 月 10 日缓存）。",
+    "rows": [
+      [
+        "Claude Fable 5.2（Max）",
+        "65",
+        "$26.54"
+      ],
+      [
+        "GPT-6.2 Astra（Max）",
+        "62",
+        "$4.00"
+      ],
+      [
+        "Gemini 4 Neon（Xhigh）",
+        "62",
+        "$6.44"
+      ],
+      [
+        "Gemini 4 Carbon（High）",
+        "60",
+        "$7.76"
+      ],
+      [
+        "Claude Opus 5.5（Max）",
+        "59",
+        "$10.04"
+      ],
+      [
+        "GPT-6.2 Sol（Max）",
+        "57",
+        "$1.01"
+      ]
+    ],
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+  }
+}

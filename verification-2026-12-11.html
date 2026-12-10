@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第25期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第25期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-11.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第25期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-11.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第25期核验记录
+核验日期：2026-12-11，Asia/Taipei。本期1条头条＋6条快讯，覆盖12月9日至10日（美国时间）的原始材料，以12月10日为主。今日趣闻没有找到够轻松又能回到原始出处核对的小新闻，省略；工具只写 1 个，不凑数。
+本次运行无人值守，网页由抓取子任务读取，链接均先取自网页搜索结果或已读页面中的链接；被拒的链接没有重试、没有绕路（见「未采用的线索」）。GitHub 仓库用 git clone --depth 1 读取。定时任务里没有 add_repo 工具，仓库是工作目录里已有的克隆（main，已与 origin/main 同步），推送权限沿用现有配置。
+## 头条依据
+各家日报最新一期的头条：
+- The Neuron：12-10「Everything That Happened in AI Today」头条为马自达用 OpenAI 模型做汽车设计仿真（企业案例，结果为仿真数据，未采用）；Top Treats to Try 收录 Gemini Minis、Claude Explore、RaDaR、MIT ICEBERG 2.0、Synthesia 视频检测、Shutterstock 数据平台、Reflection Robotics RM-1、recall-eval 等
+- The Rundown AI：12-10 最新新闻头条为 Google 扩大 Gemini 工作智能体并预览团队 Minis（本期放进快讯）；同期通讯条目有 OpenAI 用水量、Nano Banana 3（第23期已写）等
+- TLDR AI：12-10「Claude Explore, Midjourney v9, Gemini agents」，头条为 Anthropic 推出 Explore（本期头条）；另收录 Midjourney V9、矮行星候选（第24期已写）、Ideogram 4.6 Dev、recall-eval、MiniMax Code、Tinker Serving、FLUX 3.1 Video、Gemini 智能体扩展等
+- Superhuman AI：12-10「Anthropic launches its own take on an App Store」，即 Explore（本期头条）
+- Ben's Bites：搜索只找到 7 月的旧期，首页为脚本渲染读不到列表，最新一期头条未能确认
+- The Deep View：首页文章无日期，首位为 Google AI 眼镜评论；列表中有「Google bets AI agents belong on the org chart」（Gemini 智能体与 Minis）
+结论：TLDR AI 和 Superhuman AI 两家都以 Claude Explore 为头条，按规则作本站头条。The Rundown 头条（Gemini 智能体与 Minis）符合范围，放进快讯；The Neuron 头条为企业仿真案例，不是新产品或可用功能，未采用。
+## 01 Claude Explore 测试版（头条）
+出处：Claude 更新日志 https://claude.com/changelog/explore-is-now-in-beta （条目页抓取被拒，未重试；更新日志首页 https://claude.com/changelog 列出 Dec 9, 2026「Explore is now in beta」：「Find and build on artifacts your coworkers share with the new Explore page, now in beta on web and desktop.」）；帮助中心 https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them ；管理指南 https://support.claude.com/en/articles/16994751 ；分享说明 https://support.claude.com/en/articles/9547008-share-artifacts 。均取自搜索结果。
+线索来源：TLDR AI 12-10 头条；Superhuman AI 12-10 头条；The Neuron 12-10 Treats to Try。TechCrunch、9to5Mac 报道抓取被拒，未用。
+状态「测试中」依据：官方标 beta。
+原文核对要点：「Explore (beta) is a page of artifacts people made with Claude that you can open, use, and make your own」；「It's on the web and Claude Desktop, and some regions get only part of it, or none」；「Anyone can browse the public collection on the web, signed in or out」；「On Team and Enterprise plans, users can also find artifacts shared within their organization if Explore is turned on」；管理指南「on by default on Team plans and off by default on Enterprise plans」；分享档位 Team/Enterprise 为 Only people invited / Anyone at [org] / Anyone with the link，Pro/Max/Ultra 为 Only you / Anyone with the link；「Artifacts shared with your organization stay shared after their creator leaves」，Team 上留在 Explore，Enterprise 视「Show on Explore」等条件；「You can't change sharing settings in Claude for iOS or Claude for Android」。
+边界：用户名一事只见于媒体报道，官方文档未写，正文注明未核到；受限地区清单官方未列；是否另收费官方未提，正文写「官方页面没提」。
+## 02 Claude Duet 结束研究预览（快讯）
+出处：Claude 更新日志 https://claude.com/changelog/claude-duet-out-of-research-preview （Dec 10, 2026）；官方文章 https://claude.com/resources/articles/claude-duet-waitlist-lifted （Dec 10）。媒体：The Decoder、Techmeme 标题，仅作线索。
+线索来源：rclabs 12-10 汇总；WebSearch。
+状态「已上线」依据：「with no waitlist」，付费套餐直接可用；地区限制写在正文。
+原文核对要点：「available on iOS, Android, Mac, and the web」给「all Pro, Max, Ultra, and Team subscribers」「with no waitlist」；欧洲经济区、英国、瑞士暂不支持；「now out of research preview and available in more than 150 countries」；企业客户经客户团队或销售申请私测；与 Claude、Claude Code 共用额度，复杂任务消耗更多，不另收费；邮件、日历、文档任务的确认次数减少约三分之一；可设置常设规则；可与 Claude Code 协同；可观看并接管浏览器；付款、删除等高风险操作会先问，但预约任务等情况不一定每次都问；默认 Claude Opus 5.5。
+边界：150 多国的完整名单未核；免费版不在官方列出的套餐里，正文写「不在名单里」。10 月预览上线为背景，本站往期未写过 Duet。
+## 03 Gemini 智能体推向全球企业、Minis 预览（快讯）
+出处：Google 博客 https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/ （Sundar Pichai，Dec 09, 2026）；Workspace 博客 https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace （December 9, 2026）；Google Cloud 博客 https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent （Thomas Kurian，December 9, 2026）。首次抓取被拒，改搜索后从结果链接读到。
+线索来源：The Rundown 12-10 头条；TLDR AI 12-10 快链；The Neuron Treats to Try。
+状态「部分开放」依据：「phased global rollout」，按版本分批，已有客户「over the coming weeks」，Minis 为 preview。
+原文核对要点：「Starting December 9, the Gemini agent begins a phased global rollout across web and mobile, with a native desktop app coming soon」；「objectives, not step-by-step instructions」；可预约周期任务、合上电脑回头收结果；Workspace 中整理 AI Inbox、起草回复、邮件进 Sheets、约会议且「pause for your approval before sending」；新自助 Business Standard/Plus 先在 Workspace 内可用，Business Starter 先只有独立智能体；Enterprise Starter、Workspace for Education、个人 Google One 不在首轮；Minis「in preview」；团队 Mini「zero default access to private emails, chats, or files」，有 name@agents.yourcompany.com 地址、Drive、Calendar；企业版默认关闭；「Your administrators can opt in to Anthropic Claude Opus 5.5 and Claude Sonnet 5.5 on Google Cloud today」；「OpenAI models rolling out inside the Gemini agent in preview next week」；面向个人「soon」。
+边界：两篇官方博客对 Minis 推出节奏（「coming weeks」与「next 10 days」）和底层 Gemini 型号说法不一，正文不写具体型号和天数；价格官方未给出美元数；「下周」按原文写，没有换算成具体日期。
+## 04 Gemini Transcribe 1（快讯）
+出处：Google DeepMind 模型卡 https://deepmind.google/models/model-cards/gemini-transcribe-1/ （published 10 December 2026，抓取为 12-10 19:12 UTC 缓存；链接取自搜索结果）。
+线索来源：rclabs 12-10（The Decoder 标题）；AIHOT 模型发布动态 12/11 条目。
+状态「已上线」依据：模型卡列出 Google AI Studio、Gemini API、Gemini for business、YouTube 等已提供的渠道。
+原文核对要点：Transcribe 1 支持 93 种语言、单文件最长 8 小时、逐词时间戳、最多 8 人说话人分离（仅限 15 分钟以内录音）；Transcribe Live 1 支持 88 种语言、实时流式、可处理 8kHz 电话音频；Live 1 另见于 Gemini App、Antigravity、Chrome；「transcription accuracy may vary across low-resource dialects or noisy acoustic environments」，并提示可能产生幻觉。
+边界：Google 博客、Gemini API 更新日志和模型页抓取均被拒；能读到的定价页是旧缓存，没有这两行。第三方页面称每百万音频输入 token 1.25 美元、比上一代便宜约 37%，未在官方核到，正文不写具体价格；错误率数字只见于第三方，不写。
+## 05 Midjourney V9（快讯）
+出处：Midjourney 官方文档 https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version （12-10 缓存；链接取自搜索结果）。
+线索来源：TLDR AI 12-10；AIHOT 12/10 条目。
+状态「已上线」依据：「V9 released as the default version on December 9, 2026」。
+原文核对要点：「The current default Midjourney version is V9」；「V9 introduces Thinking, a mode that puts more intelligence into how your images are created」，用 --thinking 或图像菜单开关；HD 图「2 min GPU cost」，4K 放大「2.5 min GPU cost」。
+边界：Midjourney 的 X 帖子抓取被拒；「边打字边出预览」、价格上调只见于媒体，正文写明未核到。
+## 06 Claude API 异步工具（快讯）
+出处：Claude 平台更新说明 https://platform.claude.com/docs/release-notes/overview （/en/ 版本抓取被拒，此地址可读）；更新日志标题「Async tools let Claude keep working while tools run」（条目页被拒，见首页列表）。
+线索来源：iha cloud 12-10 汇总。
+状态「已上线」依据：Messages API 写「We've launched async tools」，未标 beta；Managed Agents 部分标 beta，正文写明。
+原文核对要点：「answer a slow tool call right away with a tool_result block whose status is "running"」；「Declare the new wait tool in tools, and Claude calls it when it has nothing else to do or say until a result arrives」；支持情况查模型的 capabilities.async_tools.supported；Managed Agents「launched async tools in beta」，session 中 async_tools 设为 enabled；自定义工具权限策略 auto / always_ask「in beta」。
+边界：支持的模型名单未读到，正文只写「用 Models API 查」。
+## 07 阿里 Qwen-SVG（快讯）
+出处：GitHub https://github.com/QwenLM/Qwen-SVG （git clone；最近提交 2026-12-10 18:01 +0800「Update README.md」）。官方博客 qwen.ai 只返回元数据。
+线索来源：AIHOT 模型发布动态 12/10 18:05 条目。
+状态「研究」依据：仓库只有 README（中英文）和技术报告 PDF，没有权重、代码、API、LICENSE。
+原文核对要点：README 写一个模型把视觉、语言和音频都写成代码；图片用 path 与渐变，视频用 animateTransform 或 CSS 关键帧，书法用字形路径，音频用加窗余弦系数并由 JavaScript 解码器还原；「Adjusting a control point changes a shape in space, while adjusting a coefficient changes an oscillation over time」；「cannot yet capture the full complexity of the real world; it is an initial exploration」。
+边界：README 示例用了知名动画角色，本站不引用其图片；发布日期按仓库提交和 AIHOT 记录写 12-10。
+## 今日趣闻
+省略。看过：Hyperhands F1 机械手（展会展示，只有行业媒体）、马自达汽车设计仿真（企业案例），都不够轻松或无法回到原始出处核对。
+## 今天可以试试
+本站自拟「让AI做个小网页工具，顺手分享给同事」，呼应头条 Explore；cat 选「工作」。提示词要求不收集、不上传数据，tip 提醒验算、不放敏感信息，涉及钱、合同和人事规定以专业部门为准。检查脚本确认与提示词库无重复。
+## 好用工具
+1. Synthesia AI 视频检测：依据官方页 https://www.synthesia.io/features/ai-video-detector （12-10 12:06 UTC 缓存；链接取自搜索结果；The Neuron 给的博客文章链接抓取被拒）：「Upload a video to check for C2PA Content Credentials and invisible watermarks that identify it as created with Synthesia」；「This tool only checks for Synthesia identifiers. It is not intended to detect videos made with other AI tools」；「Free to use, no account required」；MP4、MOV、WebM 本地上传；「editing and sharing can remove C2PA Content Credentials」；隐形水印 2026-12-01 起加入；「Your video is used only to perform this check and deleted once processing is complete」。页面没有准确率数字、没写地区限制，tag 写「国内能否直接用官网没写」。
+没凑第二个工具：RaDaR（论文模型，需自行部署）、Shutterstock 数据平台（面向企业采购）、Zenarate、MemoryWorks、Merrai 等（未找到可读的官方页面或面向企业）。
+## GitHub 精选：MiniMax-AI/minimax-code
+git clone --depth 1 读取 README.md、LICENSE（MIT，Copyright (c) 2026 MiniMax Code）、LICENSE-STATUS.md、SECURITY.md；最近提交 2026-12-10 18:05 +0800「docs(readme): add arXiv:2612.13801 badge, links, and BibTeX citation (#674)」。维护者：MiniMax 官方 GitHub 组织。线索：TLDR AI 12-10。
+README 要点：「MiniMax Code (mcode, v0.8.5) pairs an interactive terminal coding agent with an in-process agentic runtime」；Token Plan 或 OpenAI、Anthropic、Gemini 协议自带密钥；计划模式、/review、/goal、MCP、插件、钩子、OS 沙箱；TypeScript 与 Python SDK；技术报告摘要「matching Claude Code's frontier quality using 57% fewer tokens」（230 个任务、同一 M4 模型，官方口径）；安装命令与 mcode login 照抄 README；海外账号 mcode login --region global；权限模式 ask、auto、full。SECURITY.md：「This project is a source preview」，无响应时限承诺；「Permissions and sandboxing do not replace review of untrusted plugins, MCP servers, and shell commands」；数据目录 config.yaml 保存 API 密钥。
+为什么入选：官方组织、MIT、用途与安装写清、附中文 README、当天更新；未写停止维护或仅限企业版。MiniMax Code 产品第19期（12-05）新闻里提过，GitHub 精选和 repos.html 未收录过。safety 写明「源码预览版」和执行命令、读写文件的风险。
+看过没选：QwenLM/Qwen-SVG（只有说明和报告，放进快讯）；SkyworkAI/SkyAudio-V1（模型只走托管 API，仓库只开放评测集，无根目录 LICENSE）；FacePhys/PsyPhys-Bench（用作今日论文）。
+## 今日论文：PsyPhys-Bench
+与前几期相同，git clone 公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers（最近提交 2026-12-10 13:24 UTC），读 data/daily/2026-12-10.json（48 篇，stars 为关联代码仓库星标，没有点赞数）。前几名：TWMI-Bench 36、Kairos3.2 32、Hy-Embodied-Apexio-1.0 26、OpticsLab 19（摘要只有链接）、PsyPhys-Bench 17。选普通人最好理解的 PsyPhys-Bench（https://huggingface.co/papers/2612.13820 ）。
+核对数字（作者摘要）：10,110 道题、21 个公开数据集；31 个视觉语言模型、45 组运行；「physiological estimates do not follow the sensors (best r = 0.17)」；最好心率误差 15.0 bpm，常数预测 16.2；「Qwen3.5-397B answers 72 bpm for 86% of heart-rate clips」；免训练 rPPG 方法 r = 0.85；视觉编码器后信息丢失；PsyPhys-VLM 4.9 bpm。
+边界：结果为作者自测，正文写「据作者」；页面没写机构，正文不写机构；正文没点名具体模型。
+## AI小词典：异步
+glossary.html 与往期词条无「异步」。例子对应快讯 06 的 Claude API 异步工具，按更新说明原文转述。
+## 模型榜单
+https://artificialanalysis.ai/en/leaderboards/models （链接取自搜索结果；抓取结果为 2026-12-10 15:33 UTC 缓存，12-11 查看）：Claude Fable 5.2 Max 65／$26.54；GPT-6.2 Astra Max 62／$4.00；Gemini 4 Neon Xhigh 62／$6.44；Gemini 4 Carbon High 60／$7.76；Claude Opus 5.5 Max 59／$10.04；GPT-6.2 Sol Max 57／$1.01。前 6 名与上期一致。第 7–10：Claude Sonnet 5.5 Max 55、Gemini 4 Hydrogen Xhigh 54、GPT-6.1 Terra Max 51、Gemini 4 Argon High 51。国内：MiniMax-M4 Max 47、Kimi K3.1 Pro 47、Qwen4 Max 43、GLM-5.4 Max 42、Step 5 40、Tencent Hy4 35、Ling 3.2 Flash 33。
+## 价格表
+本期没有改 data/prices.json：Gemini Transcribe 1 的价格只见于第三方转引，Google 官方定价页未核到；其他快讯没有主流模型 API 调价。Gemini 4 Hydrogen 一行的 src 仍指向本站，本次未找到可读的官方定价来源，暂不改。
+## 未采用的线索
+马自达与 OpenAI 汽车设计（The Neuron 头条）：企业合作案例，结果为仿真，不是新产品，不写。
+FLUX 3.1 Video：文档和定价页可读，但发布日期（博客被拒）未核到，暂不写。
+Black Forest Labs FLUNG 8B：论文 12-03、权重约 12-04 发布，不是前一天的新闻，许可原文未核到，不写。
+Thinking Machines Tinker Serving：服务测试 10 月已开始，本次「公开测试」原文被拒，不写。
+GitHub Copilot 可编程工具调用：官方更新日志被拒，只有镜像和第三方摘要，不写。
+腾讯 Hy3D PolyGen 3.0：只读到官方 X 帖的搜索摘要，原始页面打不开，不写。昆仑 SkyAudio-V1：模型只走托管 API，媒体所称「开源」不准确，影响面小，不写。Ideogram 4.6 Dev、Meta Edits 付费版、Zyphra ZAYA1.5、Grafana 开放权重模型：未读到官方原文或影响面小，不写。
+Exa、Astrocade、World Mechanics、Punctua、ZaiNar、Runlayer 融资，DeepSeek 上市传闻，Black Forest Labs 收购 Mimic：融资、上市、并购，不在范围。
+英国法院模型权重判决、美国开放权重相关法案、Google 工程师辞职、Nvidia 国会作证：政策、诉讼、人事，不在范围。
+ChatGPT 暴力风险干预、矮行星候选、Nano Banana 3：往期已写。
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-11.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>
