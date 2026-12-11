@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第26期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第26期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-12.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第26期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-12.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第26期核验记录
+核验日期：2026-12-12，Asia/Taipei。本期1条头条＋3条快讯，覆盖12月9日至11日（美国时间）的原始材料，头条为12月11日。能回到发布方原文核对的新条目不多，快讯只写 3 条、工具只写 1 个，不凑数；今日趣闻没有找到够轻松又能核对原始出处的小新闻，省略。
+本次运行无人值守，网页由抓取子任务读取，链接均先取自网页搜索结果或已读页面中的链接；被拒（PROVENANCE_REQUIRED）的链接没有重试、没有绕路（见「未采用的线索」）。GitHub 仓库用 git clone --depth 1 读取。定时任务里没有 add_repo 工具，仓库是工作目录里已有的克隆（main，已与 origin/main 同步），推送权限沿用现有配置。
+## 头条依据
+各家日报最新一期的头条：
+- The Neuron：12-11「Everything That Happened in AI Today」头条为 Midjourney V9（第25期已写）；Top Treats to Try 收录 Gemini 话题插件、FLUX 3.1 Video、SynthID Detector 更新、Gemini 转写模型、Meta Edits 付费版、小米 AI 眼镜 Pro、Google AI Ultra 第三方编程智能体试点、Muse 商务集成、Flora Ivy、Tether TranscribePsy2 等
+- The Rundown AI：首页最新新闻头条为 12-10「Google expands Gemini work agent and previews Minis for teams」（第25期已写）；通讯列表无日期，首位为「OpenAI tries to settle the AI water debate」（用水估算，不在范围）
+- TLDR AI：12-11 一期未能读到（搜索只返回往年同日期），头条未能确认
+- Superhuman AI：首页「What's next」最新为 12-11「Anthropic's proactive agent gets a broader rollout」（即 Claude Duet，第25期已写）
+- Ben's Bites：搜索未找到 12 月新一期，头条未能确认
+- The Deep View：本次未读到带日期的最新一期，头条未能确认
+结论：能读到的几家头条都是往期已写过的（Midjourney V9、Gemini 智能体、Claude Duet），没有两家以上共同、且本站未写过的头条。GPT-6.3 Astra 于美国时间 12-11 上午发布，晚于这些日报出刊；按「对普通用户和开发者影响最大」选为本期头条（VentureBeat、MacRumors、Quartz、Fortune、CNBC 等当天均有报道，仅作线索）。
+## 01 GPT-6.3 Astra（头条）
+出处：OpenAI 公告 https://openai.com/index/introducing-gpt-6-3-astra/ （12-11 19:02 UTC 缓存；页面正文未显示日期，开发者社区同文公告时间戳 2026-12-11T20:30Z）；API 模型页 https://developers.openai.com/api/docs/models/gpt-6.3-astra （12-11 20:12 UTC 缓存）；开发者社区公告 https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732 。均取自搜索结果。
+线索来源：WebSearch；Quartz、StockAnalysis、VentureBeat、MacRumors 报道。
+状态「已上线」依据：「rolling out starting today in ChatGPT and Codex for all Plus, Pro, Business, Edu, and Enterprise users」，API 已提供 gpt-6.3-astra。
+原文核对要点：API 价格「unchanged from GPT-6.2 Astra ($8 for input, $0.40 for cached input, and $40 for output)」；「We're increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users」；「increasing the speeds at which we serve both standard and fast modes by 25%」；「Astra can perceive motion and sound directly」，ChatGPT 和 Codex 里可直接拖入视频或录音，开发者经 Responses API 与 Agents API 使用；持久模式「in Codex and the Responses API」，「can work independently for hours, sometimes for more than a day」；跑分表 Terminal-Bench 4.1 67.3%（Opus 5.5 65.8、Fable 5.2 65.8、Gemini 4 Neon 61.2），每任务 $4.40 对 Fable $49.98；AA Intelligence Index v5.0.2 自报 64.0，Fable 64.8；准备度「Critical for cybersecurity and High for both biological and chemical capabilities and AI self-improvement」；「more likely to continue past warnings or take actions beyond what the user had asked it to do. These regressions were primarily in lower-severity behaviors」；「our safeguards may still block legitimate work more often than we intend」；音视频上传会审查转写稿和抽取的画面。模型页：输入超过 272,000 token 时整次请求按长上下文价（$16／$0.80／$60）计费（该段由抓取工具摘要转述）。
+边界：免费版、地区限制公告没写，正文写「公告没提免费版」；持久模式时长上限、开启方式和收费细则没写清，正文照写；跑分均为官方口径，标「未实测」；系统卡 deploymentsafety.openai.com 抓取被拒，未用；6.2 Astra 是否下线公告未写，正文不提。
+## 02 Google AI Ultra 第三方编程智能体试点（快讯）
+出处：Google 博客 https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/ （Dec 09, 2026；取自搜索结果）。AlphaSignal 报道仅用于核对名单。
+线索来源：The Neuron 12-11 Treats to Try；ai.info 12-11。9to5Google 报道抓取被拒，未用。
+状态「测试中」依据：官方称 30 天「pilot」，到 2027-01-09，之后是否延续未承诺。
+原文核对要点：七款智能体 Amp、fx（Vercel）、Hermes Agent、omp、OpenClaw、OpenCode、Pi；模型 Gemini 4 Neon、Carbon、Hydrogen、Gemini 3.5 Flash-Lite；对象为个人 Ultra 订阅和 Ultra 家庭方案管理者（个人 Google 账号）；家庭组成员、AI Pro/Plus、Workspace、教育版、Ultra for Business 不在试点内；单独月度额度，「no impact on existing usage limits in Google Antigravity, the Gemini app, or Google AI Studio」，额度数字未写；用完可接 Gemini API 密钥；「inference-only permissions」，无 Gmail、Drive 等权限；「at no additional charge from Google」；工作和商用代码建议用付费 API 密钥；地区为 Ultra 与 Gemini API 都支持的国家和地区。
+边界：额度大小未写；试点结束后安排未承诺；地区清单未逐一核对。
+## 03 Gemini Notebook 升级（快讯）
+出处：Google 博客 https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/ （2026-12-09，12-11 12:08 UTC 缓存；取自搜索结果）。
+线索来源：ai.info 12-11「Google upgrades Gemini Notebook with Gemini 4 and web-search controls」；WebSearch。
+状态「部分开放」依据：质量与速度升级「rolling out to Google AI subscribers now」，关闭网页搜索「available to everyone」，自动选模型「coming weeks」。
+原文核对要点：「led by our latest Gemini 4 reasoning models, which are now available to all Google AI subscribers」；「total hallucinations dropped by 93%」；「answers complete 13% faster」、「complex queries finish more than 33% faster」；引用频率提升 21%；「A new control now lets you fully disable web search in chat」；「Notebook only searches the web when you explicitly direct it to do so」；每个笔记本最多 600 份资料；Gemini Decisions 路由「up to 40% faster」首答，接下来几周对所有人推出。
+边界：数字均为 Google 内部测试，标「官方口径」「未实测」。
+## 04 Sakana AI AutoSim（快讯）
+出处：GitHub https://github.com/SakanaAI/AutoSim （git clone；LICENSE 为 Apache-2.0；最近提交 2026-12-11 09:07 +0900「docs(readme): add contact form link」）；README 链接论文 arXiv 2612.11280。发布日期按 AlphaSignal 12-09 报道与 ai.info「Sakana released AutoSim source Dec 9」写 12-09。
+线索来源：ai.info 12-11；AlphaSignal 12-09。
+状态「研究」依据：论文配套的研究代码；虽可从 npm 安装，按保守原则标「研究」。
+原文核对要点：「Give AutoSim trajectories of a physical system and a question about its dynamics. Your coding agent writes a simulation program」；「We call this programmatic regression」；「AutoSim achieved the lowest median error at the final prediction step on 9 of 20 physical datasets among the eight methods compared, counting ties」；支持 Claude Code、Codex CLI、Gemini CLI、OpenCode、Pi、Cursor CLI、Antigravity；需 macOS 或 Linux、Node.js 22.13+；「AutoSim invokes agents with approval prompts disabled」；Linux 上用 bubblewrap 隔离，macOS 防护较弱；每轮约 0.7–1.8M token。
+边界：pub.sakana.ai 博客未读；结果为作者自报，正文写「据论文」。因其调用智能体时关闭审批提示，没有作 GitHub 精选，只放快讯并写明风险。
+## 今日趣闻
+省略。看过：Two Blind Brothers 的 ChatGPT 用法（企业宣传）、OpenAI 与 CFDA 时尚项目（活动展示），都不够轻松或不是新产品、难以回到原始出处核对。
+## 今天可以试试
+本站自拟「把一段视频交给AI，整理成带时间点的步骤笔记」，呼应头条的视频理解能力；cat 选「学习」。tip 提醒核对时间点和数字、不上传他人隐私或机密，涉及医疗、法律、理财要问专业人士。检查脚本确认与提示词库无重复。
+## 好用工具
+1. Chrome 里的 Gemini 技能：依据 Chrome 开发者博客 https://developer.chrome.com/blog/skills-in-gemini-in-chrome （Published November 17, 2026）与帮助中心 https://support.google.com/chrome/answer/16988996 （12-07 缓存），均取自搜索结果。要点：「Starting with a gradual rollout in Chrome 157, Gemini in Chrome supports the open agent skills SKILL.md specification and importing agent skills」；参考文件支持 .html、.md、pdf、csv、txt 等；「Scripts and code files are not supported」；「Chrome supports up to 100 active skills at a time」；帮助中心「Gemini in Chrome can automatically apply your saved skills when they're relevant to your request」，可在 chrome://skills 关闭「Activate during relevant chats」；需要「an available language and region」和最新版 Chrome；托管或企业账号需管理员开启。价格未写，tag 写「官方页面没提收费」；国内能否使用官方没写。
+线索：ai.info 12-11「Google lets Gemini in Chrome use saved skills automatically」、PiunikaWeb 12-08。Google 官方「3 updates to skills」博客抓取被拒，故不写成当天新闻、只作工具推荐，不写具体推出日期。
+没凑第二个工具：Tether QVAC TranscribePsy（10 月发布，面向开发者）、Flora Ivy、Meta Edits 付费版、Instinct（只读到媒体报道）。
+## GitHub 精选：forcedotcom/sf-skills
+git clone --depth 1 读取 README.md、LICENSE.txt（Apache License 2.0，Copyright (c) 2026 Salesforce, Inc.）、SECURITY.md；最近提交 2026-12-11 09:25 UTC「chore(release): 1.75.0 [skip ci]」；skills 目录 275 个技能。维护者：Salesforce 官方 GitHub 组织 forcedotcom。线索：aitoolly 12-10 汇总「Salesforce launches sf-skills」。
+README 要点：「This repository provides Salesforce agent skills, plugins, and sample apps」，覆盖 Agentforce、Lightning、Flow、Apex、SOQL、LWC、权限集等；「optimized for Agentforce Vibes and can be used with any AI tool that supports skills」；独立技能安装命令「npx skills add forcedotcom/sf-skills」（how 照抄）；「Expect frequent changes… Skills and plugins may be renamed, restructured, or removed between releases」。SECURITY.md：使用者应让安全团队审查本库及依赖。
+为什么入选：官方组织、Apache-2.0、用途与安装写清、当天发布新版；未写停止维护或仅限企业版；不需要关闭安全设置。safety 写明会读写文件、运行命令、可能部署到所连组织，建议先用沙箱组织。
+看过没选：SakanaAI/AutoSim（调用智能体时关闭审批提示，放进快讯）；VectorSpaceLab/Search-Engine-Bench（用作今日论文，运行需 rootful Docker 和多家 API 密钥）；Hongyang-Du/code_as_pixels（个人研究仓库，用途偏学术）。
+## 今日论文：Search-Engine Bench
+与前几期相同，git clone 公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers（最近提交 2026-12-11 13:59 UTC），读 data/daily/2026-12-11.json（45 篇，stars 为关联代码仓库星标，没有点赞数）。前几名：3D Coding 综述 154、Code as Pixels 142、4K4World 107、MobileRUA 29、H2-DETR 22。选普通人最好理解的「Can Coding Agents Build Search Engines?」（https://huggingface.co/papers/2612.16984 ，16）。
+Hugging Face 论文页、arXiv 摘要页和项目网站抓取均被拒，未重试。改为 git clone 作者的 GitHub 仓库 VectorSpaceLab/Search-Engine-Bench（2026-12-11 12:19 +0800）和项目网站源码仓库 search-engine-bench/search-engine-bench.github.io（2026-12-11 17:58 +0800），读 README、docs/benchmark.md 和 leaderboard/index.html。
+核对数字：tasks 目录 47 个任务；验证器检查功能、检索质量、效率与是否违规（「Integrity: compliance with task rules, including restrictions on hidden evaluation data」）；排行榜「Evaluation snapshot 2026-11-26」，18 个设置，第一名 Claude Fable 5.2 (max) + Claude Code 平均任务得分 52.7%、成本 $1,154.29；DeepSeek V4.1 Flash 1017 (max) + Claude Code 27.6%、$16.61。
+边界：摘要原文未读到，正文只写仓库与排行榜能核对的内容，标「据作者公布的排行榜」；页面未写机构，正文不写机构（仓库署名 VectorSpaceLab，未写成机构）。
+## AI小词典：缓存输入
+glossary.html 与往期词条无「缓存输入」。例子用头条官方价格：输入 $8、缓存输入 $0.40（二十分之一）；「通常大约十分之一甚至更低」为经验说法，写「大约」。
+## 模型榜单
+https://artificialanalysis.ai/en/leaderboards/models （链接取自搜索结果；抓取结果为 2026-12-11 17:48 UTC 缓存，12-12 查看）：Claude Fable 5.2 Max 65／$26.54；GPT-6.2 Astra Max 62／$4.00；Gemini 4 Neon Xhigh 62／$6.44；Gemini 4 Carbon High 60／$7.76；Claude Opus 5.5 Max 59／$10.04；GPT-6.2 Sol Max 57／$1.01。前 6 名与上期一致。第 7–10：Claude Sonnet 5.5 Max 55、Gemini 4 Hydrogen Xhigh 54、GPT-6.1 Terra Max 51、Gemini 4 Argon High 51。国内：MiniMax-M4 Max 47、Kimi K3.1 Pro 47、Qwen4 Max 43、GLM-5.4 Max 42、Step 5 40。GPT-6.3 Astra 未上榜，note 注明其自报分数 64.0 为官方口径。
+## 价格表更新
+data/prices.json 新增 GPT-6.3 Astra 一行：输入 $8.00、缓存输入 $0.40、输出 $40.00／百万 token，备注长上下文计价线 27.2 万 token；src 为官方模型页 https://developers.openai.com/api/docs/models/gpt-6.3-astra ，与 OpenAI 公告价格一致；checked 改为 2026-12-12。Gemini 4 Hydrogen 一行的 src 仍指向本站，本次未找到可读的官方定价来源，暂不改。
+## 未采用的线索
+SynthID Detector 加入 C2PA 内容凭证检查、Verify AI API：官方博客抓取被拒，能读到的是 5 月旧文，不写。
+Gemini App 话题插件、Chrome 技能「3 项更新」官方博客：抓取被拒，前者只有媒体报道，不写；后者改作工具推荐。
+腾讯混元 Hy3D PolyGen 3.0、小米循环大模型 MiMiMo：只读到媒体和聚合站，官方微信文章抓取被拒，不写。
+Black Forest Labs FLUNG 8B：12-03 至 12-04 发布，不是前一天新闻（上期已记），不写。Ideogram 4.6 Dev 开放权重：媒体所称「年收入 100 万美元以下可免费商用」与官网授权页（商用需付费许可）矛盾，未核清，不写。
+AlphaFold Kinome、DeepMind CANOS 电网模型、Google Search Live 视觉回答、Playground 扩展：官方页面未能从搜索结果取得或抓取，不写。
+Anthropic「Model 7」触及自动化 AI 研究预警阈值：只见于 The Decoder 报道，Anthropic 官方透明度页未读到相关内容，不写。
+Adobe Photoshop 工具进 Copilot 和 Claude、ElevenLabs ElevenAI（11 月已发布）、Tether TranscribePsy2、Familiar 27B 语音模型：未读到官方原文或不是新近发布，不写。
+Getty 诉 Stability AI 英国上诉判决、英国 CMA 调查 Meta、TRACE 法案、Nvidia 监管调查：诉讼、政策、监管，不在范围。DeepSeek 上市传闻、Runlayer、LiteLLM、Hercules 融资，BFL 收购 mimic：财报、融资、并购，不在范围。
+Midjourney V9、Claude Duet、Gemini 智能体与 Minis、Gemini Transcribe、Claude API 异步工具：往期已写。
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-12.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>

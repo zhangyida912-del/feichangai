@@ -1,7 +1,18 @@
 {
-  "checked": "2026-12-09",
+  "checked": "2026-12-12",
   "note": "API 标准价，每百万 token。各家计价口径不同（缓存、分档、高峰低谷），以官方页面为准。",
   "rows": [
+    {
+      "vendor": "OpenAI",
+      "model": "GPT-6.3 Astra",
+      "id": "gpt-6.3-astra",
+      "input": 8.0,
+      "cached": 0.4,
+      "output": 40.0,
+      "cur": "USD",
+      "note": "输入超过 27.2 万 token 时整次请求按长上下文价计费",
+      "src": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+    },
     {
       "vendor": "OpenAI",
       "model": "GPT-6.2 Astra",
