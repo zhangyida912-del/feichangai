@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第27期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第27期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-13.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第27期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-13.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第27期核验记录
+核验日期：2026-12-13，Asia/Taipei。本期1条头条＋4条快讯，覆盖12月7日至11日（美国时间）的原始材料，头条为12月10日。前一天（12-12，美国周五晚到周六）能回到发布方原文核对的新条目很少，快讯只写 4 条、工具只写 1 个，不凑数；今日趣闻没有找到能读到原始出处的轻松小新闻，省略。
+本次运行无人值守，网页由抓取子任务读取，链接均先取自网页搜索结果或已读页面中的链接；被拒（PROVENANCE_REQUIRED）或服务器出错的链接没有重试、没有绕路（见「未采用的线索」）。GitHub 仓库用 git clone --depth 1 读取。定时任务里没有 add_repo 工具，仓库是工作目录里已有的克隆（切到 main 并与 origin/main 同步），推送权限沿用现有配置。
+## 头条依据
+各家日报最新一期的头条：
+- The Neuron：newsletter 列表缓存（12-11 23:59 UTC）最新一期为 12-11「Google, Meta aim AI at disease」，只读到标题，未读到正文；之前 12-10 为 ChatGPT 24 小时超时（往期范围外）
+- The Rundown AI：首页（12-12 缓存）通讯列表首位为「Anthropic's Dario Amodei is TIME's Person of the Year」（人物评选，不在范围）
+- TLDR AI：12-11 一期标题为 SpaceX Colossus 3、Anthropic R&amp;D accelerates、Gemini Transcribe 1，其中第二条即本期头条所述 Anthropic 研发加速与风险更新；12-12 一期未读到
+- Superhuman AI：首页最新为 12-12 机器人创业公司倒闭（融资经营类，不在范围），12-11 为 Claude Duet（第25期已写）
+- Ben's Bites、The Deep View：本次搜索未找到带日期的最新一期，头条未能确认
+结论：没有两家以上共同、且本站未写过的头条。TLDR AI 头条之一是 Anthropic 研发加速；DEV 社区日报、aienews、The Decoder、SiliconANGLE 等线索都把 Anthropic 风险更新和推迟预训练列为当天要闻，按对用户和开发者影响选为本期头条（媒体只作线索）。
+## 01 Anthropic 风险报告更新与推迟预训练（头条）
+出处：Anthropic 公告 https://www.anthropic.com/news/risk-report-updates （标题「Updating the alignment and AI R&amp;D risk assessments from our August Risk Report」，12-10，12-12 缓存）；风险更新 PDF https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf （「AI R&amp;D Risk Update: December 2026」，前约 4 万字逐字读取，其余为抓取工具摘要）。均取自限定 anthropic.com／claude.com 的搜索结果。第一次抓取公告时被拒，换用搜索结果中的链接后读取成功。
+线索来源：DEV 社区「AI Daily Digest December 12」、aienews 12-12、The Decoder、SiliconANGLE、TLDR AI 12-11 标题。
+状态「研究」依据：这是公司对自家风险的评估与内部研发安排，没有产品上线；按保守原则标「研究」。
+原文核对要点：「Our latest assessment is that catastrophic risk from misalignment is "low" but has increased since August」；AI 研发自动化「we now assess the risk to be "uncertain,"」，PDF 解释不能再有把握说低、说成 medium 或 high 又言过其实；「our current best model (referred to as "Model 7" in our updates) is substantially more capable」，PDF 称越过 RSP「Automated R&amp;D in key domains」门槛，脚注称 Model 7「not externally deployed」；「we've delayed pretraining for our next frontier model until January」，PDF「Delayed our next major pretraining run by at least six weeks」，主要为了权重安全和对齐；「We have not paused smaller-scale R&amp;D, experimental pretraining runs, and post-training of existing base models」；PDF「the AECI slope increased by 2.17× (95% CI 1.74× to 2.67×), with a trend break around October 2025」；访谈表「typical speedups of around 2× or more in September」；「We have not fully automated AI R&amp;D」；公告称每次明显更强的训练或部署需负责任扩展官批准，前沿模型在预训练前也做风险评估；PDF 提到 METR 对 Anthropic AI 研发提速的独立评估（10 月）。
+边界：公告未提现有 Claude 产品、价格或发布日程变化，正文写「公告没说」；2.17 倍是能力指数斜率变化，不是研发速度本身，正文照此写并标官方口径；PDF 后半为摘要，未用于具体数字；媒体「暂停训练」说法未采用，正文写推迟预训练。
+## 02 Thinking Machines Inkling 2 Mini Base（快讯）
+出处：https://thinkingmachines.ai/news/inkling-2-mini-base/ 、模型卡 https://thinkingmachines.ai/model-card/inkling-2-mini-base/ （12-11 缓存）、Hugging Face https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base （12-12 缓存），均取自搜索结果，三处发布日期一致为 2026-12-11。
+线索来源：dailyai.report 12-12（MarkTechPost、Unite.AI 报道）。
+状态「可下载」依据：Apache 2.0 权重已在 Hugging Face 提供下载。
+原文核对要点：「base checkpoint from which Inkling 2 Mini was post-trained」；「26.4B, 5.4B active」（单次约 3.4B，每多一轮循环约加 1.0B）；24 层、中间 12 层共享权重跑三遍；文字和图片输入、文字输出；「a single checkpoint of about 20GB」，其他平台建议 32GB 以上显存；Tinker 支持 LoRA 微调和原始补全采样；「to facilitate open research into model character and alignment」；「behaves more like autocomplete than a chatbot」；「has not undergone safety post-training」，「should not be deployed directly to end users」；「We do not publish a standalone benchmark suite」。
+边界：Tinker 价格未写，正文不提价格；Inkling 2 Mini 后训练版已在第7期写过，本条只写新放出的基座版。
+## 03 Google SynthID Detector 更新（快讯）
+出处：Google 博客 https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector （2026-12-10 17:00 UTC，12-12 缓存；取自搜索结果）。
+线索来源：aienews、aitoolly 12-12 收录 The Verge 报道；第26期曾因官方博客抓取被拒未写，本次读到原文。
+状态「部分开放」依据：检测器已更新，但 Verify AI API 只对图片「generally available」，视频、音频未进 API；检测器的地区和使用条件原文没写，按保守选「部分开放」。
+原文核对要点：「now checks uploaded images, video and audio for C2PA Content Credentials alongside imperceptible SynthID watermarks」；合作方「including OpenAI, NVIDIA, Kakao, Apple, and new partner HeyGen」；Verify AI API「generally available for images」，把 C2PA 与更广泛的 AI 图片检测合在一个 API。
+边界：价格、地区、准确率原文未写，正文照写；「查不到不等于真人拍」是本站提醒，不是官方原话。
+## 04 WhatsApp Scam Alert（快讯）
+出处：Meta 新闻稿 https://about.fb.com/news/2026/12/introducing-scam-alert-on-whatsapp/ （页面日期 2026-12-07，元数据 2026-12-08 05:00 UTC；取自搜索结果）。
+线索来源：aienews 12-12（Wired 报道）、MacRumors、The Hacker News 12-08。不是前一天新闻，但往期未写、对普通用户实用，收录。
+状态「部分开放」依据：「we're starting to roll out」，先在英语使用广泛的国家推出。
+原文核对要点：「optional feature that warns you when a message from an unknown sender might be a scam」；显示对方从哪里发来、共同群组；「When turned on, Scam Alert runs entirely on your phone」；端到端加密下 WhatsApp 也读不到；误报可标记为可信，并可选择发给 WhatsApp 帮助改进；开启路径 Settings → Account → Scam Alert；「starting with countries where English is widely spoken」，明年扩展更多语言；「Every once in a while, Scam Alert may raise a warning on a chat that turns out to be fine」。
+边界：平台（安卓／iOS）、具体国家、提交误报时发送哪些数据原文未写，正文写「官方没写」；工程博客未读。
+## 05 OpenAI CryoAnalysisBench（快讯）
+出处：OpenAI https://openai.com/index/reconstructing-molecular-structures-with-ai/ （2026-12-10；取自搜索结果）。
+线索来源：GitHub 第三方日报 diclogic/ai-daily-digest #241。
+状态「研究」依据：基准测试与研究结果，不是产品。
+原文核对要点：与 Ligo Biosciences 合作；100 个任务（50 重建、30 建模、10 从原始影像到模型、10 局部分辨率）；隔离容器、断网；模型 GPT-6.2 Astra；三种标准样品重建与公开分辨率相差 0.1 埃以内（脱铁铁蛋白 1.50、β-半乳糖苷酶 1.76、20S 蛋白酶体 2.03 埃）；「over 80% of the complexes」Cα lDDT ≥ 0.85；不用 RELION 时「took about half as long on average」；「has mainly shown expert-level performance on easier complexes」，部分失败源于早期决策失误。
+边界：预印本 PDF 未读；代码和数据是否公开原文未写，正文不提；结果为官方口径。
+## 今日趣闻
+省略。看过：TIME 2026 年度人物（time.com 两个页面抓取均服务器出错，未能读到原文；且偏人物评选，不写）。
+## 今天可以试试
+本站自拟「收到可疑消息，先让AI帮你拆解一下」，呼应 WhatsApp 诈骗提醒；cat 选「生活」。tip 提醒不要把验证码、卡号、证件号、密码发给 AI，AI 判断不能代替银行、警方或平台客服，已转账或泄露信息要立即联系银行并报警。检查脚本确认与提示词库无重复。
+## 好用工具
+1. Lumo Code：依据 Proton 官方博客 https://proton.me/zh-tw/blog/lumo-code-api （「發佈於 2026年12月10日」，取自搜索结果）。要点：「今日，我們推出 Lumo Code 與 Lumo API」；在项目文件夹里读代码、改文件、跑命令和测试，改动先给用户审；macOS、Windows、Linux，可作为 Zed 编辑器智能体，支持 AGENTS.md、技能、hooks、MCP；「Lumo Code 為開放原始碼」，许可证名称和仓库地址博客未写；方案对比表里免费版可用，脚注「Lumo Code 需要 API 金鑰」，可用自带密钥或 Ultra 方案的 Lumo API 额度（每月 50 美元）；请求「絕不會被用於訓練模型」，推理服务器在欧洲且不留日志，本机加密后发送，可选隐私模式打码邮箱、电话、卡号、API 密钥；默认 Lumo 2.0 Max，也可接 Anthropic、OpenAI 模型或 Ollama、LM Studio 本地模型；第三方模型按第三方政策。
+线索：Product Hunt AI 日报（HuggerHustle/ai-radar #461，12-12）。tag 中「许可证官方博客没写」「国内能否直接用官网没写」照实写。
+没凑第二个工具：Exa 3.1（官方 changelog 没有这一条，只见于 AlphaSignal）、Koyal TTS、Superintendent、frugl、Hronika（只读到 Product Hunt 日报的一句话介绍，未读官网）。
+## GitHub 精选：fluxcd/agent-skills
+git clone --depth 1 读取 README.md、LICENSE（Apache License 2.0）、skills/ 目录（gitops-knowledge、gitops-repo-audit、gitops-cluster-debug）；最近提交 2026-12-10 13:46 UTC「Merge pull request #87 from fluxcd/prep-0.5.0」。维护者：Flux CD 项目官方 GitHub 组织 fluxcd，README「These are the official AI Skills for Flux CD, developed by the Flux project maintainers」。线索：网页搜索（GitHub 搜索结果页）。
+README 要点：三个技能的用途；安装方式含 Flux CLI（会校验 cosign 签名）、npx、Claude Code、Codex、Copilot 插件，how 照抄「npx skills add fluxcd/agent-skills」；前置工具 flux v2.10+、flux-schema、flux-operator-mcp；「Note that the --read-only flag will prevent the Agent from making any changes to the cluster」，MCP 服务器会遮蔽 Secret 值；README 称正在征求用户对准确性和遗漏的反馈（本站转述为「生成的配置要自己复核」）。
+为什么入选：官方组织、Apache-2.0、用途和安装写清、近期发布新版；未写停止维护或仅限企业版；不需要付费，也不需要关闭安全设置（反而推荐只读模式）。
+看过没选：aws/agent-toolkit-for-aws（官方，12-12 有提交，但涉及 AWS 凭证和较大权限面，本期先不推荐）；modelcontextprotocol/ext-apps（规范和 SDK，面向协议开发者）；koala73/worldmonitor（个人项目）；Graphify-Labs/graphify（未读 README）。
+## 今日论文：VITRO
+与前几期相同，git clone 公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers（最近提交 2026-12-12 13:57 UTC），读 data/daily/2026-12-12.json（50 篇，stars 为该仓库记录的点赞／星标数）。前几名：Code as Pixels 229、3D Coding 综述 199、4K4World 113、Casual Exo2Ego 42、MobileRUA 41、Search-Engine Bench 35（上期已写）。Hugging Face 论文页本次抓取被拒，未重试。
+选「VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing」（https://huggingface.co/papers/2612.17345 ，14）：博物馆罐中标本，普通人最容易理解意义。Code as Pixels 摘要只有一句自夸跑分，无法核对，未选。
+核对数字（取自该数据文件中的论文摘要）：渲染「394 FPS, over 4,000x faster than implicit methods」；7 个水中物体上 Chamfer 距离「1.96 vs. 3.86 mm」；真实标本上 RVH 与 Ref-IDU「reduces haze magnitude by about two-thirds」。
+边界：只读到摘要，正文写「据作者」；页面数据未写机构，正文不写机构。
+## AI小词典：基座模型
+glossary.html 与往期词条无「基座模型」（已有「预训练」「微调」「开放权重」）。例子结合快讯 Inkling 2 Mini Base 官方说法「behaves more like autocomplete than a chatbot」。
+## 模型榜单
+https://artificialanalysis.ai/zh/leaderboards/models （链接取自搜索结果；12-12 04:45 UTC 缓存，12-13 查看；页面约前 37% 逐字读取，榜单前列在其中）：Claude Fable 5.2 Max 65／$26.54；GPT-6.3 Astra Max 64／$6.13；Gemini 4 Neon Xhigh 62／$6.44；Gemini 4 Carbon High 60／$7.76；Claude Opus 5.5 Max 59／$10.04；GPT-6.2 Sol Max 57／$1.01。第 7–10：Claude Sonnet 5.5 Max 55、Gemini 4 Hydrogen Xhigh 54、GPT-6.1 Terra Max 51、Gemini 4 Argon High 51。国内：MiniMax-M4 Max 47、Kimi K3.1 Pro 47、Qwen4 Max 43、GLM-5.4 Max 42、Step 5 40。上期第 2 的 GPT-6.2 Astra 在读到的前 12 名中没有出现，note 只写「没有出现」，不推测原因。英文榜单页和 AIHOT 排行榜本次抓取被拒，未重试。
+## 价格表
+data/prices.json 本期未改：本期新闻没有主流模型 API 新价格或调价。Proton Lumo API（Lite 输入 $0.25／输出 $1，Max 输入 $1.50／输出 $5，每百万 token）不是主流模型，只在工具介绍里提及额度，不入价格表。Gemini 4 Hydrogen 一行的 src 仍指向本站，本次未找到可读的官方定价来源，暂不改。
+## 未采用的线索
+Ai2 Molmo 3：12-03 发布，不是近期新闻，官方页未读到（第24期前后已记为未核清）。
+Anthropic 经济学论文「Understanding the acceleration in AI capabilities」（12-10）：与头条同一主题，未单列。
+OpenAI × Mozilla 用 GPT-6 Cyber 修 Firefox 漏洞（客户案例）：属案例宣传，且 GPT-6 Cyber 已于 11 月报道，不写。
+蚂蚁 ling-3.2-air 上阿里云百炼、qwen-audio-3.1-understanding：只读到百炼上架列表一行，没有官方发布说明和能力描述，不写。
+Exa 3.1：官方 changelog 无此条，不写。TensorFlow 2.22、OpenFace、Taku、letmd、Datasette GraphQL 3.2a0（预览版）：影响面小或尚未正式可用，不写。
+Reflection Beam 2.0 预 RL 检查点、Microsoft MAI Code 2.1、Nanbeige4.3-3B：只见于发布追踪站，未读到官方页，不写。
+TIME 年度人物 Dario Amodei、60 Minutes 访谈：人物新闻，且 time.com 抓取出错，不写。
+Anthropic 进入纳斯达克 100、OpenAI 11 月营收目标、Broadcom 财报、Nscale 停工、Karman 融资：财报、融资、指数，不在范围。白宫 AI 网络防御备忘录、加州 AI 裁员告知规定、TRACE 法案、Nvidia 海外芯片所有权：政策监管，不在范围。Meta 限制 WhatsApp 上的 AI 智能体：平台政策，未读官方原文，不写。
+GPT-6.3 Astra、Gemini 智能体、Claude Duet、Claude Explore、Qwen-SVG、Nano Banana 3：往期已写。
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-13.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>

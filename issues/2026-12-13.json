@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-13",
+  "weekday": "星期日",
+  "issue": 27,
+  "minutes": 5,
+  "title": "Anthropic推迟下一代模型训练",
+  "description": "非常AI第27期：Anthropic 更新风险报告，内部最强模型越过「AI 研发自动化」门槛，相关风险从「低」调成「不确定」，下一代前沿模型的预训练推迟到 1 月；外加 Thinking Machines 放出未经调教的基座模型 Inkling 2 Mini Base，Google SynthID 检测器能读 C2PA 内容凭证，WhatsApp 推出在手机上运行的诈骗提醒，OpenAI 测 AI 做冷冻电镜分析，以及让 AI 帮你拆解可疑消息的提示词、Proton 的 Lumo Code、Flux 官方 GitOps 技能库、把罐中标本「取出来」的论文、AI小词典和模型榜单。",
+  "hello": "早上好 👋 今天5分钟：WhatsApp 在手机上揪诈骗，Google 鉴图工具能读内容凭证了。",
+  "lead": {
+    "id": "item-01",
+    "title": "Anthropic推迟下一代模型训练",
+    "tldr": "Anthropic 12 月 10 日更新了 8 月发布的风险报告：它内部目前最强的模型（代号 Model 7，没有对外发布）已经越过自家「负责任扩展政策」（RSP，规定模型变强到什么程度要加什么防护的内部规则）里「关键领域 AI 研发自动化」的门槛。于是「AI 自己做 AI 研究」带来的灾难性风险评级，从「低」调成「不确定」；下一代前沿模型的预训练也推迟到 1 月，先把模型权重的安全防护和对齐补上。",
+    "paras": [
+      "谁受影响：这次没有产品上线或下线。公告没提现有 Claude 模型、价格或用量有任何变化；Model 7 是内部模型，官方说没有对外部署。真正受影响的是「下一代」：公告写的是把下一个前沿模型的预训练（先用海量数据把模型「喂」出基本能力的阶段）推迟到 1 月，风险更新文件写的是「至少六周」，如果进展不满意还会再推。小规模研发、实验性的预训练和对现有基础模型的后训练照常进行。",
+      "有什么变化：两项评级。对齐风险（AI 的目标和人类意图跑偏）仍评为「低」，但官方说比 8 月有所上升；AI 研发自动化风险从「低」变成「不确定」，官方的解释是：已经不能有把握地说它低，但说成「中」或「高」又言过其实。依据方面，Anthropic 用一个综合能力指数衡量 AI 进步速度，称大约 2025 年 10 月出现拐点，之后进步斜率提高到约 2.17 倍；研究员访谈里，9 月典型的工作提速在 2 倍左右或更多（都是官方口径，未实测）。第三方机构 METR 也对它内部的研发提速做过独立评估。往后每一次明显更强的训练或部署，都要公司的「负责任扩展官」批准，前沿模型在预训练前也要先做风险评估。",
+      "要注意的：这是 Anthropic 对自己的评估，评级部分依赖主观判断。官方同时强调，AI 研发还没有被完全自动化，现在的模型也做不到从零造出自己的下一代。公告没说推迟会不会影响 Claude 新版本什么时候发布，不要据此猜具体日程；准确说法是推迟下一次前沿级预训练，不是公司全面停摆。"
+    ],
+    "why": "对普通用户：手上正在用的 Claude 不受影响；但这说明最前沿的 AI 公司自己也看到「AI 帮着做 AI 研究」在明显加速，并愿意为了安全把下一代往后放一放，新一代 Claude 可能会来得晚一些。对开发者：短期不用改任何东西；做产品规划时别押注某个新模型的具体上线日期。想了解前沿实验室怎么衡量「AI 研发提速」，这份报告和配套文件是难得的一手材料。",
+    "facts": [
+      [
+        "发布时间",
+        "12 月 10 日",
+        false
+      ],
+      [
+        "AI 研发自动化风险",
+        "从「低」调为「不确定」",
+        true
+      ],
+      [
+        "下一代预训练",
+        "推迟到 1 月（至少六周）",
+        false
+      ],
+      [
+        "能力进步斜率",
+        "约 2.17 倍（官方口径）",
+        false
+      ]
+    ],
+    "chip": "Anthropic 官方公告与风险更新文件已核读",
+    "date": "2026-12-10",
+    "links": [
+      [
+        "Anthropic：Updating the alignment and AI R&D risk assessments（英文）",
+        "https://www.anthropic.com/news/risk-report-updates"
+      ],
+      [
+        "Anthropic：AI R&D Risk Update December 2026（PDF，英文）",
+        "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf"
+      ],
+      [
+        "Anthropic 负责任扩展政策（英文）",
+        "https://www.anthropic.com/responsible-scaling-policy"
+      ]
+    ],
+    "status": "研究",
+    "tags": [
+      "Anthropic",
+      "AI安全"
+    ]
+  },
+  "flash": [
+    {
+      "id": "item-02",
+      "emoji": "🧪",
+      "title": "Thinking Machines放出未调教基座模型",
+      "text": "Thinking Machines Lab 12 月 11 日放出 Inkling 2 Mini Base：就是 11 月那款开放权重模型 Inkling 2 Mini 在「调教」之前的原始版本（基座模型，只做过预训练，没做对话和安全方面的后训练）。总参数 264 亿，每次激活约 54 亿，混合专家结构，中间 12 层会循环跑三遍；能读文字和图片、输出文字。Apache 2.0 许可，在 Hugging Face 上约 20GB 一个文件，官方推荐 32GB 以上显存，也能在它的 Tinker 平台上做 LoRA 微调。官方说放出来是为了方便研究模型「性格」和对齐。要注意：它更像「自动补全」而不是聊天机器人，没有内置拒答和安全护栏，官方明确说不要直接给终端用户用；官方也没公布单独的跑分。",
+      "chip": "Thinking Machines 官方公告、模型卡与 Hugging Face 页已核读",
+      "date": "2026-12-11",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+      "status": "可下载",
+      "tags": [
+        "Thinking Machines",
+        "开放权重",
+        "研究"
+      ]
+    },
+    {
+      "id": "item-03",
+      "emoji": "🔍",
+      "title": "Google鉴图工具能读C2PA内容凭证了",
+      "text": "Google 12 月 10 日更新 SynthID Detector（判断图片、视频、音频是不是 AI 生成的检测工具）：除了找 Google 自家看不见的 SynthID 水印，现在还会检查上传文件里的 C2PA 内容凭证（一种记录「这东西是怎么做出来、改过什么」的行业标准标签）。官方说能识别的水印来源包括 Google 和 OpenAI、NVIDIA、Kakao、Apple，以及新加入的 HeyGen。开发者这边，Google Cloud 的 Verify AI API 对图片正式开放，一个接口同时查内容凭证和做更广泛的 AI 图片识别；视频和音频这次没进 API。官方没写价格和地区限制，也没给准确率数字；查不到水印或凭证不等于一定是真人拍的。",
+      "chip": "Google 官方博客已核读",
+      "date": "2026-12-10",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector",
+      "status": "部分开放",
+      "tags": [
+        "Google",
+        "安全"
+      ]
+    },
+    {
+      "id": "item-04",
+      "emoji": "🛡️",
+      "title": "WhatsApp诈骗提醒上线，全在手机上跑",
+      "text": "Meta 12 月 7 日宣布 WhatsApp 开始推出「Scam Alert」诈骗提醒：陌生人发来的消息如果像诈骗，会先把聊天暂停，告诉你对方从哪里发来、和你有没有共同群组，你再决定拉黑举报还是继续聊。官方说开启后识别完全在你手机上进行，端到端加密不受影响，WhatsApp 也看不到内容；只有你主动把误报的聊天提交给 WhatsApp 时才会发送，官方没写具体发什么。功能默认关闭，要在「设置 → 账号 → Scam Alert」里打开。先在英语使用广泛的国家推出，明年再加其他语言，具体国家名单官方没列；官方也承认偶尔会把正常聊天误判成诈骗。",
+      "chip": "Meta 官方新闻稿已核读",
+      "date": "2026-12-07",
+      "url": "https://about.fb.com/news/2026/12/introducing-scam-alert-on-whatsapp/",
+      "status": "部分开放",
+      "tags": [
+        "Meta",
+        "WhatsApp",
+        "安全"
+      ]
+    },
+    {
+      "id": "item-05",
+      "emoji": "🔬",
+      "title": "OpenAI测AI能不能做冷冻电镜分析",
+      "text": "OpenAI 12 月 10 日和 Ligo Biosciences 公布一套测试 CryoAnalysisBench：100 个冷冻电镜（一种给蛋白质等分子拍「3D 照片」的技术）分析任务，从重建密度图、搭原子模型到估算分辨率，每个任务都在断网的隔离环境里跑，结果和专家做出的结构对比。用的是 GPT-6.2 Astra。官方口径：在三种常用标准样品上，重建分辨率和公开记录相差不到 0.1 埃；八成以上的复合物模型达到较高的结构相似度；不用常用软件 RELION 时，重建平均耗时大约是一半。官方也承认它主要在较简单的样品上接近专家水平，有时会因为前期决定失误而做砸，可靠性还要提高。",
+      "chip": "OpenAI 官方文章已核读；预印本未读",
+      "date": "2026-12-10",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
+      "status": "研究",
+      "tags": [
+        "OpenAI",
+        "科学",
+        "研究"
+      ]
+    }
+  ],
+  "try": {
+    "title": "收到可疑消息，先让AI帮你拆解一下",
+    "intro": "今天快讯里 WhatsApp 开始在手机上提醒诈骗消息。没有这类功能的聊天软件、短信、邮件，也可以先把可疑内容（去掉个人信息后）交给 AI，让它帮你一条条看出破绽，再决定怎么办。",
+    "prompt": "我收到一条可疑消息，内容如下（我已经删掉了自己的姓名、电话、账号等信息）：\n【粘贴消息内容，注明来自短信／微信／邮件／电话】\n请帮我：\n1. 判断它像不像诈骗，给出「很像／有点像／不太像」并说明理由；\n2. 列出消息里的可疑信号，比如催促、索要验证码、陌生链接、冒充身份、要求转账；\n3. 如果它自称是某个机构，告诉我应该通过什么官方渠道自己去核实，不要用消息里给的电话和链接；\n4. 给我一个现在就能做的 3 步处理清单；\n5. 你不确定的地方直接说不确定，不要猜。",
+    "tip": "别把验证码、银行卡号、身份证号、密码这类信息发给 AI。AI 的判断只能参考，不能代替银行、警方或平台客服；已经转账或泄露了信息，第一时间联系银行和报警。",
+    "cat": "生活"
+  },
+  "tools": [
+    {
+      "name": "Lumo Code",
+      "desc": "Proton（做加密邮箱那家）12 月 10 日推出的编程智能体：在你的项目文件夹里读代码、改文件、跑命令和测试，每一处改动都先给你审，也能接进 Zed 编辑器、接 MCP 服务器和技能。主打隐私：官方说请求不会拿去训练模型，在你电脑上加密后再发出，欧洲的推理服务器不留日志，还可以开隐私模式，在发出前把邮箱、电话、卡号、API 密钥等自动打码。默认用自家 Lumo 2.0 Max 模型，也能接 Anthropic、OpenAI 的模型或本地模型。",
+      "tag": "工具本身开源、免费版可用（许可证官方博客没写）；需要 API 密钥：可用自己的模型密钥，或 Proton Ultra 方案每月含 50 美元 Lumo API 额度；macOS、Windows、Linux；用第三方模型时按第三方的隐私政策；国内能否直接用官网没写",
+      "url": "https://proton.me/zh-tw/blog/lumo-code-api",
+      "cat": "编程"
+    }
+  ],
+  "repo": {
+    "name": "fluxcd/agent-skills",
+    "kind": "Skill",
+    "url": "https://github.com/fluxcd/agent-skills",
+    "desc": "Flux CD 项目维护者做的官方 AI 技能库，12 月 10 日刚合并 0.5.0 版的发布准备。Flux 是 Kubernetes 上常用的 GitOps 工具（用 Git 仓库里的配置文件来自动管理集群）。库里有三个技能：gitops-knowledge 回答 Flux 问题、生成最新写法的 YAML 配置；gitops-repo-audit 审查你的 GitOps 仓库结构、安全和运维准备度，出一份按优先级排好的报告；gitops-cluster-debug 借助 Flux 的 MCP 服务器排查线上集群里部署失败的问题，还能预览一处改动提交后会对集群产生什么影响。支持 Claude Code、Codex、GitHub Copilot 等。",
+    "who": "用 Flux 和 Kubernetes 做部署的运维、平台工程师；想让编程智能体写出不过时的 Flux 配置、帮忙审仓库或排查集群问题的团队。",
+    "how": "npx skills add fluxcd/agent-skills",
+    "license": "Apache-2.0",
+    "updated": "2026-12-10",
+    "maintainer": "Flux CD 项目维护者（官方 GitHub 组织 fluxcd）",
+    "safety": "技能会让智能体读你的仓库文件、运行 flux 等命令行工具做校验和生成配置；集群排查技能要通过 flux-operator-mcp 连接你的 Kubernetes 集群，读取资源、事件和日志。README 建议用 --read-only 参数启动这个 MCP 服务器，这样智能体改不了集群，Secret 也只给键名不给值；不加这个参数时它会有写入工具，务必先在测试集群试。README 说明技能仍在征求用户反馈准确性和遗漏，生成的配置要自己复核。"
+  },
+  "paper": {
+    "title": "把泡在罐子里的标本，「数字化取出来」",
+    "text": "博物馆里很多标本泡在药水罐里或封在树脂里，只能隔着容器拍照，而容器和液体会把光线折弯，直接三维重建出来的东西会被扭曲。这篇论文提出 VITRO：模拟每一束光穿过封闭容器时的折射，把容器、液体和里面的物体分开建模，这样就能单独渲染出「拿出罐子」后的标本。据作者，单独渲染物体能达到每秒 394 帧，比同类隐式方法快 4000 多倍；在 7 个泡在水里的物体上，形状误差约是此前最好方法的一半（1.96 对 3.86 毫米）；在真实标本上，额外的两个修正手段让残留的半透明「雾气」减少约三分之二。对博物馆和科研人员来说，这意味着不用开罐就有机会得到更清楚的标本三维模型。",
+    "name": "VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing",
+    "url": "https://huggingface.co/papers/2612.17345",
+    "date": "2026-12-12"
+  },
+  "word": {
+    "term": "基座模型",
+    "short": "只学过「接着往下写」、还没被教会聊天的原始模型",
+    "plain": "大模型的训练一般分两步：先用海量文字做预训练，让它学会根据前文预测下一个字，这时得到的就是基座模型（base model）；再做后训练，教它听指令、像助手一样聊天、学会拒绝危险请求。基座模型像一个读过很多书但没上过「待人接物课」的学生：你问它问题，它可能只会顺着你的话往下编。研究人员喜欢用它，因为可以按自己的想法从头调教。",
+    "example": "今天快讯里的 Inkling 2 Mini Base 就是基座模型：官方说它更像「自动补全」，没有内置拒答和安全护栏，适合做研究和微调，不适合直接拿来给普通用户聊天。"
+  },
+  "board": {
+    "title": "AI智能排行榜 · 前6名",
+    "note": "第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费（页面标为每任务成本，单位美元），越低越省钱。和上期比：上期头条的 GPT-6.3 Astra 已经上榜，以 64 分排第 2，每题 6.13 美元，大约是第一名 Claude Fable 5.2 的四分之一；上期第 2 的 GPT-6.2 Astra 这次在榜单前 12 名里没有出现，其余几名分数和成本不变。第 7 到 10 名是 Claude Sonnet 5.5（55 分）、Gemini 4 Hydrogen（54 分）、GPT-6.1 Terra 和 Gemini 4 Argon（都是 51 分）。国内方面，MiniMax M4 和月之暗面 Kimi K3.1 Pro 仍以 47 分并列第一，其后是阿里 Qwen4 Max（43 分）、智谱 GLM-5.4 Max（42 分）、阶跃 Step 5（40 分）。12月13日查看（页面数据为 12 月 12 日缓存）。",
+    "rows": [
+      [
+        "Claude Fable 5.2（Max）",
+        "65",
+        "$26.54"
+      ],
+      [
+        "GPT-6.3 Astra（Max）",
+        "64",
+        "$6.13"
+      ],
+      [
+        "Gemini 4 Neon（Xhigh）",
+        "62",
+        "$6.44"
+      ],
+      [
+        "Gemini 4 Carbon（High）",
+        "60",
+        "$7.76"
+      ],
+      [
+        "Claude Opus 5.5（Max）",
+        "59",
+        "$10.04"
+      ],
+      [
+        "GPT-6.2 Sol（Max）",
+        "57",
+        "$1.01"
+      ]
+    ],
+    "url": "https://artificialanalysis.ai/zh/leaderboards/models"
+  }
+}
