@@ -1,4 +1,4 @@
-/* 非常AI 风格库 · 18 种风格的代码样张。每个样张是时间 t（0–6 秒循环）的纯函数，画在 960×540 的画布上。 */
+/* 非常AI 风格库 · 20 种风格的代码样张。每个样张是时间 t（0–6 秒循环）的纯函数，画在 960×540 的画布上。 */
 (function (g) {
   var W = 960, H = 540, C = 6, TAU = Math.PI * 2;
   function cl(x, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return Math.max(a, Math.min(b, x)); }
@@ -618,6 +618,194 @@
     k.fillStyle = CR.p; GRAIN.forEach(function (d) { k.fillRect(d[0], d[1], d[2], d[2]); });
     rr(k, 700, 492, 240, 40, 8); k.fillStyle = CR.p; k.fill(); cray(k, [[700, 492], [940, 492], [940, 532], [700, 532], [700, 492]], CR.br, 5, 300 + boil);
     txt(k, '我的画 · 小班美术课', 820, 513, '700 22px ' + HAND, CR.br, 'center');
+  };
+
+  /* 19 剪纸窗花 */
+  var PCK = { bg: '#F6EDDC', r: '#C8161D', dr: '#8E0E14', gd: '#E2B33C', pk: '#F29B8F' };
+  var PCF = null, PCC = null;
+  var PLUM = arr(16, 27, function (R) { return [R() * W, R(), R() < .5 ? 1 : 2, R() * TAU, 7 + R() * 7, R() < .7 ? PCK.r : PCK.pk]; });
+  function pcPetal(x, r0, len, wid) { x.beginPath(); x.moveTo(r0, 0); x.quadraticCurveTo(r0 + len * .5, wid, r0 + len, 0); x.quadraticCurveTo(r0 + len * .5, -wid, r0, 0); x.closePath(); x.fill(); }
+  function pcCorner() {
+    var c = document.createElement('canvas'); c.width = 130; c.height = 130; var x = c.getContext('2d');
+    x.fillStyle = PCK.r; x.beginPath(); x.moveTo(0, 0); x.lineTo(130, 0); x.lineTo(0, 130); x.closePath(); x.fill();
+    x.globalCompositeOperation = 'destination-out';
+    for (var i = 0; i < 10; i++) { x.beginPath(); x.moveTo(130 - 13 * i, 13 * i); x.lineTo(130 - 13 * (i + 1), 13 * (i + 1)); x.lineTo(130 - 13 * i - 6.5 - 7, 13 * i + 6.5 - 7); x.closePath(); x.fill(); }
+    x.beginPath(); x.arc(0, 0, 58, 0, Math.PI / 2); x.arc(0, 0, 50, Math.PI / 2, 0, true); x.closePath(); x.fill();
+    [15, 30, 60, 75].forEach(function (d) { var a = d / 180 * Math.PI; x.beginPath(); x.arc(Math.cos(a) * 80, Math.sin(a) * 80, 5, 0, TAU); x.fill(); });
+    x.save(); x.rotate(Math.PI / 4); pcPetal(x, 66, 26, 9); x.restore();
+    x.beginPath(); x.arc(0, 0, 22, 0, Math.PI / 2); x.arc(0, 0, 16, Math.PI / 2, 0, true); x.closePath(); x.fill();
+    return c;
+  }
+  S['paper-cut'] = function (k, t) {
+    var ph = t / C * TAU, sin = eo(P(t, 0, .35)), out = 1 - eio(P(t, 5.5, 5.95)), sa = sin * out, cp = eio(P(t, .4, 2.6));
+    k.fillStyle = PCK.bg; k.fillRect(0, 0, W, H);
+    k.strokeStyle = 'rgba(142,14,20,.06)'; k.lineWidth = 2;
+    for (var d = -540; d < W; d += 48) { k.beginPath(); k.moveTo(d, 0); k.lineTo(d + 540, 540); k.moveTo(d, 540); k.lineTo(d + 540, 0); k.stroke(); }
+    k.fillStyle = 'rgba(120,60,30,.08)'; SPECK.forEach(function (s) { k.fillRect(s[0], s[1], s[2], s[2]); });
+    if (!PCC) PCC = pcCorner();
+    [[0, 0, 1, 1], [W, 0, -1, 1], [0, H, 1, -1], [W, H, -1, -1]].forEach(function (c) { k.save(); k.translate(c[0], c[1]); k.scale(c[2], c[3]); k.drawImage(PCC, 0, 0); k.restore(); });
+    PLUM.forEach(function (p) {
+      var yy = ((p[1] * 620 + t * 620 / C * p[2]) % 620) - 40, xx = p[0] + Math.sin(ph + p[3]) * 26;
+      var dx = Math.max(0, 580 - xx, xx - 940), dy = Math.max(0, 270 - yy, yy - 485), fa = cl(Math.sqrt(dx * dx + dy * dy) / 30);
+      if (fa <= 0) return;
+      k.save(); k.globalAlpha = fa; k.translate(xx, yy); k.rotate(p[3] + ph * (p[2] === 1 ? 1 : -1)); k.fillStyle = p[5];
+      for (var i = 0; i < 5; i++) { k.beginPath(); k.arc(Math.cos(i * TAU / 5) * p[4] * .55, Math.sin(i * TAU / 5) * p[4] * .55, p[4] * .5, 0, TAU); k.fill(); }
+      k.fillStyle = PCK.bg; k.beginPath(); k.arc(0, 0, p[4] * .22, 0, TAU); k.fill(); k.restore();
+    });
+    if (!PCF) { PCF = document.createElement('canvas'); PCF.width = 440; PCF.height = 440; }
+    var x = PCF.getContext('2d');
+    function on(a) { var dd = ((a + Math.PI / 2) % TAU + TAU) % TAU; return dd <= cp * TAU + 1e-6; }
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 440, 440); x.globalCompositeOperation = 'source-over';
+    x.translate(220, 220); x.fillStyle = PCK.r; x.beginPath(); x.arc(0, 0, 206, 0, TAU); x.fill();
+    var i, a;
+    for (i = 0; i < 32; i++) { a = i * TAU / 32; if (!on(a)) continue; x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(Math.cos(a) * 206, Math.sin(a) * 206, 11, 0, TAU); x.fill(); }
+    for (i = 0; i < 24; i++) { a = i * TAU / 24 + TAU / 48; if (!on(a)) continue; x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(Math.cos(a) * 180, Math.sin(a) * 180, 5.5, 0, TAU); x.fill(); }
+    for (i = 0; i < 32; i++) {
+      a = i * TAU / 32; if (!on(a)) continue; var st = TAU / 32; x.globalCompositeOperation = 'destination-out'; x.beginPath();
+      x.moveTo(Math.cos(a) * 58, Math.sin(a) * 58); x.lineTo(Math.cos(a + st / 2) * 74, Math.sin(a + st / 2) * 74); x.lineTo(Math.cos(a + st) * 58, Math.sin(a + st) * 58); x.closePath(); x.fill();
+    }
+    for (i = 0; i < 8; i++) {
+      a = i * Math.PI / 4; if (on(a)) { x.save(); x.rotate(a); x.globalCompositeOperation = 'destination-out'; pcPetal(x, 82, 76, 28); x.globalCompositeOperation = 'source-over'; x.fillStyle = PCK.r; pcPetal(x, 100, 42, 9); x.restore(); }
+      var b = a + Math.PI / 8; if (on(b)) {
+        x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(Math.cos(b) * 146, Math.sin(b) * 146, 17, 0, TAU); x.fill();
+        x.globalCompositeOperation = 'source-over'; x.fillStyle = PCK.r; x.beginPath(); x.arc(Math.cos(b) * 153, Math.sin(b) * 153, 14, 0, TAU); x.fill();
+      }
+    }
+    x.globalCompositeOperation = 'source-over';
+    var cx = 300, cy = 285, sc = .9 + .1 * sin, rot = ph / 8;
+    if (sa > 0) {
+      k.save(); k.globalAlpha = sa; k.translate(cx, cy); k.scale(sc, sc);
+      k.shadowColor = 'rgba(110,40,10,.25)'; k.shadowBlur = 6; k.shadowOffsetY = 3;
+      k.fillStyle = PCK.gd; k.beginPath(); k.arc(0, 0, 194, 0, TAU); k.fill();
+      k.shadowColor = 'rgba(110,20,20,.38)'; k.shadowBlur = 14; k.shadowOffsetX = 6; k.shadowOffsetY = 8;
+      k.rotate(rot); k.drawImage(PCF, -220, -220); k.rotate(-rot);
+      k.shadowColor = 'rgba(0,0,0,0)';
+      k.fillStyle = PCK.r; k.beginPath(); k.arc(0, 0, 50, 0, TAU); k.fill();
+      k.strokeStyle = PCK.gd; k.lineWidth = 3; k.beginPath(); k.arc(0, 0, 43, 0, TAU); k.stroke();
+      txt(k, '春', 0, 3, '900 52px ' + SERIF, PCK.gd, 'center');
+      k.restore();
+    }
+    var so = P(t, .3, .45) * (1 - P(t, 2.6, 2.9));
+    if (so > 0) {
+      var sa2 = cp * TAU - Math.PI / 2 + rot, sx = cx + Math.cos(sa2) * 226 * sc, sy = cy + Math.sin(sa2) * 226 * sc, op = .28 * Math.abs(Math.sin(t * 14));
+      k.save(); k.globalAlpha = so; k.translate(sx, sy); k.rotate(sa2 + Math.PI / 2);
+      [-1, 1].forEach(function (s) {
+        k.save(); k.rotate(s * op);
+        k.fillStyle = PCK.dr; k.beginPath(); k.moveTo(-4, s * 3); k.lineTo(40, 0); k.lineTo(-4, -s * 2); k.closePath(); k.fill();
+        k.strokeStyle = PCK.gd; k.lineWidth = 4; k.beginPath(); k.ellipse(-16, s * 9, 9, 6, 0, 0, TAU); k.stroke(); k.restore();
+      });
+      k.fillStyle = PCK.gd; k.beginPath(); k.arc(0, 0, 3, 0, TAU); k.fill(); k.restore();
+    }
+    var sw = Math.sin(ph * 2) * .06, fx = 760, fy = 34;
+    k.strokeStyle = PCK.dr; k.lineWidth = 2; k.beginPath(); k.moveTo(fx, 0); k.lineTo(fx, fy); k.stroke();
+    k.save(); k.translate(fx, fy); k.rotate(sw);
+    k.shadowColor = 'rgba(110,20,20,.3)'; k.shadowBlur = 10; k.shadowOffsetX = 4; k.shadowOffsetY = 6;
+    k.fillStyle = PCK.r; k.beginPath(); k.moveTo(0, 0); k.lineTo(96, 96); k.lineTo(0, 192); k.lineTo(-96, 96); k.closePath(); k.fill();
+    k.shadowColor = 'rgba(0,0,0,0)';
+    k.strokeStyle = PCK.gd; k.lineWidth = 2.5; k.beginPath(); k.moveTo(0, 18); k.lineTo(78, 96); k.lineTo(0, 174); k.lineTo(-78, 96); k.closePath(); k.stroke();
+    k.fillStyle = PCK.bg;
+    for (i = 1; i < 8; i++) { var q = i / 8; [[q * 96, q * 96], [96 - q * 96, 96 + q * 96], [-q * 96 + 0, 192 - q * 96], [-96 + q * 96, 96 - q * 96]].forEach(function (p) { var mx = p[0] * .86, my = 96 + (p[1] - 96) * .86; k.beginPath(); k.arc(mx, my, 3, 0, TAU); k.fill(); }); }
+    txt(k, '福', 0, 100, '900 84px ' + SERIF, PCK.gd, 'center');
+    k.strokeStyle = PCK.gd; k.lineWidth = 2; k.beginPath(); k.moveTo(0, 192); k.lineTo(0, 210); k.stroke();
+    k.fillStyle = PCK.r; k.beginPath(); k.moveTo(-6, 210); k.lineTo(6, 210); k.lineTo(9, 244); k.lineTo(-9, 244); k.closePath(); k.fill();
+    k.restore();
+    var title = '剪纸窗花';
+    for (i = 0; i < 4; i++) {
+      var tp = bk(P(t, .7 + i * .22, 1.1 + i * .22)) * out; if (tp <= 0) continue;
+      k.save(); k.globalAlpha = cl(tp); k.translate(652 + i * 72, 330); k.scale(tp, tp); txt(k, title[i], 0, 0, '900 68px ' + SERIF, PCK.r, 'center'); k.restore();
+    }
+    var lw = 300 * eo(P(t, 1.5, 2.3)) * out;
+    k.fillStyle = PCK.gd; k.fillRect(760 - lw / 2, 376, lw, 3); k.fillRect(760 - lw / 2, 382, lw, 1.5);
+    k.globalAlpha = eo(P(t, 2.0, 2.6)) * out; txt(k, '一把剪刀 · 一张红纸 · 满窗春意', 760, 412, '600 21px ' + SERIF, PCK.dr, 'center'); k.globalAlpha = 1;
+    var sp = bk(P(t, 2.6, 3.0)) * out;
+    if (sp > 0) { k.save(); k.globalAlpha = cl(sp); k.translate(868, 458); k.scale(sp, sp); k.rotate(-.06); k.fillStyle = PCK.r; k.fillRect(-22, -22, 44, 44); txt(k, '剪', 0, 2, '700 28px ' + SERIF, PCK.bg, 'center'); k.restore(); }
+  };
+
+  /* 20 蓝图图纸 */
+  var BPK = { bg: '#1B4F8C', dk: '#123A6B', w: '#F2F7FF', c: '#8FD3FF', o: '#FFB347' };
+  function bpGear(k, cx, cy, z, r, ang, holes) {
+    var s = TAU / z, ri = r - 9, ro = r + 9;
+    k.beginPath();
+    for (var i = 0; i < z; i++) {
+      var a = ang + i * s, pts = [[ri, a - s * .5], [ri, a - s * .27], [ro, a - s * .14], [ro, a + s * .14], [ri, a + s * .27]];
+      pts.forEach(function (p, j) { var x = cx + Math.cos(p[1]) * p[0], y = cy + Math.sin(p[1]) * p[0]; if (i === 0 && j === 0) k.moveTo(x, y); else k.lineTo(x, y); });
+    }
+    k.closePath(); k.fillStyle = 'rgba(143,211,255,.08)'; k.fill(); k.strokeStyle = BPK.w; k.lineWidth = 2.4; k.stroke();
+    k.beginPath(); k.arc(cx, cy, r * .3, 0, TAU); k.stroke();
+    k.beginPath(); k.arc(cx, cy, r * .14, 0, TAU); k.stroke();
+    k.save(); k.translate(cx, cy); k.rotate(ang); k.strokeRect(r * .1, -r * .05, r * .08, r * .1); k.restore();
+    k.lineWidth = 1.6;
+    for (i = 0; i < holes; i++) { var b = ang + i * TAU / holes + s / 2; k.beginPath(); k.arc(cx + Math.cos(b) * r * .6, cy + Math.sin(b) * r * .6, r * .14, 0, TAU); k.stroke(); }
+    k.save(); k.setLineDash([12, 4, 2, 4]); k.strokeStyle = BPK.c; k.lineWidth = 1;
+    k.beginPath(); k.arc(cx, cy, r, 0, TAU); k.stroke();
+    k.beginPath(); k.moveTo(cx - r - 26, cy); k.lineTo(cx + r + 26, cy); k.moveTo(cx, cy - r - 26); k.lineTo(cx, cy + r + 26); k.stroke(); k.restore();
+  }
+  function bpArrow(k, x, y, dir) { k.beginPath(); k.moveTo(x, y); k.lineTo(x - dir * 10, y - 4); k.lineTo(x - dir * 10, y + 4); k.closePath(); k.fill(); }
+  S['blueprint'] = function (k, t) {
+    var ph = t / C * TAU;
+    var bg = k.createRadialGradient(480, 270, 80, 480, 270, 620); bg.addColorStop(0, BPK.bg); bg.addColorStop(1, BPK.dk);
+    k.fillStyle = bg; k.fillRect(0, 0, W, H);
+    k.lineWidth = 1;
+    for (var x = 0; x <= W; x += 20) { k.strokeStyle = x % 100 ? 'rgba(242,247,255,.06)' : 'rgba(242,247,255,.14)'; k.beginPath(); k.moveTo(x + .5, 0); k.lineTo(x + .5, H); k.stroke(); }
+    for (var y = 0; y <= H; y += 20) { k.strokeStyle = y % 100 ? 'rgba(242,247,255,.06)' : 'rgba(242,247,255,.14)'; k.beginPath(); k.moveTo(0, y + .5); k.lineTo(W, y + .5); k.stroke(); }
+    k.strokeStyle = BPK.w; k.lineWidth = 2; k.strokeRect(20, 20, 920, 500); k.globalAlpha = .5; k.lineWidth = 1; k.strokeRect(28, 28, 904, 484); k.globalAlpha = 1;
+    txt(k, '传动装置设计图', 50, 64, '700 34px ' + SANS, BPK.w);
+    txt(k, 'BLUEPRINT · DWG NO. FC-19 · UNIT: mm', 50, 100, '500 15px ' + MONO, BPK.c);
+    var th = -0.6109, w = (TAU / 3) / C, ax = 250, ay = 330, bx = ax + Math.cos(th) * 180, by = ay + Math.sin(th) * 180;
+    bpGear(k, ax, ay, 18, 108, th + w * t, 6);
+    bpGear(k, bx, by, 12, 72, th + Math.PI - Math.PI / 12 - w * 1.5 * t, 4);
+    k.strokeStyle = BPK.o; k.fillStyle = BPK.o; k.lineWidth = 1.5;
+    k.beginPath(); k.moveTo(ax + Math.cos(3.49) * 118, ay + Math.sin(3.49) * 118); k.lineTo(110, 250); k.lineTo(50, 250); k.stroke();
+    txt(k, 'Ø216 · Z18', 50, 238, '600 15px ' + MONO, BPK.o);
+    k.beginPath(); k.moveTo(bx + Math.cos(-1.05) * 82, by + Math.sin(-1.05) * 82); k.lineTo(470, 128); k.lineTo(560, 128); k.stroke();
+    txt(k, 'Z12 · i=1.5', 472, 116, '600 15px ' + MONO, BPK.o);
+    k.save(); k.setLineDash([6, 6]); k.lineDashOffset = -t * 20; k.beginPath(); k.arc(ax, ay, 140, 2.2, 2.9); k.stroke(); k.restore();
+    var ea = 2.9; k.save(); k.translate(ax + Math.cos(ea) * 140, ay + Math.sin(ea) * 140); k.rotate(ea + Math.PI / 2); bpArrow(k, 0, 0, 1); k.restore();
+    var hx = 300 + 150 * Math.sin(ph), hy = 330 + 90 * Math.sin(ph * 2);
+    k.strokeStyle = BPK.o; k.lineWidth = 1.5; k.beginPath(); k.moveTo(hx - 16, hy); k.lineTo(hx - 5, hy); k.moveTo(hx + 5, hy); k.lineTo(hx + 16, hy); k.moveTo(hx, hy - 16); k.lineTo(hx, hy - 5); k.moveTo(hx, hy + 5); k.lineTo(hx, hy + 16); k.stroke();
+    k.beginPath(); k.arc(hx, hy, 5, 0, TAU); k.stroke();
+    rr(k, 40, 474, 232, 32, 4); k.fillStyle = 'rgba(18,58,107,.85)'; k.fill(); k.strokeStyle = BPK.c; k.lineWidth = 1; k.stroke();
+    txt(k, 'X ' + ((hx - 40) * .5).toFixed(2).padStart(6, ' ') + '  Y ' + ((540 - hy) * .5).toFixed(2), 54, 491, '500 15px ' + MONO, BPK.c);
+    var dp = eio(P(t, .3, 2.4)), out = 1 - eio(P(t, 5.4, 5.9)), y0 = 250;
+    var SEG = [[560, 60, 28], [620, 110, 46], [730, 40, 60], [770, 100, 40], [870, 50, 24]];
+    if (dp > 0 && out > 0) {
+      var ex = 545 + 395 * dp;
+      k.save(); k.globalAlpha = out; k.beginPath(); k.rect(530, 140, ex - 530, 230); k.clip();
+      k.save(); k.setLineDash([16, 4, 3, 4]); k.strokeStyle = BPK.c; k.lineWidth = 1; k.beginPath(); k.moveTo(545, y0); k.lineTo(935, y0); k.stroke(); k.restore();
+      k.strokeStyle = BPK.w; k.lineWidth = 2.2;
+      SEG.forEach(function (s) { k.strokeRect(s[0], y0 - s[2], s[1], s[2] * 2); });
+      k.beginPath(); k.moveTo(560, y0 - 22); k.lineTo(566, y0 - 28); k.moveTo(560, y0 + 22); k.lineTo(566, y0 + 28); k.moveTo(920, y0 - 18); k.lineTo(914, y0 - 24); k.moveTo(920, y0 + 18); k.lineTo(914, y0 + 24); k.stroke();
+      rr(k, 645, y0 - 12, 60, 24, 12); k.stroke();
+      k.save(); k.beginPath(); k.rect(730, y0, 40, 60); k.clip(); k.strokeStyle = BPK.c; k.lineWidth = 1;
+      for (var hh = -60; hh < 60; hh += 8) { k.beginPath(); k.moveTo(730 + hh, y0 + 60); k.lineTo(790 + hh, y0); k.stroke(); } k.restore();
+      k.restore();
+      if (dp < 1) { k.save(); k.shadowColor = BPK.c; k.shadowBlur = 14; k.fillStyle = BPK.c; k.fillRect(ex - 1.5, 150, 3, 210); k.restore(); }
+    }
+    var da = eo(P(t, 2.2, 2.9)) * out;
+    if (da > 0) {
+      k.save(); k.globalAlpha = da; k.strokeStyle = BPK.w; k.fillStyle = BPK.w; k.lineWidth = 1.2;
+      k.beginPath(); k.moveTo(560, y0 + 32); k.lineTo(560, 352); k.moveTo(920, y0 + 28); k.lineTo(920, 352); k.moveTo(560, 345); k.lineTo(920, 345); k.stroke();
+      bpArrow(k, 560, 345, -1); bpArrow(k, 920, 345, 1);
+      k.fillStyle = BPK.dk; k.fillRect(714, 334, 52, 22);
+      txt(k, String(Math.round(360 * eo(P(t, 2.3, 3.1)))), 740, 345, '600 17px ' + MONO, BPK.w, 'center');
+      k.beginPath(); k.moveTo(750, y0 - 60); k.lineTo(790, 168); k.lineTo(880, 168); k.stroke();
+      txt(k, 'Ø120 h7', 794, 157, '600 15px ' + MONO, BPK.w);
+      k.strokeStyle = BPK.o; k.beginPath(); k.moveTo(675, y0 - 6); k.lineTo(640, 168); k.lineTo(548, 168); k.stroke();
+      txt(k, '键槽 60×12', 548, 157, '600 15px ' + SANS, BPK.o);
+      k.restore();
+    }
+    var tx = 600, ty = 400; k.strokeStyle = BPK.w; k.lineWidth = 1.5; k.strokeRect(tx, ty, 320, 100);
+    k.beginPath(); k.moveTo(tx, ty + 40); k.lineTo(tx + 320, ty + 40); k.moveTo(tx, ty + 70); k.lineTo(tx + 320, ty + 70); k.moveTo(tx + 200, ty); k.lineTo(tx + 200, ty + 40); k.moveTo(tx + 160, ty + 40); k.lineTo(tx + 160, ty + 100); k.stroke();
+    txt(k, '齿轮传动轴', tx + 14, ty + 21, '700 20px ' + SANS, BPK.w);
+    txt(k, 'FC-19', tx + 260, ty + 21, '700 18px ' + MONO, BPK.c, 'center');
+    txt(k, '比例 1:2', tx + 14, ty + 56, '500 15px ' + SANS, BPK.w); txt(k, '材料 45 钢', tx + 174, ty + 56, '500 15px ' + SANS, BPK.w);
+    txt(k, '设计 非常AI', tx + 14, ty + 86, '500 15px ' + SANS, BPK.w); txt(k, '2026.12.13', tx + 174, ty + 86, '500 15px ' + MONO, BPK.w);
+    var sp = bk(P(t, 3.2, 3.6)) * out;
+    if (sp > 0) {
+      k.save(); k.globalAlpha = cl(sp) * .9; k.translate(842, 392); k.rotate(-.18); k.scale(1.6 - .6 * sp, 1.6 - .6 * sp);
+      k.strokeStyle = BPK.o; k.lineWidth = 3; k.strokeRect(-50, -18, 100, 36); k.lineWidth = 1; k.strokeRect(-45, -13, 90, 26);
+      txt(k, '已审核', 0, 1, '900 20px ' + SANS, BPK.o, 'center'); k.restore();
+    }
   };
 
   g.LOOKS = S; g.LOOKS_SIZE = [W, H, C];
