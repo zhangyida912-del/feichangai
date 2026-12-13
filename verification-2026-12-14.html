@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第28期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第28期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-14.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第28期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-14.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第28期核验记录
+核验日期：2026-12-14，Asia/Taipei。本期1条头条＋5条快讯，覆盖12月9日至11日（美国时间）的原始材料，头条为12月10日。前一天（12-13，美国周六到周日）各家日报基本停更，能回到发布方原文核对的新条目几乎没有，所以本期以 12-09 至 12-11 往期没写过的条目为主；工具只写 1 个，不凑数；今日趣闻没有找到能读到原始出处的轻松小新闻，省略。
+本次运行无人值守，网页由抓取子任务读取，链接均先取自网页搜索结果或已读页面中的链接；被拒（PROVENANCE_REQUIRED）的链接没有重试、没有绕路（见「未采用的线索」）。GitHub 仓库用 git clone --depth 1 读取。定时任务里没有 add_repo 工具，仓库是工作目录里已有的克隆（main 分支，已与 origin/main 同步），推送权限沿用现有配置。
+## 头条依据
+各家日报最新一期的头条：
+- The Neuron：12-11「Google, Meta aim AI at disease」（正文读到，12-13 缓存），头条把 Meta 脑信号模型、Google DeepMind AlphaFold Kinome、Dana-Farber 癌症「患者邻居」研究并列；12-12 为学院推广邮件，不是新闻
+- The Rundown AI：首页（12-13 缓存）没有 12-11 之后带日期的通讯，未能确认最新头条
+- TLDR AI：最新为 12-11，标题 SpaceX Colossus 3、Anthropic R&amp;D accelerates、Gemini Transcribe 1（后两条第25、27期已写）
+- Superhuman AI：12-13 周日特刊头条为 NASA 罗曼望远镜首批图像（非 AI）；12-12 机器人创业公司倒闭（经营类）
+- The Deep View：存档最新约 12-12「Your coding agents are still waiting for someone to ask」，只读到标题
+- Ben's Bites：搜索结果只找到 7 月旧文，最新一期未能确认
+结论：没有两家以上共同的头条。The Neuron 12-11 头条中的 AlphaFold Kinome 本站未写过，规模大、免费开放给科研，选为本期头条；Meta Universal Brain Model 放进快讯，Dana-Farber 研究未采用（见下）。
+## 01 AlphaFold Kinome（头条）
+出处：Google DeepMind 博客 https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/ （2026-12-10，署名 AlphaFold Kinome team）；EMBL 新闻 https://www.embl.org/news/science-technology/alphafold-database-to-integrate-kinase-data/ （2026-12-10 14:00 UTC）。均取自搜索结果。
+线索来源：The Neuron 12-11、RIO Rundown 与 AI/TLDR 12-13 汇总（MarkTechPost 报道）。
+状态「部分开放」依据：预测已放进 AlphaFold 数据库，但 EMBL 写明按 CC-BY-NC 供学术使用，DeepMind 写「at no cost for non-commercial research」，商业用途未开放或未说明，按保守选「部分开放」。
+原文核对要点：基于 AlphaFold 3，预测激酶会磷酸化哪个底物位点；「more than 150 million」条预测，覆盖人、小鼠、果蝇、线虫、芽殖酵母、裂殖酵母；与 EMBL-EBI 合作并入 AlphaFold 数据库；另有供 Antigravity 使用的 AlphaFold Kinome Science Skill；两种可信度：成对相互作用概率与五档位点可信度（Very Low 档建议弃权）；正确激酶通常排进前 12，湿实验多肽筛选为前 33，博客称名单缩短「nearly two-thirds」；最高档中位排名 5；只用人和小鼠数据训练，裂殖酵母 109 个激酶上中位排名 4；EMBL：「more than 95% of observed serine and threonine phosphosites」没有已知上游激酶，目前提供丝氨酸、苏氨酸数据。
+边界：配套预印本 PDF 未读，正文只写「预印本、未经同行评审」；所有准确率均标官方口径；商业授权未写，正文照写。
+## 02 Gemini 4 提示缓存计费调整（快讯）
+出处：Google AI Studio 缓存文档 https://aistudio.google.com/docs/caching （取自限定 Google 域名的搜索结果）。
+线索来源：ai-tldr.dev 12-11（引用 Gemini API changelog 12-11 条目）、AI/TLDR 12-13。
+日期说明：changelog 链接 ai.google.dev/...changelog#12-11-2026-upcoming-gemini-4-prompt-caching-updates 抓取被拒；按规则改搜「Gemini API changelog Gemini 4 prompt caching」，读到 aistudio.google.com/docs/changelog 的旧缓存（只到 10-26，没有这条）和 caching 文档（有完整条款）。公告日期 12-11 取自官方 changelog 锚点名，正文条款以 caching 文档为准。
+状态「仅预告」依据：变更 2027-01-12 才生效。
+原文核对要点：「Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate」；表中 gemini-4-neon、carbon、hydrogen、argon；读取「0.05x of your service tier's base input rate」；「default minimum window (TTL) of 5 minutes」；请求级 cache_control={"mode": "off"}，不写新缓存、按 1.0x 计、仍可读旧缓存；Interactions API 中该设置不随 previous_interaction_id 继承（正文未展开）；「Gemini 3 and earlier models: Caching behavior and pricing do not change」；「Batch jobs are not part of this change」，「for now」。
+边界：价格表 data/prices.json 记录的是标准输入／缓存读取／输出价，这次是未来的写入加价，未改表（见「价格表」）。
+## 03 Quest 化验结果接入 ChatGPT（快讯）
+出处：Quest Diagnostics 新闻稿 PDF https://s2.q4cdn.com/390454341/files/doc_news/Quest-Diagnostics-Expands-Access-to-Lab-Results-and-Patient-Scheduling-Through-ChatGPT-2026.pdf （2026-12-10，PR Newswire；取自搜索结果）。
+线索来源：AI/TLDR 12-13（Labcorp 新闻稿）、Unite.AI 12-10、Digital Trends。
+状态「部分开放」依据：只限美国，「is rolling out」。
+原文核对要点：「Through a collaboration with OpenAI」；美国 ChatGPT Free、Go、Plus、Pro 用户；用户「choose to connect」MyQuest 账号到 Health in ChatGPT，查看结果随时间变化、准备给医生的问题；在 ChatGPT 中查找 Quest 采血点并跳转 Quest 官网预约（约 2,000 个服务点）。
+边界：新闻稿没写数据保管方式，正文写「新闻稿没有写」，不引用媒体转述的 OpenAI 隐私说明；Labcorp 新闻稿抓取被拒，正文只写「媒体报道」；OpenAI 自己的 Health 页面未读。
+## 04 Cloudflare Clef 2（快讯）
+出处：Cloudflare 更新日志 https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/ （2026-12-11），Workers AI 日志列表页和 10-01 Clef 发布博客作背景。
+线索来源：MarkTechPost 12-12（经 RIO Rundown 12-13 汇总）。
+状态「可下载」依据：日志写明权重在 Hugging Face「under an Apache 2.0 license」。
+原文核对要点：模型 ID @cf/cloudflare/clef-2；「built on a new mixture-of-experts Qwen4 backbone」；每请求图片从 4 张到 32 张（每张单独作答时最多 12 张）；「$0.24 per million input tokens, with no charge for output tokens」，与 Clef 同价；问题类型、64 个问题上限和返回格式不变；约 100 ms、长输入最多快 2.7 倍；在其选取的测试中全面超过 Jev 1.14，ToolRet、BRIGHT 等项并非第一；不接受音频、视频（用 Clef-omni）；建议用自己的负载实测。
+边界：Hugging Face 模型页抓取被拒，参数量和文件大小未写；正文举的「该不该调用工具」「像不像钓鱼」是本站据其测试项目（When2Call、PhishNChips）所举例子。
+## 05 Meta Universal Brain Model（快讯）
+出处：git clone https://github.com/facebookresearch/universal-brain （唯一提交 2026-12-09 14:07 UTC「Initial commit」）读 README、LICENSE（MIT）与 paper/universal_brain_model.pdf（pdftotext 读摘要）。演示页 aidemos.atmeta.com 抓取被拒。
+线索来源：The Neuron 12-11、XenoSpectrum 12-09。
+状态「可下载」依据：xtiny、tiny、small、base 四个权重在 Hugging Face，README 写明首次使用自动下载、无需登录。
+原文核对要点：README「One foundation model for EEG, MEG, iEEG, fMRI and fNIRS」；编码器 1.6M／5.3M／21M／85M，large 308M「coming soon」；「the released checkpoints (v0.1) were trained on a subset of the pretraining studies」；代码 MIT、权重 CC BY-NC 4.0（non-commercial）。技术报告摘要：「more than 100,000 hours of recordings from over 35,000 individuals」；与 60 个模型在 NeuralBench（74 项任务）比较，「highest overall score on every device」，73% 的任务-设备组合进前三；「outperforms highly specialized architectures on ... epileptic seizure detection or image and text decoding」。
+边界：媒体报道的癫痫检测 75% 对 60% 等具体数字只见于二手报道和未读到的演示页，正文不写；「不是医疗产品」为本站提醒。
+## 06 Search Live 图文回答（快讯）
+出处：Google 博客 https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/ （2026-12-10，Search 产品经理 Tejas Mehta）。
+线索来源：Digital Trends（AI/TLDR 12-13 汇总）。
+状态「已上线」依据：「This update is now available globally」，脚注为所有支持 AI 模式的地区和语言。
+原文核对要点：Gemini 4 Live 模型；语音对话时屏幕显示可扫读的要点和网页链接；安卓和 iOS 的 Google App，点 Live 图标。
+边界：付费和限制原文未写；Gemini 4 Live 本身第18期已写，本条只写搜索里的新图文功能。
+## 今日趣闻
+省略。看过：OpenAI 硬件设备推迟（只有媒体报道）、LG 人形机器人表情屏（CES 预告，原文未读），都不够格或无法核对。
+## 今天可以试试
+本站自拟「拿到化验单，让AI帮你整理要问医生的问题」，呼应 Quest 接入 ChatGPT；cat 选「生活」。涉及健康，tip 写明 AI 不能代替医生诊断、不要据此自行加减药、参考范围以化验单为准、明显不适直接就医；提示词要求去掉个人信息、不下诊断、不推荐药物。检查脚本确认与提示词库无重复。
+## 好用工具
+1. Superintendent：git clone https://github.com/tanin47/superintendent 读 README 与 LICENSE（MIT，2026 Tanin Na Nakorn），最近提交 2026-12-12 10:18 UTC「Pivot query results (#152)」。README 要点：CSV、Parquet 导入，连接 PostgreSQL、MySQL、SQL Server、SQLite、ClickHouse、Snowflake；导入时清理列名、识别类型；表格内逐格编辑并逐次确认；「Work with Claude Code and Codex in the app」，内置 MCP 服务器；「Queries run locally. Nothing is uploaded, and there's no account」；经 Aptabase 收集匿名功能使用和错误码；「Superintendent is free and open source」；Mac、Windows、Linux（.deb、.rpm）；官网 superintendent.app 为 README 所列下载地址（官网页面本身未另行抓取）。
+线索：Product Hunt AI 日报（HuggerHustle/ai-radar #461，12-12），上期因未读官方材料未写，本期改读官方仓库。
+透视功能只见于提交记录，不确定是否已进正式版，正文改写为「仓库仍在频繁更新」。tag 中「国内能否直接用官网没写」照实写。
+没凑第二个工具：Floodlight（标 Beta，自述未正式可用）、Weaver、Roma、Tabifai、Tickabee、Brandfetch for ChatGPT（只读到 Product Hunt 日报的一句话，未读官网）。
+## GitHub 精选：GoogleChrome/modern-web-guidance
+git clone --depth 1 读取 README.md、LICENSE（Apache License 2.0）、目录结构；最近提交 2026-12-07 14:53 UTC「Release v1.0.4」。另 clone 源码仓库 GoogleChrome/modern-web-guidance-src（最近提交 2026-12-13）核对维护说明。维护者：Google Chrome 官方组织，README「Stewarded by the Google Chrome, Microsoft Edge, Mozilla Firefox, and MDN teams」。线索：GitHub 周趋势第三方统计（YunhaoDou/github-weekly-trending，列出源码仓库）。
+README 要点：how 照抄「npx modern-web-guidance@latest install」，需 Node.js 22+；search、retrieve、legacy-scan 命令；约 280 个现代网页特性；Origin Trial 与不稳定特性指南默认锁定，需明确同意解锁；「When online, it sends anonymous usage telemetry」，收集安装次数、调用智能体名称、指南 ID、智能体生成的搜索词，「Raw user prompts are not collected」，可 --telemetry=false、.mwgrc 或 DISABLE_TELEMETRY=1 关闭；评测表 Dec 6 claude_code（opus-5-5）54%→93%、antigravity_cli（gemini-4-argon）55%→98%；代码 Apache 2.0，指南内容 CC-BY 4.0；支持 Claude Code、Codex、Copilot CLI、Antigravity 等安装方式。
+为什么入选：官方组织、许可清楚、用途和安装写清、近期发布新版；未写停止维护或仅限企业版；不需要付费、不需要关闭安全设置。README 无单独免责声明，safety 按许可写「原样」提供。
+看过没选：google-deepmind/science-skills（官方，但 main 最近提交 11-10，未见 AlphaFold Kinome 技能，不算新）；facebookresearch/universal-brain（已作快讯）；MiniMax-AI/MFlashKV（依赖昇腾硬件、博客未写许可）；hindsightai/hindsight、langbot-app/LangBot（未读 README）；ShihMengLi/casual_exo2ego（论文代码，需约 113GB 权重和 H200，用作论文佐证）。
+## 今日论文：Casual Exo2Ego
+git clone 公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers（最近提交 2026-12-13 12:01 UTC），读 data/daily/2026-12-13.json（50 篇；stars 为该仓库记录的点赞／星标数，部分含 GitHub 星）。前几名：KTransformers-FineTune 19.8k、Qwen-SVG 2.97k（第25期已写）、Code as Pixels 258、3D Coding 综述 218、4K4World 123、Casual Exo2Ego 78。KTransformers-FineTune 偏底层训练工程，Code as Pixels 摘要只有一句自夸跑分，未选。
+选「Casual Exo2Ego: From Third-Person Recordings to First-Person Videos」（https://huggingface.co/papers/2612.16424）：普通人最容易理解。核对（数据文件中的摘要）：「generates a first-person video from a single third-person recording, even when the filming camera moves」；用场景 3D 结构和人物动作估计第一视角相机路线并引导生成；在 Ego-Exo4D、Nymeria 上「improves visual fidelity and video quality」；DAVIS 野外视频演示。另 clone 作者代码仓库读 README：权重约 113 GB，「Tested on an NVIDIA H200」。
+边界：摘要没有具体数字，正文不写数字；数据文件未写机构，正文不写机构（README 列有作者单位，未用）。
+## AI小词典：激酶
+glossary.html 与 data/glossary_extra.json 中无「激酶」。「人体大约有 500 多种激酶」为通识经验数字，写「大约」；例子结合头条官方口径「通常排进前 12」。
+## 模型榜单
+https://artificialanalysis.ai/en/leaderboards/models （链接取自搜索结果；12-13 18:55 UTC 缓存，12-14 查看；页面约前 34% 逐字读取，榜单前列在其中）：Claude Fable 5.2 Max 65／$26.54；GPT-6.3 Astra Max 64／$6.13；Gemini 4 Neon Xhigh 62／$6.44；Gemini 4 Carbon High 60／$7.76；Claude Opus 5.5 Max 59／$10.04；GPT-6.2 Sol Max 57／$1.01。第 7–11：Claude Sonnet 5.5 Max 55、Gemini 4 Hydrogen Xhigh 54、GPT-6.1 Terra Max 51、Gemini 4 Argon High 51、Muse Wonder Full Max 50。国内：MiniMax-M4 Max 47、Kimi K3.1 Pro 47、Qwen4 Max 43、GLM-5.4 Max 42、Step 5 40。前 6 与上期完全相同。AIHOT 排行榜抓取被拒，未重试。
+## 价格表
+data/prices.json 本期未改：Gemini 4 缓存写入加价 2027-01-12 才生效，且价格表不记录缓存写入价；Clef 2（每百万输入 $0.24、输出免费）不是主流对话模型 API，未入表。Gemini 4 Hydrogen 一行的 src 仍指向本站，本次未找到可读的官方定价页，暂不改。
+## 未采用的线索
+Dana-Farber 泛癌「患者邻居」研究（The Neuron 头条之一）：研究项目，未读原文，不写。
+OpenAI openai/math 仓库新增 12 篇 AI 写的数学稿（宣称黎曼猜想推广、abc 猜想证明）：争议很大、数学界质疑，本站无法核对，不写。
+Codex Persistent 模式细节（The Decoder 12-13）：GPT-6.3 Astra 第26期已写，不重复。
+Gemini 新增连接应用、预告 Apple Health：读到的官方博客是 9-23 旧文，12 月新文未读到，不写。
+Google 将默认关闭 K-12 学生账号 AI：只有媒体转述，未读到官方原文，不写。
+MiniMax MFlashKV（12-07）：依赖昇腾硬件、偏底层基础设施，官方博客未写许可，不写。
+Anthropic 预训练数据植入错位研究、Latent Labs Latent-X3、Meta PSIVal、Stanford 智能体团队研究、ACE Music V1 Flash：只见于汇总站或未读官方原文，留待后续。
+Labcorp 接入 ChatGPT 新闻稿、Hugging Face Clef 2 页、Meta 演示页、Gemini API changelog、The Decoder、TechCrunch、The Verge 首页、AIHOT 排行榜：抓取被拒（PROVENANCE_REQUIRED），未重试、未绕路。
+融资、并购、数据中心、政策法案（Black Forest Labs 收购 mimic、Exa 融资、TRACE 法案、白宫网络安全备忘录、英国 AI 安全标准草案等）：不在范围。
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-14.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>

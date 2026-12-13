@@ -14,13 +14,21 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-13.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-14.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb"><a href="library.html">资料库</a> / GitHub 开源精选</nav>
-<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 19 个 · 每天更新</span></section>
+<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 20 个 · 每天更新</span></section>
 <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
 <div class="grid"><article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">GoogleChrome/modern-web-guidance</h3></div></div>
+<p style="font-size:15px">Google Chrome 团队做的编程智能体技能包，README 写明由 Chrome、Microsoft Edge、Mozilla Firefox 和 MDN 团队共同维护，12 月 7 日发布 1.0.4 版。它解决的问题是：AI 学过的网页代码大多是老写法，经常为了一个弹窗、一个动画塞进一大坨 JavaScript，其实现在浏览器原生就能做。装上后，智能体写网页时会先查它收录的约 280 个现代网页特性指南（布局、动画、表单、性能、无障碍、浏览器内置 AI 等），还会附上兼容性和退路写法；也能扫描整个项目找出可以换掉的老代码。官方自测：Claude Code（Opus 5.5）完成网页任务的通过率从 54% 提到 93%，Antigravity（Gemini 4 Argon）从 55% 提到 98%（官方口径，未实测）。支持 Claude Code、Codex、GitHub Copilot、Antigravity 等。</p>
+<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>做网页前端的开发者，尤其是常让编程智能体写页面、又嫌它写得臃肿过时的人；想把老项目升级到现代写法的团队。</p><pre>npx modern-web-guidance@latest install</pre>
+<p class="preview" style="-webkit-line-clamp:unset">📄 Apache-2.0（代码）；指南内容 CC-BY 4.0 · 🕒 2026-12-07 · 👤 Google Chrome 团队（官方 GitHub 组织 GoogleChrome）<br>⚠️ 安装命令会用 npx 下载并运行一个命令行工具（需要 Node.js 22 或更高），交互式向导会把技能装进你的编程智能体；平时它只把指南文字交给智能体，legacy-scan 命令会读取你指定目录里的代码找老写法。README 说联网时会在后台发送匿名使用数据，包括安装次数、调用的智能体名称、查过的指南编号和智能体生成的搜索词，不收集你的原始提示词；可以加 --telemetry=false、在 .mwgrc 里设 &quot;telemetry&quot;: false 或设环境变量 DISABLE_TELEMETRY=1 关掉。实验性和不稳定特性的指南默认锁住，要你明确同意才会解锁。README 没有另写免责声明，按 Apache 2.0 许可「原样」提供，智能体照着改出的代码仍要自己复核。</p>
+<div class="foot"><span>第28期推荐 · <a href="news/2026-12-14.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/GoogleChrome/modern-web-guidance" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
 <div class="top"></div><div class="inner">
 <div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">fluxcd/agent-skills</h3></div></div>
 <p style="font-size:15px">Flux CD 项目维护者做的官方 AI 技能库，12 月 10 日刚合并 0.5.0 版的发布准备。Flux 是 Kubernetes 上常用的 GitOps 工具（用 Git 仓库里的配置文件来自动管理集群）。库里有三个技能：gitops-knowledge 回答 Flux 问题、生成最新写法的 YAML 配置；gitops-repo-audit 审查你的 GitOps 仓库结构、安全和运维准备度，出一份按优先级排好的报告；gitops-cluster-debug 借助 Flux 的 MCP 服务器排查线上集群里部署失败的问题，还能预览一处改动提交后会对集群产生什么影响。支持 Claude Code、Codex、GitHub Copilot 等。</p>
@@ -197,7 +205,7 @@ bun start</pre>
 <p class="lib-note">Skill 和 MCP 服务器可能会在你的电脑上运行代码、读写文件。安装前先看代码、限制权限；本站推荐不收费。</p>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-13.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-14.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>
