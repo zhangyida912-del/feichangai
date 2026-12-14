@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第29期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第29期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-15.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第29期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-15.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第29期核验记录
+核验日期：2026-12-15，Asia/Taipei。本期1条头条＋2条快讯，原始材料为12月12日至14日，头条为12月14日。快讯只有2条：12-13 至 12-14 能回到发布方原文核对、往期又没写过的条目不多，其余线索官方页打不开或不在范围（见「未采用的线索」），不凑数。今日趣闻和好用工具本期省略（原因见下）。
+本次运行无人值守，网页由抓取子任务读取，链接均先取自网页搜索结果或已读页面中的链接；被拒（PROVENANCE_REQUIRED、robots 或 client_error）的链接没有重试、没有用 curl 等绕路，按规则改搜「站点名＋标题关键词」再试一次。GitHub 仓库用 git clone --depth 1 读取（huggingface.co 在本环境网络白名单之外，未克隆）。定时任务里没有 add_repo 工具，仓库是工作目录里已有的克隆（main 分支，已与 origin/main 同步）。
+
+## 头条依据
+各家日报最新一期的头条：
+- The Neuron：12-14 每日汇总头条为 OpenAI 12 篇数学手稿（扩展黎曼猜想、abc 猜想等），其余要闻为 GPT-6.3 Astra 持久推理、用俄罗斯方块等游戏拖慢 AI 网络攻击、英伟达 Nanolize
+- The Rundown AI：12-14 通讯头条「GPT-6.3 Astra wins back the crowd」（GPT-6.3 Astra）
+- TLDR AI：12-14 期，标题为 GPT-6.3 Astra、Inkling 2 Mini Base、abc 猜想
+- Superhuman AI：12-14 期头条 GPT-6.3 Astra
+- The Deep View：存档最新一条「OpenAI bets its best model can be its default」（GPT-6.3 Astra 相关，只读到标题）
+- Ben's Bites：能读到的最新一篇是 2025-12-23 的年终文章，最新一期未能确认
+结论：Rundown、Superhuman、Deep View、TLDR 的头条都是 GPT-6.3 Astra，但第26期已作头条完整写过（价格、额度、持久模式），不重复。第二个共同话题是 OpenAI 数学手稿（Neuron 头条、TLDR AI 标题之一），本站放进快讯。各家日报出刊后，DeepSeek 于 12-14 上线 V4.1-Flash-1214（网页、App、API 同步，价格不变，新增电脑操作），对国内普通用户和开发者影响最大，选为本站头条。
+
+## 01 DeepSeek V4.1-Flash-1214（头条）
+出处：DeepSeek API 文档更新日志 https://api-docs.deepseek.com/zh-cn/updates （及英文版 /updates，2026-12-14 条目「DeepSeek-V4.1-Flash-1214 Update」）；定价页 https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ 与英文版 https://api-docs.deepseek.com/quick_start/pricing ；电脑操作指南 https://api-docs.deepseek.com/zh-cn/guides/computer_use/ （更新日志内链接）。更新日志与定价页链接取自搜索结果。
+公告日期：2026-12-14。
+线索来源：哔哩哔哩「AI晚报」12-14、VentureBeat 12-14、TestingCatalog 12-14、新浪 AI 热点小时报 12-14。
+状态「已上线」依据：更新日志写明新版「now live across Web, App &amp; API」，调用 deepseek-flash 即为最新模型。
+原文核对要点：更新日志——使用 deepseek-flash 访问最新模型；「API calling method and pricing remain unchanged」；相对 V4.1-Flash-1017 是「性能—时间」帕累托改进，并行工具调用减少等待，总输出长度与上一版相近；跑分 Terminal Bench 4.1 61.1、Terminal Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3、THU-ResearchMath 65.7；编程智能体分数用 Claude Code 框架测；THU-ResearchMath 为清华大学 65 道研究级数学题私有测试集；电脑操作需授予权限、给出清晰指令，支持 DeepSeek Harness、Codex、Claude Code、OpenCode，后端 DSH CUA、Trycua、Codex CUA；在英伟达 GPU 与昇腾 950DT 上联合训练。英文定价页（显示模型版本 DeepSeek-V4.1-Flash-1214）——deepseek-flash 高峰价每百万 token：命中缓存 $0.006、未命中 $0.3、输出 $1.2，低谷半价；高峰为周一至周五 UTC 01:00–04:00、06:00–10:00（不含中国法定节假日），其余时段及周末、节假日全天为低谷；上下文 1M，最大输出 384K；旧名 deepseek-v4-flash、deepseek-v4-flash-vision-exp 仍接受，由新版处理。中文定价页（缓存仍标 V4.1-Flash-1017，价格以人民币列出）——高峰输入未命中 2 元、命中 0.04 元、输出 8 元，低谷 1 元／0.02 元／4 元；高峰为北京时间工作日 9–12、14–18 点，与英文页一致；更新日志写明价格不变，正文据此用人民币价。电脑操作指南——1214 及后续版本支持，1017 和 V4-Pro 未专门训练，「不建议使用」；DeepSeek Harness 内置该功能「默认关闭」，在侧栏「插件」→内置插件配置中开启；支持 macOS 14 及以上和 Windows 11 x64，不支持 WSL，部分系统应用不支持，Windows 锁屏和 UAC 弹窗会阻断；每个应用需用户点「允许」，智能体只能操作已授权应用；授权前确认应用条款允许自动操作；MCP 方式下 DSH_CUA_CONSENT 设为 allow 会自动同意全部请求，无人值守时有风险；Claude Code 通过 MCP 接入。
+边界：官方新闻页 news261214 与 Hugging Face 模型页抓取失败（client_error），DeepSeek 的 X 帖子被 robots 拒绝，均未重试；权重 MIT 许可、Hugging Face 与魔搭开放、总参数约 7630 亿、权重超 500GB 只见于 VentureBeat 和 TestingCatalog，正文写明「媒体报道」「本站没读到模型页」；上一版跑分（如 OSWorld 74.9）只见于媒体，正文不写；「和最强闭源模型仍有差距」的说法只见于媒体转述，不写。跑分标「官方口径，未实测」。
+价格表：data/prices.json 中 DeepSeek V4.1 Flash 一行（deepseek-flash，高峰 $0.3／$0.006／$1.2）与定价页一致，价格未变，未改表。
+
+## 02 OpenAI Skydive（快讯）
+出处：OpenAI 博客「Meet Skydive」https://openai.com/index/meet-skydive/ （2026-12-14）；OpenAI 开发者社区公告 https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315 （2026-12-14）。均取自搜索结果。
+线索来源：TechCrunch 12-14；The Deep View 首页。
+状态「部分开放」依据：只在 macOS 桌面 App，逐步推给 EEA、英国、瑞士以外的 Pro 用户及全球 Business Premium 用户；Windows 与上述地区「soon」。
+原文核对要点：说话或打字下指令，可看屏幕、点击、输入、跨应用操作，可在屏幕上画标注；能力来自 GPT-6 模型家族在电脑操作速度、准确性和对齐上的进展；从 ChatGPT 与 Codex 用量额度中扣，全部用于 Skydive 时每周约 Pro 100 为 5 小时、Pro 200 为 10 小时、Pro 500 默认速度 25 小时、最快档 2.7 小时，Business Premium 5 小时；动作响应比现有电脑操作（GPT-6.1 Terra，Fast 档）快 17 倍（最快档 26 倍）；OSWorld 2.1 准确率相近，每题约 2 分钟对 11 分钟；可点停止按钮、连按两下 Esc 或用启动快捷键停止，移动鼠标即可接管；发送消息、永久删除文件等操作前暂停几秒请用户确认；使用期间不保存图像、视频和麦克风音频，安全检查标记时可能保留提示和语音的文字记录、屏幕内容的文字摘要和操作记录。
+边界：Pro 各档月费（100／200／500 美元）按 OpenAI 博客额度表中的档位名写；系统卡附录和帮助中心文章未读；TechCrunch 所写「每分钟点击 300 次」未在官方页读到，不写；「国内用户用不了」为本站说明（ChatGPT 未在中国大陆提供服务）。
+
+## 03 OpenAI 数学手稿与扩展黎曼猜想的独立检查（快讯）
+出处：git clone https://github.com/openai/math （最近提交 2026-12-12 09:28 PST「Merge pull request #8 … update-12-12」），读 README.md、history.md、lean/formalization.yaml、ExtendedRiemannHypothesis 手稿目录 README；git clone https://github.com/mrubinst/openai-erh-lean-check （最近提交 2026-12-12 22:19 UTC），读 README.md、body.html、state.json、STAGES、our_axioms.out。
+线索来源：The Neuron 12-14 头条、TLDR AI 12-14、The Rundown 12-14「Everything else」、The Decoder 12-13、FreshSynapse 12-13、WinBuzzer 12-14。
+状态「研究」依据：未经同行评审的研究手稿。
+原文核对要点：history.md 12-12 条目「We have added a total of twelve new manuscripts」，含 Schanuel、abc（显式界）、Vojta、Zilber–Pink、扩展黎曼猜想等；扩展黎曼猜想手稿 README：对每个数域 K，戴德金 ζ 函数在 0&lt;Re s&lt;1 的零点实部为 1/2，K=ℚ 即黎曼猜想；README：未发布内部模型产出，「raw research data」，部分未形式化结果可能有问题；10-07 条目撤回 3 篇手稿。formalization.yaml 列有 ExtendedRiemannHypothesis 与 ClassicalABC 的 Comparator 配置。history.md 注明 12-07 Levent Alpöge 宣布与同事用 Claude 在部分同类问题上得到结果（正文未展开）。Rubinstein 检查仓库：仓库提交 0a7d702；1,083 个模块 build_errors=0、replay_ok=1083；内核 lean、paranoid、nanoda、conleche、conron 通过，lean4lean 首次失败（exit 1），换成匹配 Lean v4.34 的构建后通过并检查 820,536 条声明；comparator 两个挑战文件均「Your solution is okay!」；五个定理只依赖 propext、Classical.choice、Quot.sound；页面写明「Reading the statements is a human task」，结论建立在 Lean 内核可靠、Mathlib 定义含义正确之上，且「nothing about the manuscript beyond the fact that its main theorem is true」；手稿 145 页。
+边界：Rubinstein 的检查页 https://www.math.uwaterloo.ca/~mrubinst/openai_erh/ 抓取被拒，改读其 GitHub 仓库；MIT Andrew Sutherland 的检查页未读，正文写「媒体报道」；Rubinstein 的单位（滑铁卢大学）只见于媒体和其网址，正文未写单位；数学家 Abhishek Saha 的评价只见于 The Decoder，正文只概括为「有数学家公开说它读起来很陌生」，不引原话。Wikipedia「Alpöge's proof of the Riemann hypothesis」页面 url_not_found。
+
+## 今日趣闻
+省略。看过 Tracebit 用俄罗斯方块等游戏诱饵拖慢 AI 攻击智能体（BleepingComputer 12-13）：Tracebit 官方博客读到的是 6 月的旧文，没有游戏相关内容，研究微站 agentic.tracebit.com 抓取被拒，无法回到原文，不写。
+
+## 今天可以试试
+本站自拟「交给AI操作电脑前，先写一份任务说明书」，呼应头条和 Skydive 的电脑操作；cat 选「工作」。不涉及健康、法律、钱的专业判断；tip 提醒先用测试账号和不重要的文件试、涉及钱／发消息／删文件要人工确认、不要把密码写进提示词。检查脚本确认与提示词库无重复。
+
+## 好用工具
+本期省略。看过：OpenFace（MIT，git clone github.com/openface-ai/openface，最近提交 12-14，v0.4.3）——维护者只署「OpenFace Contributors」、主打「抗审查」并带 Tor 镜像和默认询问后台做种，官网 openface.co 抓取被拒，拿不准，不推荐；DocsAlot、SoftSync（The Neuron Treats to Try）——只读到 Product Hunt 与第三方目录，DocsAlot 8 月已上线，不算新；Phonon Nano（Fermion Research 8.4MB 语音识别）——官方页抓取被拒。
+
+## GitHub 精选：deepseek-ai/deepseek-harness
+git clone --depth 1 读取 README.md、README.zh.md、SAFETY.zh.md、LICENSE（MIT，Copyright (c) 2026 DeepSeek）、docs/user/guide/providers.zh.md、package.json（版本 0.3.0-rc.2）；最近提交 2026-12-14 15:48 +0800「Merge pull request #10513 … sync-release-dsh-0.3.0-0.3.0-rc.2-to-master」。维护者：DeepSeek 官方组织 deepseek-ai。线索：DeepSeek 电脑操作指南中的 DeepSeek Harness。
+README 要点：how 照抄「npx @deepseek-ai/dsh web」，默认在 http://127.0.0.1:3080 启动 Web UI 并打开浏览器；「开发者预览」阶段，「未来将出现破坏兼容性的变更」。providers 指南：设置→模型填 DeepSeek API 密钥，密钥只写，存于 $DSH_HOME/.credentials.yaml；可添加 anthropic、openai、moonshotai（Kimi）、zai（GLM）等第三方提供商或自定义兼容接口。电脑操作「默认关闭」、系统要求取自官方电脑操作指南。SAFETY.zh.md：实验性开发者预览软件，未经安全审计，不得视为安全或可用于生产环境；可执行模型生成的代码与命令、加载第三方插件，访问开放给它的网络、进程、凭据和文件；沙箱与审批不保证隔离；建议最小权限、一次性虚拟机或容器、备份文件、勿暴露敏感凭据、运行前检查插件和命令；MIT 不附带保证、不承担责任——safety 字段据此转述。
+为什么入选：官方组织、MIT、README 写清用途和安装、当天仍在更新，与头条直接相关；未写停止维护或仅限企业版；框架本身免费，模型 API 按各家价格计费，不需要关闭安全设置。因自述为开发者预览，desc 与 safety 都写明。
+看过没选：NVlabs/nanolize（第23期已推荐过，检查脚本报重复）；deepseek-ai/deepseek-recipe（官方、MIT，但最近提交 10-20，面向自建推理服务的底层库，受众太窄）；QwenLM/Qwen-Image-2.1（模型 9 月已发布，本次只是技术报告上了 Hugging Face 每日论文，不算新）；openface-ai/openface（见上）；mrubinst/openai-erh-lean-check（检查记录，不是给读者用的工具，作快讯佐证）。
+
+## 今日论文：SwingState
+git clone 公开仓库 AtharvaDomale/Daily-HuggingFace-AI-Papers（最近提交 2026-12-14 12:51 UTC），读 data/daily/2026-12-14.json（35 篇，stars 为该仓库记录的点赞／星标数）。前几名：Qwen-Image-2.1 技术报告 2.35k（模型 9 月已发布）、Loxi-Edit 108（直播实时换人，深度伪造风险大，不选）、Robota-RSI 58、X-Live 45、MolParser-2-Evolving 42（偏专业）。选「SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions」（https://huggingface.co/papers/2612.17741，6）：普通人最容易理解意义。
+核对（数据文件中的摘要）：七个语言模型在 2026 美国中期选举前五周预测 506 场选举；Polymarket 价格的平均 Brier loss 在五周里低于每个智能体，「even after agents see its prices」；智能体常无法制定并执行具体搜索计划、不能随新信息校准、过早停止研究；强制多搜一次使 Brier loss 降低 0.92 分；Claude Opus 5.5 预测最好但搜索差，GPT-6 Luna 搜索加 Opus 阅读在难预测选举上优于任何单个模型；公开 121,236 条预测和 23,465 条搜索记录。
+边界：数据文件未写机构，正文不写机构；「0.92 分」的单位按摘要原样，正文只写「明显变好」；只写研究结论，不涉及任何选举立场。
+
+## AI小词典：电脑操作（Computer Use）
+glossary.html 与 data/glossary_extra.json 中无此词条（已有「工具调用」「智能体」）。例子结合头条（DeepSeek 逐个应用授权）和快讯（Skydive 动鼠标接管、发消息删文件前确认），均来自本期已核对的官方材料。没有经验数字。
+
+## 模型榜单
+本期没能读到榜单：https://artificialanalysis.ai/en/leaderboards/models 与备用的 https://aihot.news/leaderboard 抓取均被拒（PROVENANCE_REQUIRED），未重试；改搜后读到 Artificial Analysis 首页 https://artificialanalysis.ai/?ref=bravr （12-14 10:09 UTC 缓存），只有图表标签（Intelligence Index v5.0.2、Cost per Task），文字里没有各模型分数，另有 12-11 动态「OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task」。生成程序要求榜单字段，表格沿用第28期核对过的数据（12-14 查看、12-13 缓存），note 写明不是今天的最新排名。
+
+## 价格表
+data/prices.json 本期未改：DeepSeek V4.1 Flash 价格经官方定价页核对未变（定价页已显示 1214 版本）；Skydive 不单独收费。Gemini 4 Hydrogen 一行的 src 仍指向本站，本次未找到可读的官方定价页，暂不改。
+
+## 未采用的线索
+GPT-6.3 Astra（Rundown、Superhuman、Deep View、TLDR 头条）：第26期已写，不重复。
+Anthropic 风险报告更新（Model 7）：第27期已写。
+Inkling 2 Mini Base、Clef 2、Meta Universal Brain Model：第27、28期已写。
+Anthropic Institute「Your thoughts on AI 2026」49 万人访谈（12-10）：结果页 institute.anthropic.com 抓取被拒，读到的 anthropic.com 页面只是 9 月的征集说明，不写。
+Meta Brain Perception Decoder（从 fMRI 重建电影片段，Rundown 12-14）：只读到 OfficeChai 报道，未找到 Meta 官方页，代码未发布，不写。
+英伟达 Nanolize：第23期已作 GitHub 精选。
+Meta PSIVal 长周期个人智能体测评、Fermion Research Phonon Nano：官方页抓取被拒，改搜也只找到二手报道，不写。
+密码学研究者联名信（cryptography-letter.ai）：官方页抓取被拒，只读到 CircleID 报道，且偏政策，不写。
+ACE Music V1 Flash（12-11）：只找到第三方报道，未找到官方发布页，不写。
+PostHog 遭攻击、329 个 AI 服务密钥被盗：安全事件，不在本站范围；开发者可自行查看 PostHog 官方博客。
+Google Gemini 智能体加入 OpenAI 模型预览（预告为 12-14 当周）：只见于媒体，未读到 Google 官方新消息。
+Search Smuggling、Superpowers 插件测评、TRACE 法案评论、百度／腾讯／阿里芯片取证、Qwen4-35B-A3B 在 GB10 上的测评等：博客评论或政策，不在范围。
+融资、营收、人事（Nvidia 黄仁勋薪酬、OpenAI 营收、TIME 年度人物、Tapstitch、Beacon Photonics 融资等）：不在范围。
+抓取被拒或失败、未重试：DeepSeek 新闻页 news261214、Hugging Face DeepSeek-V4.1-Flash-1214 模型页、DeepSeek X 帖子、arxiv 2612.10354、Artificial Analysis 榜单页、AIHOT 排行榜、Rubinstein 检查页（uwaterloo）、institute.anthropic.com、tracebit 研究微站、fermionresearch.com、research.meta.ai、cryptography-letter.ai、openface.co、aitop100 日报。
+
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-15.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>

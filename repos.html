@@ -14,13 +14,21 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-14.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-15.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb"><a href="library.html">资料库</a> / GitHub 开源精选</nav>
-<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 20 个 · 每天更新</span></section>
-<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
-<div class="grid"><article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 21 个 · 每天更新</span></section>
+<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
+<div class="grid"><article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">deepseek-ai/deepseek-harness</h3></div></div>
+<p style="font-size:15px">DeepSeek 官方开源的智能体框架 DeepSeek Harness（命令名 dsh），也就是今天头条里「电脑操作」功能的官方入口。它在本机起一个网页界面，你在里面配好模型的 API 密钥，就能让智能体读写文件、跑命令、调用插件；新版的自动电脑操作作为内置插件提供，默认关闭，打开后可以在 macOS 14 以上和 64 位 Windows 11 上逐个授权应用给它操作。整个框架走「一切皆插件」的设计，除了 DeepSeek，也能接 Anthropic、OpenAI、Kimi、GLM 等第三方或自建的兼容接口。12 月 14 日刚同步了 0.3.0 候选版。注意它自称「开发者预览」，正在快速迭代，以后会有不兼容的改动。</p>
+<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>想亲手试试 DeepSeek 新版电脑操作、又愿意折腾的开发者；想要一个能换不同模型、能自己写插件的开源智能体框架的人。</p><pre>npx @deepseek-ai/dsh web</pre>
+<p class="preview" style="-webkit-line-clamp:unset">📄 MIT · 🕒 2026-12-14 · 👤 DeepSeek（官方 GitHub 组织 deepseek-ai）<br>⚠️ 需要 Node.js；命令会用 npx 下载并运行 dsh，在本机 127.0.0.1:3080 启动网页界面并自动打开浏览器。API 密钥只写不读，保存在本机的 .credentials.yaml 文件里；用 DeepSeek 或其他家的 API 按各自价格收费。官方安全说明写得很直白：这是实验性的开发者预览软件，没有经过安全审计，不能当成安全或可用于生产环境的软件；它会执行模型生成的代码和命令、加载第三方插件，能访问开放给它的网络、进程、凭据和文件，模型出错、程序缺陷、恶意输入或不可信插件都可能损坏电脑、改删文件或泄露数据；沙箱和审批提示能降低风险但不保证隔离。官方建议只给最小权限，优先放在一次性虚拟机或容器里跑，提前备份文件，别暴露敏感凭据，运行前先检查插件和要执行的命令。按 MIT 许可提供，不附带任何保证，造成的损失作者不承担责任。</p>
+<div class="foot"><span>第29期推荐 · <a href="news/2026-12-15.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
 <div class="top"></div><div class="inner">
 <div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">GoogleChrome/modern-web-guidance</h3></div></div>
 <p style="font-size:15px">Google Chrome 团队做的编程智能体技能包，README 写明由 Chrome、Microsoft Edge、Mozilla Firefox 和 MDN 团队共同维护，12 月 7 日发布 1.0.4 版。它解决的问题是：AI 学过的网页代码大多是老写法，经常为了一个弹窗、一个动画塞进一大坨 JavaScript，其实现在浏览器原生就能做。装上后，智能体写网页时会先查它收录的约 280 个现代网页特性指南（布局、动画、表单、性能、无障碍、浏览器内置 AI 等），还会附上兼容性和退路写法；也能扫描整个项目找出可以换掉的老代码。官方自测：Claude Code（Opus 5.5）完成网页任务的通过率从 54% 提到 93%，Antigravity（Gemini 4 Argon）从 55% 提到 98%（官方口径，未实测）。支持 Claude Code、Codex、GitHub Copilot、Antigravity 等。</p>
@@ -205,7 +213,7 @@ bun start</pre>
 <p class="lib-note">Skill 和 MCP 服务器可能会在你的电脑上运行代码、读写文件。安装前先看代码、限制权限；本站推荐不收费。</p>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-14.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-15.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>
