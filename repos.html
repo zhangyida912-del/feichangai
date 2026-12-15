@@ -14,13 +14,21 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-15.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-16.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb"><a href="library.html">资料库</a> / GitHub 开源精选</nav>
-<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 21 个 · 每天更新</span></section>
-<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
-<div class="grid"><article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 22 个 · 每天更新</span></section>
+<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
+<div class="grid"><article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">facebookresearch/code-proof</h3></div></div>
+<p style="font-size:15px">Meta 研究团队开源的代码检查技能：让你的编程智能体用 Lean（能让电脑逐步核对证明的语言）去找代码里的漏洞。它分三档：breeze 几分钟查几个函数，什么语言都行，发现问题会回到真实代码上重放一遍，确认不是误报；flight 查跨很多函数的问题，要几天到几周；cert 只针对 C 语言，能在限定范围内证明「没有未定义行为」。每份报告都会写明查了什么、没查什么。新手从 breeze 开始就好。</p>
+<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>用 Claude Code、Codex、Cursor、Gemini CLI 等写代码，想给关键函数多加一道检查的开发者；对形式化证明好奇、又不想从零学 Lean 的人。</p><pre>npx skills add facebookresearch/code-proof</pre>
+<p class="preview" style="-webkit-line-clamp:unset">📄 Apache-2.0（其中 proofcert 目录里部分文件为 LGPL 2.1 或更高版本） · 🕒 2026-12-15 · 👤 Meta（官方 GitHub 组织 facebookresearch）<br>⚠️ 会在你电脑上运行代码：Lean 编译时会执行代码，检查过程也会编译并运行被检查的程序。技能本身没有沙箱（隔离环境），README 要求靠智能体自带的命令确认弹窗把关，检查不信任的代码时放进一次性的工作区或容器。结果写在项目的 .code-proof 文件夹里，缓存写在技能目录和 ~/.cache，官方说不改你的源码、没有后台服务和遥测；flight 首次使用会联网下载依赖。需要 Python 3.11 以上、git、jq 和 Lean。README 特别提醒：不能脱离限定条件就说代码「已验证」或「有保证」，breeze 和 flight 主要用来找漏洞，证明只在它建的模型和真实代码一致时才成立。LICENSE 开头另有一句说明：代码库不打算用于训练、微调、蒸馏或评测机器学习模型。</p>
+<div class="foot"><span>第30期推荐 · <a href="news/2026-12-16.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/facebookresearch/code-proof" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
 <div class="top"></div><div class="inner">
 <div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">deepseek-ai/deepseek-harness</h3></div></div>
 <p style="font-size:15px">DeepSeek 官方开源的智能体框架 DeepSeek Harness（命令名 dsh），也就是今天头条里「电脑操作」功能的官方入口。它在本机起一个网页界面，你在里面配好模型的 API 密钥，就能让智能体读写文件、跑命令、调用插件；新版的自动电脑操作作为内置插件提供，默认关闭，打开后可以在 macOS 14 以上和 64 位 Windows 11 上逐个授权应用给它操作。整个框架走「一切皆插件」的设计，除了 DeepSeek，也能接 Anthropic、OpenAI、Kimi、GLM 等第三方或自建的兼容接口。12 月 14 日刚同步了 0.3.0 候选版。注意它自称「开发者预览」，正在快速迭代，以后会有不兼容的改动。</p>
@@ -213,7 +221,7 @@ bun start</pre>
 <p class="lib-note">Skill 和 MCP 服务器可能会在你的电脑上运行代码、读写文件。安装前先看代码、限制权限；本站推荐不收费。</p>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-15.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-16.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>

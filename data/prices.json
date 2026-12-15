@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-12",
+  "checked": "2026-12-16",
   "note": "API 标准价，每百万 token。各家计价口径不同（缓存、分档、高峰低谷），以官方页面为准。",
   "rows": [
     {
@@ -110,7 +110,7 @@
       "output": 7.5,
       "cur": "USD",
       "note": "100 万 token 上下文内统一价",
-      "src": "https://feichangai.vip/news/2026-11-18.html"
+      "src": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
     },
     {
       "vendor": "Amazon",
@@ -199,6 +199,17 @@
       "cur": "USD",
       "note": "",
       "src": "https://www.minimax.io/blog/m4"
+    },
+    {
+      "vendor": "MiniMax",
+      "model": "MiniMax M4 高速版",
+      "id": "",
+      "input": 1.6,
+      "cached": 0.1,
+      "output": 6.2,
+      "cur": "USD",
+      "note": "和 M4 同一模型，官方称输出快 2–3 倍",
+      "src": "https://platform.minimax.io/docs/guides/pricing-paygo"
     },
     {
       "vendor": "阶跃星辰",
