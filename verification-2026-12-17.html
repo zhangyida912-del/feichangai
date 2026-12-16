@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第31期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第31期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-17.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第31期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-17.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第31期核验记录
+核验日期：2026-12-17，Asia/Taipei。本期1条头条＋8条快讯，公告日期为12月14日至15日，头条为12月15日。
+本次运行无人值守，网页由抓取子任务读取，多数页面读到的是 12-15 至 12-16 的缓存副本。第一轮有一批链接因无人点「允许」被拒（PROVENANCE_REQUIRED），没有重试、没有用其他方式绕过；改为先用网页搜索找到同一页面或同站页面，再用搜索结果里的链接读一次。GitHub 仓库用 git clone --depth 1 读取。定时任务里没有 add_repo 工具，仓库是工作目录里已有的克隆，已拉取到 origin/main 最新。网页调用共约 94 次，在 100 次上限内。
+
+## 头条依据
+各家日报最新一期的头条：
+The Rundown AI（最新一期，目录页未标日期）：Lyria 4（目录标题以 Google 音乐模型为题；正文页抓取失败，只读到目录标题和它 12-16 的同题新闻页）
+TLDR AI（12-16）：标题依次为 Gemini Decision 2、Lyria 4、比尔猜想证明，正文第一条是 Lyria 4
+The Neuron（最新一期 12-15）：OpenAI Skydive；12-16 的新闻汇总把 Lyria 4 列在「Treats to Try」第一条，首条是 Anthropic 内部智能体规模研究
+Superhuman AI（读到 12-15 一期）：OpenAI Skydive
+Ben's Bites（12-15）：「Computers and feet」，电脑操作类智能体，与上期相同
+The Deep View（首页未标日期）：Google 的 AI 网络安全模型
+结论：Skydive 第29期已写过。剩下的新话题里，Lyria 4 同时是 The Rundown 头条和 TLDR 正文首条，普通用户和开发者都用得上，选为头条；TLDR 标题里的 Gemini Decision 2 和比尔猜想证明放进快讯。
+
+## 01 Lyria 4（头条）
+出处：https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/ （2026-12-15）；https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/ （2026-12-15）；AI Studio 音乐文档 https://aistudio.google.com/docs/music-generation 。
+线索来源：TLDR AI、The Rundown、The Neuron 12-16。
+状态「部分开放」依据：官方写明逐步推送，Gemini App 只给符合条件的 AI Ultra 用户早期预览，更大范围「未来几个月」。
+核对要点：45 秒至 5 分钟；大纲、分段重写、分轨编辑；歌词翻译六种语言；API 每次 0.10 美元且每轮编辑也算一次，只限付费层；API 上传只收纯乐器；Flow Music 人声上传因地区而异；SynthID 水印；官方自列短板；Lyria RealTime 12-15 关停、不自动转移。「生成一次再改四轮 0.50 美元」为本站按单价换算。
+边界：音乐文档页后半部分只读到抽取摘要，水印和点名歌手被拦两点另有官方博客原文支持；Flow Music 收费、国家名单、中文演唱效果，官方页都没写，正文照此说明；「国内通常无法直接使用」为本站说明。
+
+## 02 Gemini Mac 电脑操作免费（快讯）
+出处：Gemini 官方更新日志 https://gemini.google/us/release-notes/?hl=en （12-15 条目）；帮助页 https://support.google.com/gemini/answer/18956635?hl=en-GB 。
+线索来源：The Neuron 12-16。
+状态「部分开放」依据：美国、印度、日本、韩国，18 岁以上个人账号，英语。
+核对要点：虚拟屏幕、选择应用、敏感操作确认、一键停止出自更新日志；已登录账号、不可撤销操作、备份不保证成功出自帮助页。
+边界：帮助页读到的是 11-22 缓存，仍写着只限付费用户，开放范围以 12-15 更新日志为准。系统版本、芯片要求和免费额度只见于第三方网站，未写。第30期写的是 Gemini 智能体标签页，本条是 Mac 电脑操作转为免费，不重复。
+
+## 03 Gemini Decision 2（快讯）
+出处：https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/ （2026-12-15）。
+线索来源：TLDR AI、The Neuron 12-16。
+状态「测试中」依据：AI Studio 已可用，Google Cloud 上写明公开预览，取更保守的标签。
+核对要点：五类输入、256K 上限、输入 0.10 美元／输出 0、共用材料只计一次、延迟 120 至 170 毫秒、AI Studio 有免费档。
+边界：并列第一的决策榜成绩未写入正文；官方没有列出限制。
+
+## 04 OpenAI 比尔猜想（快讯）
+出处：git clone https://github.com/openai/math ，读 README、history.md（12-14 条目）、lean/docs/385.md。媒体补充：https://ultrathink.ai/news/openai-beal-claim-passes-sutherland-lean-checks 、https://opentools.ai/news/openai-beals-conjecture-proof-fermat-lean-check-what-is-verified 。
+线索来源：TLDR AI、The Neuron 12-16。
+状态「研究」依据：预印本性质的手稿，仓库自称原始研究数据。
+核对要点：猜想内容、Lean 证法与论文不同、由未具名内部模型产出，均见仓库。
+边界：Sutherland 的检查页与奖金规则页抓取被拒，这两点和「尚无数学家审过」只见于媒体，正文已标明。第29期写的是黎曼猜想推广证明，本条是另一项新结果。
+
+## 05 腾讯 WorkBuddy Code 5.0（快讯）
+出处：官方更新说明 https://www.codebuddy.cn/docs/ide/release-notes/release-notes （5.0.0 条目）；定价页 https://www.codebuddy.cn/docs/ide/Account/pricing 。媒体：新华网客户端 https://app.xinhuanet.com/news/article.html?articleId=20261216453eee61df0f4a9684d7c9e485f9cc07 、IT之家 https://www.ithome.com/1/042/121.htm 。
+线索来源：AI 新闻汇总站 atlasnote 12-16。
+状态「部分开放」依据：新华网写明官网和客户端分批更新。
+核对要点：沙箱、/goal、变更前备份、工具改名影响 Hook、部分容器环境沙箱自动关闭；体验版每月 500 积分、标准版原价 99 元／月。
+边界：官方更新说明给 5.0.0 标的日期是 12-04，且条目里仍用 CodeBuddy 旧名；改名与对外开放日期 12-15 据媒体。定价页另有限时七折，正文写原价。
+
+## 06 PixVerse V7（快讯）
+出处：https://pixverse.ai/en/blog/pixverse-unveils-v7 （2026-12-15）；产品页 https://app.pixverse.ai/guide/pixverse-v7 ；阿里云百炼更新页 https://help.aliyun.com/zh/model-studio/newly-released-models （12-15 条目）。
+线索来源：ai-bot.cn 12-15。
+状态「测试中」依据：新闻稿称当天可用，但产品页标为 Preview，60 秒档标 beta，取更保守的标签。
+核对要点：3 至 60 秒、最高 2K、自带声音、参考视频与音频、标准版月付 10 美元或年付折合 8 美元且最高 720p。
+边界：参考图数量新闻稿写 50 张、产品页写 30 张，不一致，正文不写数字；免费账号能否使用未写清；第三方榜单排名未写。
+
+## 07 Diffusers.js（快讯）
+出处：https://huggingface.co/blog/diffusersjs （2026-12-15）；git clone https://github.com/huggingface/diffusers.js （最近提交 12-16），读 README、LICENSE（Apache-2.0）。
+线索来源：TLDR AI 12-16。
+状态「测试中」依据：官方写明处于预览阶段，接口可能变化。
+核对要点：8 类模型、默认仓库 3.6 至 13.1GB、需要 WebGPU、推荐 Chrome 或 Edge、各模型许可不同。
+边界：性能数字未写；因是预览版，只作新闻，不放进好用工具和 GitHub 精选。
+
+## 08 Claude Code 语音对话（快讯）
+出处：https://claude.com/changelog （12-15 条目）。
+线索来源：The Neuron 12-16。
+状态「测试中」依据：条目写明 beta，限 Pro、Max、Ultra、Team，网页和桌面。
+边界：详情页抓取被拒，语言、用量、开启方式未核对，正文直说。
+
+## 09 Anthropic 经济指数（快讯）
+出处：https://www.anthropic.com/research/economic-index-december-2026-report （2026-12-15）。
+线索来源：TLDR AI、The Neuron 12-16。
+状态「研究」依据：研究报告。
+核对要点：6 个百分点、0.3 至 1 个百分点、失业与工资无明显影响、44% 与 36%，均出自已读到的原文部分。
+边界：方法部分只读到抽取摘要，未引用；「报告出自卖 AI 的公司」为本站提醒。
+
+## 今日趣闻
+/buddy：https://code.claude.com/docs/en/buddy 与 https://claude.com/changelog/buddy-is-now-available-in-claude-code （2026-12-15）。核对期限、套餐、每账号一只、不计用量、会发送的内容、关闭办法。
+
+## 今天可以试试
+本站自拟「写歌之前，先让AI画一张歌曲施工图」，呼应头条的先列大纲再生成；cat 选「生活」。提示隐私、授权和平台标注要求。
+
+## 好用工具
+ElevenLabs Voice Design v4：https://elevenlabs.io/blog/voice-design-v4 （2026-12-16）。核对用途、Remix、可用渠道；价格和语言清单未写。不得冒充真人的提醒为本站所加。
+QwenPaw-Data：git clone https://github.com/agentscope-ai/QwenPaw-Data （最近提交 12-14），读中文 README、SECURITY.md、CHANGELOG。2.0.0 于 11-30 发布，2.0 技术报告为 12 月；联系邮箱为阿里云域名。核对系统、依赖、许可、Docker 隔离边界。
+看过没选：Tabbit 2.0（页问浏览器，官方更新日志只返回空壳，功能只见于媒体）；Galileo（邀请制测试）；腾讯 Hy3D 3.6 flash（未读到官方页面）；Product Hunt 12-16 榜只见搜索结果，未读官网。
+
+## GitHub 精选：vercel-labs/agent-browser
+git clone --depth 1 读取 README、LICENSE（Apache-2.0）、CHANGELOG（0.45.1）、docs 里的 security 和 sessions；最近提交 2026-12-16。安装命令照抄 README。默认不限制网站和操作、域名白名单不是防火墙、状态文件默认明文，均出自其文档。
+看过没选：huggingface/diffusers.js（预览版，已作快讯）；openai/math（数学手稿，不是工具）；agentscope-ai/QwenPaw（同系列，本期已有 QwenPaw-Data）；openai/skills（最近提交 2026-06-23，超过 3 个月）；alibaba/OpenGuardrail（按此地址克隆不到）。
+
+## 今日论文：JiT-World
+Hugging Face Daily Papers 12-16 页，当日第二（读取时 60 赞）。https://huggingface.co/papers/2612.22951 。页面标注机构为 ARC Lab, Tencent。摘要没有成绩数字，「画质有限」出自提交者留言。当日第一 360°-JEPA 偏底层方法，普通人不易看懂；第三 AV-DuplexBench 与往期写过的全双工话题相近，未选。
+
+## AI小词典：分轨（Stem）
+词库中无此词条。例子取自本期头条。
+
+## 模型榜单
+https://artificialanalysis.ai/leaderboards/models/ 。前 6 名与上期一致；页面未标缓存时间，note 已写明。抽取摘要与表格原文不一致处，以表格原文为准。
+
+## 价格表
+本期没有更新：Lyria 4 按次计费、Gemini Decision 2 是只收输入费的决策模型，都不属于表里的聊天模型；其他行没有查到调价。
+
+## 未采用的线索
+Claude Science 并入 Claude、Google AI Studio 免费发布应用数上调：官方页抓取被拒，未核对。
+苹果 Siri AI 每日上限：只见于媒体，未读到官方原文。
+Anthropic 内部约 4.3 万个智能体的研究：官方页抓取被拒，受众较窄。
+OpenAI 运行时自适应漏洞利用研究：偏攻击技术，本站不展开。
+METR 隐藏行为研究、Google 科学家使用 AI 调查、NVIDIA 表格预测模型：未核对原文。
+商汤 SenseNova 6.9 Flash、阿里 HappyOyster 1.5、豆包工作接入 DeepSeek 新版：只见于汇总站，未读到官方页面。
+英伟达 Nemotron 3.5 Decision、Sakana Code、Claude 小组件、可灵 4.5、国行 Apple 智能：第30期已写。
+智谱官方发布记录最新为 12-02 的 GLM-5.4，本期窗口内无新条目；月之暗面未搜到窗口内的新发布。
+融资、芯片出口、五角大楼预算、监管表态、诉讼调查等：不在范围。
+AIHOT 排行榜本期未打开，榜单已直接读到 Artificial Analysis。
+
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-17.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>
