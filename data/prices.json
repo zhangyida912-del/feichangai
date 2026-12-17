@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-16",
+  "checked": "2026-12-18",
   "note": "API 标准价，每百万 token。各家计价口径不同（缓存、分档、高峰低谷），以官方页面为准。",
   "rows": [
     {
@@ -176,6 +176,17 @@
       "output": 30.0,
       "cur": "CNY",
       "note": "火山方舟在线推理，输入 100 万 token 以内",
+      "src": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
+    },
+    {
+      "vendor": "字节",
+      "model": "豆包 Seed 2.2 turbo",
+      "id": "doubao-seed-2-2-turbo-261215",
+      "input": 3.0,
+      "cached": 0.15,
+      "output": 15.0,
+      "cur": "CNY",
+      "note": "火山方舟在线推理，输入 100 万 token 以内；音频输入 45 元",
       "src": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
     },
     {
