@@ -14,13 +14,25 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-19.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-20.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb"><a href="library.html">资料库</a> / GitHub 开源精选</nav>
-<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 25 个 · 每天更新</span></section>
-<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
-<div class="grid"><article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 26 个 · 每天更新</span></section>
+<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
+<div class="grid"><article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">meta-models/muse-inference</h3></div></div>
+<p style="font-size:15px">Meta 官方的本地运行工具，专门用来在自己电脑上跑今天快讯里的 Muse Glimmer 1.5。装好后不用 API 密钥：可以在浏览器里聊天，可以接到 OpenCode 这类编程智能体上，也可以用 Python 调用。官方演示里，断了网也能让它写出一个小网页。</p>
+<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>有苹果芯片 Mac（macOS 26.2 以上），或装了 Linux 和 NVIDIA、AMD 显卡的开发者，会用命令行。README 没写 Windows 怎么装。</p><pre>uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install muse-inference
+muse-inference pull glimmer_1_5
+muse-inference serve</pre>
+<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-19 · 👤 Meta（meta-models，官方 GitHub 组织）<br>⚠️ 会下载很大的模型文件，并在本机开一个服务，示例地址是只给本机用的 127.0.0.1，别随手开放到公网。光聊天问题不大；接上编程智能体后，智能体能读写文件、运行命令，请放在单独的文件夹里试。README 说聊天记录留在自己电脑上，没有另写免责声明；默认下载的是纯文字版，想看图要换另一个版本，而且一次对话只能放一张图。</p>
+<div class="foot"><span>第34期推荐 · <a href="news/2026-12-20.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/meta-models/muse-inference" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
 <div class="top"></div><div class="inner">
 <div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">google-gemini/gemini-skills</h3></div></div>
 <p style="font-size:15px">Google Gemini 团队放出的一组技能包（给编程智能体看的说明书）。AI 写代码常用过时的接口，因为它的知识停在训练那天；装上以后，它会按 Gemini 现在的写法来，聊天、画图、做音乐、语音、视频、资料检索都有对应的一份。昨天刚加进了新模型 Gemini Helium，连从旧模型搬家要改哪些地方也列成了清单。</p>
@@ -248,7 +260,7 @@ bun start</pre>
 <p class="lib-note">Skill 和 MCP 服务器可能会在你的电脑上运行代码、读写文件。安装前先看代码、限制权限；本站推荐不收费。</p>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-19.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-20.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第34期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第34期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-20.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第34期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-20.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第34期核验记录
+核验日期：2026-12-20，Asia/Taipei。本期1条头条＋6条快讯，公告日期为12月17日至18日，头条为12月18日（Skydive 的 Windows 更新）。
+本次运行无人值守，网页由抓取子任务读取，不少页面读到的是 12-19 前后的缓存副本。有多批链接因无人点「允许」被拒（PROVENANCE_REQUIRED），没有用其他方式绕过；改为先用网页搜索找到同一页面，再用搜索结果里的链接读一次。GitHub 仓库用 git clone --depth 1 读取。没有 add_repo 工具，仓库是工作目录里已有的克隆，已更新到 origin/main。网页调用共约 99 次，在 100 次上限内。
+利益说明：本期由 Claude 协助整理，快讯中有两条涉及 Claude 的开发商 Anthropic，均按官方材料写明限制。
+
+## 头条依据
+今天是星期日，多家日报周末没有新一期。读到的最新情况：
+The Neuron（最新为 12-18）：Anthropic 的 1 亿美元科学实验，第33期已作头条
+The Rundown AI（首页最新一期）：TikTok 无限下滑被罚，属于监管与诉讼，不在范围
+TLDR AI：没有搜到 12-19 之后的新一期；另一份同类日报 AI/TLDR（12-19）第一条是 Gemini Helium，第33期已写
+Superhuman AI、Ben's Bites、The Deep View：本次搜索没有找到 12-19 之后的新一期，各自头条未能确认
+12-19 的汇总（RIO Rundown、Sam on AI、AI Weekly、aienews）各不相同：芯片定位规则、OpenAI 研究监督、Anthropic 英国薪酬等
+结论：没有两家以上一致的新头条，按「对普通用户和开发者影响最大」选 Skydive 上 Windows 并给 Plus 试用；Muse Glimmer 1.5 和 Anthropic 预训练限制放进快讯。
+
+## 01 Skydive 上 Windows（头条）
+出处：https://openai.com/index/meet-skydive/ （12-14 发布，12-18 更新写明 Windows 可用）；帮助中心 https://help.openai.com/en/articles/20001745-using-skydive 。
+线索来源：RIO Rundown、AI Weekly、aienews 12-19 汇总；The Verge 报道未能打开。
+状态「部分开放」依据：只给 Pro、Business Premium，以及部分 Plus 和 Business Standard 限时试用，逐步放开，且有地区限制。
+核对要点：试用每周最多 60 分钟、默认速度，太平洋时间 2027-01-02 10:00 截止，换算北京时间 01-03 02:00；Pro 与 Plus 不含欧洲经济区、英国、瑞士；Premium 席位不受此限；后台聆听计入用量；每分钟 50 点数；额度折算 Pro 100 每周 5 小时、Pro 200 每周 10 小时；Mac 需 macOS 26 以上；隐私与安全记录说明。
+边界：第29期快讯写过 Mac 首发，本期写的是 Windows 与试用两项新变化。官方页面的开放范围一节仍只描述 macOS，Windows 最低版本官方页面没写，媒体说是 Windows 10 2004，未采用。速度为官方口径，是和自家旧功能比。
+
+## 02 Muse Glimmer 1.5（快讯）
+出处：https://research.meta.ai/blog/muse-glimmer-1-5 （2026-12-18）；模型卡 https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B 。
+线索来源：RIO Rundown、AI/TLDR 12-19。
+状态「可下载」依据：权重已放在 Hugging Face，Apache 2.0。
+核对要点：300 亿参数；文字、图片、视频输入，不支持音频；4 位压缩缓存后 32GB 内存可放 100 万 token；DeepSWE v1.1 为 74.1；知识截止 2026-02-28；安全防护可能被微调削弱。
+边界：跑分为 Meta 自测。模型卡另写明不供 18 岁以下个人使用、部分推理引擎的原生支持尚未合入，未写入正文。
+
+## 03 Anthropic 限制预训练研究（快讯）
+出处：https://www.anthropic.com/news/expanding-safeguards-ai-research （2026-12-18，12-19 修改）。
+线索来源：RIO Rundown、AI/TLDR 12-19。
+状态「仅预告」依据：从下一款 Opus 开始生效，尚未发布。
+核对要点：范围为预训练数据、分词器、架构、优化器和规模化，所有模型大小；默认对所有用户生效；App 内自动转给旧款模型，API 可选；非大语言模型的工作不是目标；承认会误拦；6 月限制曾未告知用户。
+边界：推迟预训练至少六周第15、27期已写，没有重复。
+
+## 04 Lovable 原生手机 App（快讯）
+出处：官方文档 https://docs.lovable.dev/features/mobile-apps ；发布日期据 TechCrunch https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/ （2026-12-17）。
+线索来源：Sam on AI 12-19。
+状态「测试中」依据：官方文档写明 beta。
+核对要点：免费额度最多 20 点、每账号一次、12-31 截止、企业版除外，导入／模板／混编项目除外；苹果每年 99 美元、Google 一次性 25 美元；不支持小组件、手表 App；加入后不能移除。
+边界：各套餐价格未核读，未写。
+
+## 05 INTELLECT-4（快讯）
+出处：https://www.primeintellect.ai/blog/intellect-4 （2026-12-18）。
+线索来源：DataLearner 模型列表。
+状态「可下载」依据：官方写明权重在 Hugging Face。
+核对要点：2840 亿／130 亿激活，100 万 token；DeepSeek-V4-Flash 基座；DeepSWE 1.1 为 58.0，Inkling 2 Small 为 72.1；OpenRouter 有付费和免费入口。
+边界：模型卡抓取被拒，MIT 许可据媒体，正文已注明。两处第三方页面给的 API 价格不一致（0.10／0.40 与 0.40／1.60 美元），没有写价格。
+
+## 06 Google Cogentic（快讯）
+出处：https://research.google/blog/mathematical-proof-discovery-with-gemini/ （2026-12-18）。
+线索来源：RIO Rundown 12-19。
+状态「研究」依据：研究博客，未提产品和开放方式。
+核对要点：近似纳什均衡 1/3 到 1/5；大数分解算法有严格证明但实际更慢；结果由专家核对或经 Lean 4 检查。
+边界：论文 arXiv 2609.40324 未核读。
+
+## 07 Rattle（快讯）
+出处：https://github.com/anthropics/rattle ，git clone --depth 1 读取 README 和 LICENSE（Apache 2.0），最近提交 2026-12-17。
+线索来源：AI Weekly、AI/TLDR 12-19。
+状态「测试中」依据：README 写明研究预览、不维护。
+核对要点：未做安全审计、已知缺口、仅 x86-64 Linux、前端仍属受信任部分；zlib 演示约为 libdeflate 的 1.5 倍（初步）。
+边界：日期取仓库最近提交日，与 AI/TLDR 所列一致；未找到单独的官方公告页。
+
+## 今日趣闻
+https://www.techeblog.com/bx3d-engine-for-nes-3d-games/ （2026-12-17）与 https://www.mobiflip.de/nintendo-nes-entwickler-entlockt-der-8-bit-konsole-eine-3d-welt/ （2026-12-17）。核对：开发者、Codex（GPT-6.3 Astra）、前期用过 Claude Code、32 个角度、原装主机可跑、ROM 未发布。项目页和作者推文未读。
+
+## 今天可以试试
+本站自拟「想做个App，先让AI帮你砍成第一版」，呼应 Lovable 快讯；cat 选「工作」。提醒健康、法律、钱的 App 要请专业人士看。
+
+## 好用工具
+Just the Links：EFF 官方文章（2026-12-14）和仓库 https://github.com/EFForg/just-the-links （最近提交 12-16，README 写 GPL v3 或更高版本）。核对浏览器、范围、开关。
+Playwright CLI：git clone https://github.com/microsoft/playwright-cli （最近提交 12-17，Apache 2.0）。核对用途、Node.js 20、--headed。往期推荐过的是 playwright-mcp，为另一项目。
+看过没选：Hermes Mobile（官网未核读）；OpenAI 营销插件（只见汇总）；Product Hunt 本次没有打开。
+
+## GitHub 精选：meta-models/muse-inference
+git clone --depth 1 读取 README 和 LICENSE（Apache 2.0）；最近提交 2026-12-19。安装命令照抄 README。Meta 官方博客列出该工具。
+看过没选：NVIDIA/skills（受众偏专业）；upstash/context7（本期未细读）；openai/skills（最近提交 2026-06-23，且根目录没有 LICENSE）；figma/mcp-server-guide（没有 LICENSE）；getsentry/sentry-mcp（FSL 许可，不是常见开源许可）；PrimeIntellect-ai/prime-agent（安装脚本直接从网络执行，本期未细读）；anthropics/rattle（已作快讯，且写明不维护）；huggingface/diffusers.js（第31期已写）。
+
+## 今日论文：360°-JEPA
+https://arxiv.org/html/2612.22573 （v1，2026-12-14）。Hugging Face 论文趋势页读到 275 赞，为所读部分最高；没有读到单独的当日榜。核对：8.5 万张全景图、约 1.5 GPU 小时、跨接缝物体召回 26.73% 到 67.26%，机构取自论文页首。论文后半部分为摘要，局限一句取自摘要；「看房、街景」是本站推想，正文已注明。
+
+## AI小词典：知识截止日期
+词库中无此词条。例子取自 Muse Glimmer 1.5 模型卡。
+
+## 模型榜单
+https://artificialanalysis.ai/leaderboards/models （英文版页面，12-20 抓取，表格原文），前 6 名与第33期逐项一致。v5.1 改版说明据 i10X 12-19 报道 https://i10x.ai/news/artificial-analysis-intelligence-index-v5-1-frontierphysics-cost-per-task ；Artificial Analysis 首页也标有 v5.1 和「Methodology updated 18 Dec」。
+
+## 未采用的线索
+Gemini Helium、GPT-Live-1.2、Inkling Interaction、Mistral 5、Perplexity for Engineering、Claude Conjectures、Claude 听写：往期已写。
+OpenAI 关于人类监督 AI 研究的报告、OpenAI 与 Etched 的推理加速：官方页面抓取被拒，搜索也没找到可读的链接。
+Meta 用 Muse 对话定向广告（Interests）：Axios 报道被拒，没有核读官方说明。
+假冒修复传播恶意软件、App Store 假 Muse 应用：媒体报道，未核读原始材料。
+商汤 SenseNova 6.9 Flash（12-14）、豆包世界模型 Seed-World 1.0 预览、Seedance 2.6（12-16）：只读到媒体转载，没有核读官方页面；Seed-World 仍为邀测。本期因此没有国内厂商的条目。
+Claude Code 2.1.353、AMD 技术文章、LangChain 博客：受众较窄。
+芯片管制、诉讼、融资、收购、薪酬、离职：不在范围。
+AIHOT 排行榜：抓取被拒，榜单已直接读到 Artificial Analysis。
+
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。价格表没有更新。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-20.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>
