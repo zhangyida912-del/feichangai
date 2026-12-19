@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第33期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第33期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-19.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第33期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-19.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第33期核验记录
+核验日期：2026-12-19，Asia/Taipei。本期1条头条＋7条快讯，公告日期为12月17日至18日，头条为12月17日。
+本次运行无人值守，网页由抓取子任务读取，多数页面读到的是 12-17 至 12-18 的缓存副本。中途有一批链接因无人点「允许」被拒（PROVENANCE_REQUIRED），没有用其他方式绕过；改为先用网页搜索找到同一页面，再用搜索结果里的链接读一次。GitHub 仓库用 git clone --depth 1 读取。没有 add_repo 工具，仓库是工作目录里已有的克隆，已核对与 origin/main 一致。网页调用共约 96 次，在 100 次上限内。
+利益说明：本期由 Claude 协助整理，头条涉及 Claude 的开发商 Anthropic；头条按下面的规则选出，并写入了批评意见。
+
+## 头条依据
+各家日报最新一期的头条：
+The Neuron（12-18）：Anthropic 的 1 亿美元科学实验（Claude Conjectures），12-18 新闻汇总的头条也是它
+Superhuman AI（12-18，标题见 AI Lounge 列表）：Claude 找出数以万计的潜在科学发现，即同一条
+TLDR AI（12-18）：Mistral 5 Nano 和 Flash
+The Rundown AI（日报最新读到 12-17）：四州起诉 AI 公司；网站 12-18 新闻里有 Claude Conjectures
+The Deep View（首页未标日期）：列在最前的是 ChatGPT 新语音模型「有了眼睛和耳朵」，其次是 Google Helium
+Ben's Bites（最新为 12-15）：观点类
+结论：The Neuron 和 Superhuman AI 都把 Claude Conjectures 放在第一条，选为头条；TLDR 的 Mistral 5、The Deep View 的 GPT-Live-1.2 和 Helium 放进快讯。四州起诉属于诉讼，不在范围。
+
+## 01 Claude Conjectures（头条）
+出处：https://www.anthropic.com/conjectures （2026-12-17，12-18 更新了资助金额说明）。媒体：Quartz https://qz.com/anthropic-ai-biology-catalog-grants-conjectures-121826 、pharmaphorum https://pharmaphorum.com/news/anthropic-puts-100m-offer-test-biology-conjectures 。
+线索来源：The Neuron、The Rundown、TLDR AI 12-18。
+状态「已上线」依据：目录公开，申请表当天开放。
+核对要点：几百条猜想；4 条有初步实验证据，结果在 bioRxiv 预印本；最多 1 亿美元；每项 12 万美元现金（含最多 2 万美元间接费用）加 10 万美元 Claude 额度；一条猜想一项资助；申请人须在高校或非营利机构并有 Enterprise 或 Team 权限；1 月第一周开始评审；结果归实验室，鼓励半年内公开；官方承认部分会是错的、部分可能已有人知道。
+边界：用了哪个 Claude 模型、错误率、国家范围、生物安全规则，公告未写或未读到。The Rundown 写的「270 条」「230 万条线索」没有在官方公告里读到，未采用。目录网站、资助条款和预印本没有单独核读。Molly Crockett 的评论由 Quartz 转引自《自然》。
+
+## 02 GPT-Live-1.2（快讯）
+出处：https://openai.com/index/introducing-gpt-live-1-2/ （2026-12-18）；API 文档 https://developers.openai.com/api/docs/models/gpt-live-1.2 。
+线索来源：The Deep View 首页、网页搜索。
+状态「部分开放」依据：实时视频和屏幕共享只写了 Plus、Pro、Business、Enterprise；免费和 Go 用户为 GPT-Live-1.2 Quip 语音。
+核对要点：iOS 和安卓；音频每分钟 0.05 美元、带视频 0.07 美元、后端模型另计；官方列出的三类错误。
+边界：API 价格来自文档页后半部分的摘要；国家、用量上限、视频保存时间未写。
+
+## 03 Gemini Helium（快讯）
+出处：https://aistudio.google.com/docs/whats-new-gemini-helium ；https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium 。官方博客 https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/ 打不开。媒体：https://9to5google.com/2026/12/18/gemini-helium/ （2026-12-18）。
+线索来源：The Deep View 首页、TLDR AI 12-18（爆料）。
+状态「已上线」依据：云文档标为正式可用（GA），API 与 App 已开放。
+核对要点：输入 1.5 美元、缓存 0.075 美元、输出 7.5 美元；免费层内容用于改进产品；默认档追平 Hydrogen 最高成绩、输出 token 少四成多（官方口径）。官方技能仓库的迁移文档也写明与 Hydrogen 同价。
+边界：发布日期和 App 内开放范围据 9to5Google；Hydrogen 停用日期未见。
+
+## 04 腾讯混元图像 3.5（快讯）
+出处：腾讯云 TokenHub 价格页 https://cloud.tencent.com/document/product/1823/130055 （页面更新 2026-12-16）。媒体：IT之家 https://www.ithome.com/1/043/296.htm 、腾讯新闻刊载的超能网文章 https://news.qq.com/rain/a/20261218A01U1O00 。
+线索来源：The Neuron 12-18、国内媒体。
+状态「已上线」依据：价格页已列正式版价格，媒体写明已接入元宝。
+核对要点：1K 0.15 元、2K 0.2 元；透明图 1K 0.225 元、2K 0.3 元。
+边界：功能、发布日期和腾讯自评据媒体；模型详情页只读到标题；免费额度和是否开放权重未查到。
+
+## 05 Mistral 5 Nano／Flash（快讯）
+出处：https://mistral.ai/news/mistral-5/ （2026-12-17）；Nano 模型卡 https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview 。
+线索来源：TLDR AI 12-18 头条、The Neuron。
+状态「测试中」依据：官方写明为预览版；权重可下载已在正文说明。
+核对要点：Nano 950 亿／约 70 亿激活，100 万 token 上下文，文字和图片输入；Flash 4220 亿／240 亿激活；价格 0.21／0.025／0.6 美元与 0.105／0.0125／0.3 美元；年收入超过 10 亿美元或做模型托管需另签协议。
+边界：Flash 的模型卡未核读；跑分未写入正文。
+
+## 06 Inkling Interaction（快讯）
+出处：https://thinkingmachines.ai/news/inkling-interaction/ （2026-12-17）。
+线索来源：The Neuron、TLDR AI 12-18。
+状态「部分开放」依据：试用网页仅限美国 18 岁以上，API 只给少数设计伙伴并设候补名单。
+核对要点：每天最多 15 次、每次最多 6 分钟；需验证付款方式；录制保存、可能人工查看、称不用于训练；官方列出的已知限制。
+边界：是否开放权重、正式价格未写。
+
+## 07 Perplexity for Engineering（快讯）
+出处：https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering （2026-12-17）。
+线索来源：The Neuron、TLDR AI 12-18。
+状态「已上线」依据：官方写 Pro 和 Max 当天可用。
+核对要点：中途换模型、远程机器、Mac 应用与 macOS／Linux 命令行；60.2 分为 Artificial Analysis 编程智能体指数，由 Perplexity 在公告中转引。
+边界：用量上限未写；榜单原页未核读。第32期写的是 Hydra 1 Flash 权重，本条为另一产品。
+
+## 08 EmbeddingGemma for Biomedicine（快讯）
+出处：https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/ （2026-12-17）；模型卡 https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card 。
+线索来源：The Neuron 12-18。
+状态「可下载」依据：官方写明可从 Hugging Face、Kaggle 等获取，受 HAI-DEF 使用条款约束。
+核对要点：纯文字版 2.7 亿参数；压缩后 200MB 以下起；可离线；不提供医疗功能、不可直接用于诊断。
+边界：模型卡后半部分为摘要；32／33 项领先为官方口径，未写入正文。
+
+## 今日趣闻
+https://www.techtimes.co.uk/oregon-shop-marionberry-cobbler-ai-story-1811112 （2026-12-14），转述《俄勒冈人报》12-12 的报道。《俄勒冈人报》原文和另一家媒体的页面不允许抓取，未读。哪个 AI 编的、与同名店铺的关系均未证实，正文已说明。
+
+## 今天可以试试
+本站自拟「有个猜想先别信，让AI帮你设计小实验」，呼应今日头条；cat 选「学习」。提醒不要拿停药、节食、大额投资做实验。
+
+## 好用工具
+anarlog：git clone https://github.com/fastrepl/anarlog （最近提交 12-18，桌面版 2.0.20），读 README、LICENSE（MIT，enterprise 目录另为商业许可）。核对系统、本机转写、数据去向、Pro 功能。「录音前先告知」为本站提醒。
+Cinetic：git clone https://github.com/Leonxlnx/cinetic （最近提交 12-16），读 README、LICENSE（MIT）、docs/setup。核对依赖、安装方式、音乐授权说明。
+看过没选：Suno Spin（只有媒体报道，官方页面没读到）；Hermes Mobile（官网抓取被拒）；Product Hunt 12-18 汇总页打不开。
+
+## GitHub 精选：google-gemini/gemini-skills
+git clone --depth 1 读取 README、LICENSE（Apache 2.0）、迁移文档和脚本；最近提交 2026-12-18（加入 gemini-helium）。安装命令照抄 README。README 写明「不是 Google 官方支持的产品」，已转述。
+看过没选：openai/plugins（仓库根目录没有 LICENSE）；anarlog、cinetic（放进好用工具）；mattpocock/skills、shanraisshan/claude-code-best-practice（个人合集，本期未细读）；obra/superpowers（往期已作工具推荐）。
+
+## 今日论文：AudioGram
+https://arxiv.org/abs/2612.22854 （2026-12-14，v1）；官方仓库 https://github.com/MM-Speech/AudioGram README 与项目页。Hugging Face Daily Papers 12-18 读取时 14 赞，并列第 4；前三篇为机器人和世界模型评测，选了普通人较容易看懂意义的一篇。618 题、23 款模型、34.87 与 6.24 均见 README 成绩表；机构为浙江大学。论文全文因网站限流没读到，作者的局限章节未核读。
+
+## AI小词典：频谱图
+词库中无此词条。例子取自本期论文。
+
+## 模型榜单
+https://artificialanalysis.ai/leaderboards/models （12-18 的页面副本，前段表格原文）。各模型分数与上期相比整体下调 3 至 5 分，推测是指数改版，未读到官方改版说明，已在 note 里写明是推测。
+
+## 价格表更新
+新增两行：Gemini Helium，输入 1.5 美元、缓存 0.075 美元、输出 7.5 美元，来源为 Google AI Studio 文档；Mistral 5 Flash（预览），输入 0.21 美元、缓存 0.025 美元、输出 0.6 美元，来源为 Mistral 官方博客。checked 改为 2026-12-19，只表示本次核对了新增行。Hydrogen 未见停用公告，保留原行。
+
+## 未采用的线索
+Claude Quick Write、Gemini Titanium、Muse Video 2、Hydra 1 Flash、Adobe 开关：第32期已写。
+Meta Muse Realtime Voice：官方页面抓取被拒，没有核读原文。
+Suno Spin：只有媒体报道。
+Seedance 2.6 上架 LibTV、HappyWan 4K、火山引擎 veKnow、商汤 SenseNova-Realita：只见汇总，没有核读原文。
+GPT-6.3 Astra 从视频猜手机密码、用它研究椭圆曲线密码：媒体报道，未核读原始材料。
+Matilda Quokka 1、Stable Audio 风格模型、Salesforce Koa Decisions、SmolSwarm、π1 机器人模型：受众较窄或未核读原文。
+Grok 4.8、DeepSeek V5、OpenAI 桌面端改版：预告或传闻。
+四州诉讼、芯片管制、融资、收购、财报与公司治理：不在范围。
+AIHOT 排行榜本期未打开，榜单已直接读到 Artificial Analysis。
+
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-19.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>

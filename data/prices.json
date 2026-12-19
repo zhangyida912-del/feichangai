@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "note": "API 标准价，每百万 token。各家计价口径不同（缓存、分档、高峰低谷），以官方页面为准。",
   "rows": [
     {
@@ -100,6 +100,17 @@
       "cur": "USD",
       "note": "",
       "src": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+    },
+    {
+      "vendor": "Google",
+      "model": "Gemini Helium",
+      "id": "gemini-helium",
+      "input": 1.5,
+      "cached": 0.075,
+      "output": 7.5,
+      "cur": "USD",
+      "note": "100 万 token 上下文；另有免费层，内容会用于改进产品",
+      "src": "https://aistudio.google.com/docs/whats-new-gemini-helium"
     },
     {
       "vendor": "Google",
@@ -232,6 +243,17 @@
       "cur": "USD",
       "note": "阶跃开放平台（国际站）价；输出含思考 token；Step 5 Preview 同价",
       "src": "https://platform.stepfun.ai/docs/en/pricing/details"
+    },
+    {
+      "vendor": "Mistral",
+      "model": "Mistral 5 Flash（预览）",
+      "id": "mistral-5-flash",
+      "input": 0.21,
+      "cached": 0.025,
+      "output": 0.6,
+      "cur": "USD",
+      "note": "预览版",
+      "src": "https://mistral.ai/news/mistral-5/"
     }
   ]
 }
