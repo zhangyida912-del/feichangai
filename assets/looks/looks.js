@@ -1,4 +1,4 @@
-/* 非常AI 风格库 · 20 种风格的代码样张。每个样张是时间 t（0–6 秒循环）的纯函数，画在 960×540 的画布上。 */
+/* 非常AI 风格库 · 22 种风格的代码样张。每个样张是时间 t（0–6 秒循环）的纯函数，画在 960×540 的画布上。 */
 (function (g) {
   var W = 960, H = 540, C = 6, TAU = Math.PI * 2;
   function cl(x, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return Math.max(a, Math.min(b, x)); }
@@ -806,6 +806,229 @@
       k.strokeStyle = BPK.o; k.lineWidth = 3; k.strokeRect(-50, -18, 100, 36); k.lineWidth = 1; k.strokeRect(-45, -13, 90, 26);
       txt(k, '已审核', 0, 1, '900 20px ' + SANS, BPK.o, 'center'); k.restore();
     }
+  };
+
+  /* 21 复古科幻 */
+  var AT = { bg: '#14414F', dk: '#0D2D38', o: '#E8622C', cr: '#F6E7C4', y: '#F2B134', m: '#7FBFB0' };
+  var ATS = arr(46, 41, function (R, i) { return [40 + R() * 880, 40 + R() * 360, i < 9 ? 1 : 0, 1 + R() * 1.8, R() * TAU, 9 + R() * 10]; });
+  var ATG = arr(700, 43, function (R) { return [R() * W, R() * H, .8 + R() * 1.6, R() < .5 ? 'rgba(246,231,196,.10)' : 'rgba(13,45,56,.14)']; });
+  var ATC = arr(13, 47, function (R, i) { return [60 + i * 70 + R() * 30, 446 + R() * 22, 12 + R() * 18]; });
+  function atStar(k, x, y, r, n, inr) { k.beginPath(); for (var i = 0; i < n * 2; i++) { var a = i * Math.PI / n - Math.PI / 2, q = i % 2 ? r * inr : r; k.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } k.closePath(); k.fill(); }
+  function atGround(x) { return 428 + Math.sin(x / 150 + .6) * 12 + Math.sin(x / 61) * 4; }
+  function atRocket(k, t) {
+    for (var i = 0; i < 3; i++) {
+      var fl = 1 + .22 * Math.sin(t * TAU * 4 + i * 1.7);
+      k.fillStyle = [AT.o, AT.y, AT.cr][i]; k.beginPath(); k.moveTo(-42, -13 + i * 4); k.quadraticCurveTo(-64 + i * 7, -13 + i * 4, (-100 + i * 18) * fl, 0); k.quadraticCurveTo(-64 + i * 7, 13 - i * 4, -42, 13 - i * 4); k.fill();
+    }
+    k.fillStyle = AT.o;
+    k.beginPath(); k.moveTo(-14, -15); k.quadraticCurveTo(-44, -22, -58, -42); k.quadraticCurveTo(-58, -18, -42, -9); k.closePath(); k.fill();
+    k.beginPath(); k.moveTo(-14, 15); k.quadraticCurveTo(-44, 22, -58, 42); k.quadraticCurveTo(-58, 18, -42, 9); k.closePath(); k.fill();
+    k.fillStyle = AT.cr; k.beginPath(); k.moveTo(66, 0); k.bezierCurveTo(34, -27, -18, -25, -46, -11); k.lineTo(-46, 11); k.bezierCurveTo(-18, 25, 34, 27, 66, 0); k.fill();
+    k.save(); k.clip();
+    k.fillStyle = AT.o; k.fillRect(38, -30, 40, 60); k.fillRect(-36, -30, 7, 60);
+    k.fillStyle = 'rgba(13,45,56,.20)'; k.fillRect(-60, 7, 140, 30); k.restore();
+    k.fillStyle = AT.dk; k.beginPath(); k.arc(16, -2, 10, 0, TAU); k.fill();
+    k.fillStyle = AT.m; k.beginPath(); k.arc(16, -2, 7, 0, TAU); k.fill();
+    k.fillStyle = AT.y; k.beginPath(); k.moveTo(-56, -2.5); k.lineTo(-10, -3); k.lineTo(-4, 0); k.lineTo(-10, 3); k.lineTo(-56, 2.5); k.closePath(); k.fill();
+  }
+  S['retro-space'] = function (k, t) {
+    var ph = t / C * TAU, px = 668, py = 206, tilt = -.24, i, x, a;
+    k.fillStyle = AT.cr; k.fillRect(0, 0, W, H);
+    k.save(); rr(k, 18, 18, 924, 504, 22); k.clip();
+    k.fillStyle = AT.bg; k.fillRect(0, 0, W, H);
+    k.fillStyle = AT.dk; k.globalAlpha = .55;
+    for (i = 0; i < 18; i++) { a = i * TAU / 18 + ph / 18; k.beginPath(); k.moveTo(px, py); k.lineTo(px + Math.cos(a) * 900, py + Math.sin(a) * 900); k.lineTo(px + Math.cos(a + TAU / 36) * 900, py + Math.sin(a + TAU / 36) * 900); k.closePath(); k.fill(); }
+    k.globalAlpha = 1;
+    ATS.forEach(function (s, n) {
+      if (s[0] < 400 && s[1] > 80 && s[1] < 290) return;
+      var tw = .5 + .5 * Math.sin(ph * 2 + s[4]);
+      if (s[2]) { k.fillStyle = n % 3 ? AT.cr : AT.y; atStar(k, s[0], s[1], s[5] * (.65 + .5 * tw), 4, .16); }
+      else { k.globalAlpha = .35 + .65 * tw; k.fillStyle = AT.cr; k.beginPath(); k.arc(s[0], s[1], s[3], 0, TAU); k.fill(); k.globalAlpha = 1; }
+    });
+    function at(u) { var X = Math.cos(u) * 226, Y = Math.sin(u) * 98; return [px + X * Math.cos(tilt) - Y * Math.sin(tilt), py + X * Math.sin(tilt) + Y * Math.cos(tilt)]; }
+    function half(front) {
+      k.save(); k.translate(px, py); k.rotate(tilt);
+      var s = front ? 0 : Math.PI, e = front ? Math.PI : TAU;
+      k.strokeStyle = AT.cr; k.lineWidth = 1.6; k.globalAlpha = .6; k.setLineDash([3, 9]); k.lineCap = 'round'; k.beginPath(); k.ellipse(0, 0, 226, 98, 0, s, e); k.stroke(); k.setLineDash([]); k.globalAlpha = 1; k.lineCap = 'butt';
+      [[164, 33, 13, AT.y], [143, 28, 7, AT.cr], [128, 24, 4, AT.m]].forEach(function (q) { k.strokeStyle = q[3]; k.lineWidth = q[2]; k.beginPath(); k.ellipse(0, 0, q[0], q[1], 0, s, e); k.stroke(); });
+      k.restore();
+    }
+    function rocket() {
+      var u = ph + 2.2, p = at(u), q = at(u + .03), sc = .74 + .2 * Math.sin(u);
+      for (var n = 1; n < 13; n++) { var tr = at(u - .26 - n * .055); k.globalAlpha = .5 * (1 - n / 13); k.fillStyle = AT.cr; k.beginPath(); k.arc(tr[0], tr[1], (3 + n * .75) * sc, 0, TAU); k.fill(); }
+      k.globalAlpha = 1; k.save(); k.translate(p[0], p[1]); k.rotate(Math.atan2(q[1] - p[1], q[0] - p[0])); k.scale(sc, sc); atRocket(k, t); k.restore();
+    }
+    var front = Math.sin(ph + 2.2) > 0;
+    half(false); if (!front) rocket();
+    k.save(); k.beginPath(); k.arc(px, py, 100, 0, TAU); k.fillStyle = AT.o; k.fill(); k.clip();
+    k.translate(px, py); k.rotate(tilt);
+    [[-74, 16, AT.y], [-40, 22, AT.cr], [4, 12, AT.y], [34, 26, AT.cr], [76, 14, AT.y]].forEach(function (b, n) {
+      k.fillStyle = b[2]; k.globalAlpha = .85; k.beginPath(); k.moveTo(-110, b[0]);
+      for (x = -110; x <= 110; x += 10) k.lineTo(x, b[0] + Math.sin(x / 35 + ph * (n % 2 ? 1 : -1) + n) * 4);
+      for (x = 110; x >= -110; x -= 10) k.lineTo(x, b[0] + b[1] + Math.sin(x / 28 + ph * (n % 2 ? 1 : -1) + n * 2) * 4);
+      k.closePath(); k.fill();
+    });
+    k.globalAlpha = .34; k.fillStyle = AT.dk; k.beginPath(); k.arc(0, 0, 130, 0, TAU); k.arc(-34, -26, 112, 0, TAU, true); k.fill(); k.restore();
+    half(true); if (front) rocket();
+    /* 远处的月面城市 */
+    k.fillStyle = AT.m; k.beginPath(); k.moveTo(0, H); for (x = 0; x <= W; x += 12) k.lineTo(x, 400 + Math.sin(x / 92) * 16 + Math.sin(x / 37 + 1) * 5); k.lineTo(W, H); k.fill();
+    [[92, 54, 0], [150, 92, 1], [206, 64, 0], [420, 70, 1], [474, 48, 0], [826, 60, 0], [880, 88, 1]].forEach(function (b, n) {
+      var g0 = 424, top = g0 - b[1]; k.fillStyle = AT.dk;
+      k.beginPath(); k.moveTo(b[0] - 13, g0); k.quadraticCurveTo(b[0] - 5, g0 - b[1] * .5, b[0] - 6, top); k.lineTo(b[0] + 6, top); k.quadraticCurveTo(b[0] + 5, g0 - b[1] * .5, b[0] + 13, g0); k.fill();
+      k.beginPath(); k.ellipse(b[0], top, 23, 7, 0, 0, TAU); k.fill(); k.beginPath(); k.arc(b[0], top - 2, 12, Math.PI, 0); k.fill(); k.fillRect(b[0] - 1, top - 30, 2, 20);
+      for (var w = -2; w <= 2; w++) { k.fillStyle = (Math.floor(t * 2) + w + n + 4) % 3 ? AT.y : AT.cr; k.fillRect(b[0] + w * 7 - 2, top - 2, 4, 3); }
+      k.fillStyle = AT.o; k.beginPath(); k.arc(b[0], top - 31, 2.6 + 1.6 * Math.max(0, Math.sin(ph * 3 + n)), 0, TAU); k.fill();
+    });
+    /* 近处的月面、玻璃穹顶和单轨车 */
+    k.fillStyle = AT.y; k.beginPath(); k.moveTo(0, H); for (x = 0; x <= W; x += 12) k.lineTo(x, atGround(x)); k.lineTo(W, H); k.fill();
+    ATC.forEach(function (c) { k.fillStyle = 'rgba(232,98,44,.55)'; k.beginPath(); k.ellipse(c[0], c[1], c[2], c[2] * .28, 0, 0, TAU); k.fill(); k.fillStyle = AT.y; k.beginPath(); k.ellipse(c[0] + 2, c[1] + 2.5, c[2] * .84, c[2] * .2, 0, 0, TAU); k.fill(); });
+    [[300, 46], [700, 58]].forEach(function (d, n) {
+      var gy = atGround(d[0]) + 8; k.fillStyle = AT.o; k.fillRect(d[0] - 12, gy - 26, 24, 26); k.beginPath(); k.moveTo(d[0] - 18, gy - 26); k.lineTo(d[0], gy - 42); k.lineTo(d[0] + 18, gy - 26); k.fill();
+      k.fillStyle = AT.dk; k.fillRect(d[0] - 4, gy - 14, 8, 14);
+      [-1, 1].forEach(function (s) { k.fillStyle = AT.bg; k.beginPath(); k.ellipse(d[0] + s * d[1] * .58, gy - 13, 7, 10 + Math.sin(ph + n) * 1, 0, 0, TAU); k.fill(); k.fillRect(d[0] + s * d[1] * .58 - 1, gy - 8, 2, 8); });
+      k.fillStyle = 'rgba(246,231,196,.28)'; k.strokeStyle = AT.cr; k.lineWidth = 3; k.beginPath(); k.arc(d[0], gy, d[1], Math.PI, 0); k.closePath(); k.fill(); k.stroke();
+      k.lineWidth = 4; k.lineCap = 'round'; k.beginPath(); k.arc(d[0], gy, d[1] * .78, Math.PI * 1.16, Math.PI * 1.36); k.stroke(); k.lineCap = 'butt';
+    });
+    k.fillStyle = AT.dk; for (x = 70; x < W; x += 136) { k.beginPath(); k.moveTo(x - 4, 474); k.lineTo(x + 4, 474); k.lineTo(x + 9, H); k.lineTo(x - 9, H); k.fill(); }
+    k.fillRect(0, 468, W, 7); k.fillStyle = AT.o; k.fillRect(0, 466, W, 3);
+    var cx = -190 + t / C * 1340;
+    for (i = 0; i < 3; i++) {
+      var qx = cx - i * 62; k.fillStyle = i ? AT.cr : AT.o; k.beginPath();
+      if (i === 0) { k.moveTo(qx - 29, 464); k.lineTo(qx - 29, 436); k.quadraticCurveTo(qx + 30, 434, qx + 46, 464); } else k.rect(qx - 29, 436, 58, 28);
+      k.closePath(); k.fill(); k.fillStyle = AT.dk; for (var v = 0; v < 3; v++) { rr(k, qx - 23 + v * 17, 442, 12, 10, 4); k.fill(); }
+      k.fillStyle = i ? AT.o : AT.cr; k.fillRect(qx - 29, 456, i ? 58 : 62, 3);
+    }
+    k.fillStyle = AT.dk; k.fillRect(0, 492, W, 48);
+    txt(k, '每日一班 · 六秒往返 · 请系好安全带', 44, 503, '700 15px ' + SANS, AT.cr);
+    txt(k, 'PLATFORM 21 · GATE 06', 916, 503, '700 14px ' + MONO, AT.y, 'right');
+    /* 标题 */
+    var out = 1 - eio(P(t, 5.5, 5.95)), title = '星际航线';
+    k.fillStyle = AT.o; a = 250 * eo(P(t, .1, .7)) * out; if (a > 1) { k.beginPath(); k.moveTo(50, 92); k.lineTo(50 + a, 92); k.lineTo(50 + a - Math.min(a, 14), 108); k.lineTo(50 + a, 124); k.lineTo(50, 124); k.closePath(); k.fill(); }
+    k.globalAlpha = eo(P(t, .4, .8)) * out; txt(k, 'SPACE AGE TRAVEL', 64, 109, 'italic 800 19px ' + SANS, AT.cr); k.globalAlpha = 1;
+    for (i = 0; i < 4; i++) {
+      var tp = bk(P(t, .5 + i * .16, .95 + i * .16)) * out; if (tp <= 0) continue;
+      k.save(); k.globalAlpha = cl(tp); k.translate(88 + i * 78, 180 + (1 - tp) * 40); k.transform(1, 0, -.12, 1, 0, 0);
+      txt(k, title[i], 5, 5, '900 78px ' + SANS, AT.o, 'center'); txt(k, title[i], 0, 0, '900 78px ' + SANS, AT.cr, 'center'); k.restore();
+    }
+    k.globalAlpha = eo(P(t, 1.3, 1.8)) * out; txt(k, '下一站，土星环观景台', 52, 250, '700 25px ' + SANS, AT.y); k.globalAlpha = 1;
+    ATG.forEach(function (d) { k.fillStyle = d[3]; k.fillRect(d[0], d[1], d[2], d[2]); });
+    k.restore();
+    k.strokeStyle = AT.o; k.lineWidth = 3; rr(k, 26, 26, 908, 488, 16); k.stroke();
+    var bp = bk(P(t, 2, 2.4)) * out;
+    if (bp > 0) { k.save(); k.translate(334, 326); k.scale(bp, bp); k.rotate(-.14 + Math.sin(ph * 2) * .05); k.fillStyle = AT.o; atStar(k, 0, 0, 50, 14, .8); txt(k, '窗口座', 0, -9, '900 20px ' + SANS, AT.cr, 'center'); txt(k, '有售', 0, 15, '900 20px ' + SANS, AT.y, 'center'); k.restore(); }
+  };
+
+  /* 22 低多边形 */
+  var LP = { sky: [134, 201, 232], sun: [255, 199, 148], gr: [111, 182, 104], rk: [124, 124, 168], sn: [247, 250, 255], co: [242, 105, 92] };
+  function lpMix(a, b, u) { return [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)]; }
+  function lpCss(c, s) { return 'rgb(' + c.map(function (v) { return Math.round(cl(v * s, 0, 255)); }).join(',') + ')'; }
+  function lpTri(k, a, b, c, col) { k.fillStyle = k.strokeStyle = col; k.beginPath(); k.moveTo(a[0], a[1]); k.lineTo(b[0], b[1]); k.lineTo(c[0], c[1]); k.closePath(); k.fill(); k.stroke(); }
+  /* 天空：打散的三角网格 */
+  var LPS = (function () {
+    var R = rng(51), v = [], o = [], nx = 13, ny = 6, i, j;
+    for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) v.push([i * W / nx + (i % nx ? (R() - .5) * 46 : 0), j * 66 + (j % ny ? (R() - .5) * 38 : 0)]);
+    for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
+      var a = v[j * (nx + 1) + i], b = v[j * (nx + 1) + i + 1], c = v[(j + 1) * (nx + 1) + i], d = v[(j + 1) * (nx + 1) + i + 1];
+      (R() < .5 ? [[a, b, c], [b, d, c]] : [[a, b, d], [a, d, c]]).forEach(function (q) { o.push([q, (q[0][0] + q[1][0] + q[2][0]) / 3, (q[0][1] + q[1][1] + q[2][1]) / 3, R() * TAU, R()]); });
+    }
+    return o;
+  })();
+  /* 地形：高度图三角面，x 左右、z 远近 */
+  var LPM = (function () {
+    var R = rng(58), nx = 26, nz = 18, v = [], o = [], i, j;
+    var PK = [[-9.5, 10.5, 4.6, 3.2], [-4.6, 12.5, 5.0, 2.9], [.6, 12.8, 3.6, 2.6], [5.2, 11.6, 6.3, 3.1], [10.4, 12, 5.0, 3.2], [-13, 6.5, 3.2, 3], [13, 7, 3.4, 3]];
+    for (j = 0; j <= nz; j++) for (i = 0; i <= nx; i++) {
+      var x = -15.6 + i * 1.2 + (R() - .5) * .7, z = -1.8 + j * .95 + (R() - .5) * .5, h = .25 + R() * .35;
+      PK.forEach(function (p) { var d = Math.sqrt((x - p[0]) * (x - p[0]) + (z - p[1]) * (z - p[1])); h += p[2] * Math.max(0, 1 - d / p[3]) * (.8 + R() * .4); });
+      var lk = Math.pow((x - 1.2) / 6.2, 2) + Math.pow((z - 4.3) / 3.2, 2); if (lk < 1) h = -.5; v.push([x, h, z]);
+    }
+    for (j = nz - 1; j >= 0; j--) for (i = 0; i < nx; i++) {
+      var a = v[j * (nx + 1) + i], b = v[j * (nx + 1) + i + 1], c = v[(j + 1) * (nx + 1) + i], d = v[(j + 1) * (nx + 1) + i + 1];
+      (R() < .5 ? [[c, d, a], [d, b, a]] : [[c, d, b], [c, b, a]]).forEach(function (q) {
+        var wet = q.filter(function (p) { return p[1] < 0; }).length === 3, hy = (q[0][1] + q[1][1] + q[2][1]) / 3, mx = Math.max(q[0][1], q[1][1], q[2][1]);
+        var p0 = q[0], p1 = q[1], p2 = q[2], ux = p1[0] - p0[0], uy = p1[1] - p0[1], uz = p1[2] - p0[2], wx = p2[0] - p0[0], wy = p2[1] - p0[1], wz = p2[2] - p0[2];
+        var n = [uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx], l = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) * (n[1] < 0 ? -1 : 1);
+        var base = wet ? lpMix(LP.sky, LP.rk, .3) : hy > 2.5 || mx > 3.5 ? LP.sn : hy > 1.05 ? LP.rk : LP.gr;
+        o.push({ q: q, n: [n[0] / l, n[1] / l, n[2] / l], c: base, wet: wet, s: R() * TAU, z: (p0[2] + p1[2] + p2[2]) / 3, j: .95 + R() * .1 });
+      });
+    }
+    return o;
+  })();
+  var LPT = [[-9.6, 4.2, 1.1], [-8.1, 5.6, 1], [-7.3, 3.5, 1.25], [-6.3, 6.6, .9], [-5.7, 3.1, 1], [-10.6, 6.6, 1], [-4.9, 8.1, .8], [8.6, 5.2, 1.1], [9.7, 6.7, 1], [7.5, 3.4, 1.15], [10.3, 4.4, 1.2], [6.6, 8.1, .85], [8.1, 7.9, .85], [3.2, 8.7, .8], [-1.6, 8.8, .8], [9, 1.6, 1.05], [-8.8, 1.7, 1.1]].sort(function (a, b) { return b[1] - a[1]; });
+  S['low-poly'] = function (k, t) {
+    var ph = t / C * TAU, yaw = Math.sin(ph) * .07, cs = Math.cos(yaw), sn = Math.sin(yaw), i, j;
+    var la = -.9 + Math.sin(ph) * .9, L = [Math.sin(la) * .72, .62, -Math.cos(la) * .5], ll = Math.sqrt(L[0] * L[0] + L[1] * L[1] + L[2] * L[2]);
+    function lit(n) { return cl((n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / ll, 0, 1); }
+    function pr(p) { var X = p[0] * cs - (p[2] - 6) * sn, Z = p[0] * sn + (p[2] - 6) * cs + 6, d = Z + 7.5; return [480 + X * 640 / d, 262 - (p[1] - 3.1) * 640 / d]; }
+    var HZ = lpMix(LP.sn, LP.sun, .4);
+    k.lineWidth = 1; k.lineJoin = 'round';
+    k.fillStyle = lpCss(LP.sun, 1); k.fillRect(0, 0, W, H); k.fillStyle = lpCss(LP.gr, 1); k.fillRect(0, 440, W, 100);
+    LPS.forEach(function (s) { var u = cl(s[2] / 350 + (s[4] - .5) * .16 + .05 * Math.sin(ph + s[3])); lpTri(k, s[0][0], s[0][1], s[0][2], lpCss(u < .5 ? lpMix(LP.sky, HZ, cl(u * 2)) : lpMix(HZ, LP.sun, cl(u * 2 - 1)), .97 + .05 * s[4] + .025 * Math.sin(ph * 2 + s[3]))); });
+    /* 太阳：十边形切面 */
+    var sx = 520, sy = 128 + Math.sin(ph) * 6;
+    for (i = 0; i < 10; i++) { var a0 = i * TAU / 10 + ph / 10, a1 = a0 + TAU / 10, p0 = [sx + Math.cos(a0) * 46, sy + Math.sin(a0) * 46], p1 = [sx + Math.cos(a1) * 46, sy + Math.sin(a1) * 46]; lpTri(k, [sx, sy], p0, p1, lpCss(lpMix(LP.sun, LP.sn, .45 + .3 * Math.sin(a0 + .8)), 1.02)); }
+    /* 云：几块三角拼成，横着飘一圈 */
+    [[0, 70, 1, 1], [520, 190, .75, 1], [820, 50, .6, 1]].forEach(function (c) {
+      var cx = (c[0] + t / C * 1200) % 1200 - 120, cy = c[1], s = c[2], V = [[-70, 14], [-38, -16], [-4, -34], [34, -18], [72, 12], [26, 20], [-26, 20], [0, 0]].map(function (p) { return [cx + p[0] * s, cy + p[1] * s]; });
+      for (var n = 0; n < 7; n++) lpTri(k, V[n], V[(n + 1) % 7], V[7], lpCss(lpMix(LP.sn, LP.rk, [.16, .05, 0, .07, .2, .32, .3][n]), 1));
+    });
+    LPM.forEach(function (m) {
+      var s; if (m.wet) s = .93 + .13 * Math.sin(ph * 2 + m.s) + (m.q[0][0] > -1 && m.q[0][0] < 2.2 ? .12 : 0); else s = (.62 + (m.c === LP.sn ? .42 : .52) * lit(m.n)) * m.j;
+      lpTri(k, pr(m.q[0]), pr(m.q[1]), pr(m.q[2]), lpCss(lpMix(m.c, LP.sun, cl((m.z - 9) * .035) + (m.wet ? .05 : 0)), s));
+    });
+    /* 小帆船 */
+    var bx = 1.2 + Math.sin(ph) * 2.2, bz = 4.4, bo = pr([bx, -.5, bz]), dir = Math.cos(ph) >= 0 ? 1 : -1, tw = Math.max(.25, Math.abs(Math.cos(ph))) * dir, rk = Math.sin(ph * 3) * .04;
+    k.save(); k.translate(bo[0], bo[1]); k.rotate(rk); k.scale(tw, 1);
+    lpTri(k, [-30, -10], [30, -10], [-18, 4], lpCss(LP.co, .85)); lpTri(k, [30, -10], [18, 4], [-18, 4], lpCss(LP.co, .7));
+    lpTri(k, [2, -14], [2, -66], [30, -14], lpCss(LP.sn, 1)); lpTri(k, [-2, -14], [-2, -58], [-22, -14], lpCss(LP.sn, .86)); k.restore();
+    /* 松树：三层六棱锥 */
+    LPT.forEach(function (T, n) {
+      var sw = Math.sin(ph * 2 + n) * .05, s = T[2], g0 = .35;
+      var b = pr([T[0], g0, T[1]]), b1 = pr([T[0], g0 + .5 * s, T[1]]), w0 = 5 * s; lpTri(k, [b[0] - w0, b[1]], [b[0] + w0, b[1]], [b1[0], b1[1] - 6], lpCss(LP.co, .5));
+      for (j = 0; j < 3; j++) {
+        var y0 = g0 + (.35 + j * .55) * s, y1 = y0 + (1.05 - j * .08) * s, r = (.72 - j * .17) * s, ap = pr([T[0] + sw * (j + 1), y1, T[1]]);
+        for (i = 0; i < 6; i++) {
+          var q0 = i * TAU / 6 + n, q1 = q0 + TAU / 6, am = (q0 + q1) / 2; if (Math.sin(am) > .35) continue;
+          lpTri(k, pr([T[0] + Math.cos(q0) * r + sw * j, y0, T[1] + Math.sin(q0) * r]), pr([T[0] + Math.cos(q1) * r + sw * j, y0, T[1] + Math.sin(q1) * r]), ap, lpCss(LP.gr, .48 + .5 * lit([Math.cos(am) * .85, .45, Math.sin(am) * .85])));
+        }
+      }
+    });
+    /* 近处的石头和小花 */
+    [[-3.6, -.2, .5], [-2.9, .1, .32], [3.3, -.3, .42], [1.1, -.75, .24]].forEach(function (q, n) {
+      var r = q[2], tp = pr([q[0] - r * .2, .3 + r * 1.15, q[1]]);
+      for (i = 0; i < 5; i++) { var m0 = Math.PI + i * Math.PI / 5, m1 = m0 + Math.PI / 5, mm = (m0 + m1) / 2; lpTri(k, pr([q[0] + Math.cos(m0) * r, .3, q[1] + Math.sin(m0) * r]), pr([q[0] + Math.cos(m1) * r, .3, q[1] + Math.sin(m1) * r]), tp, lpCss(LP.rk, .62 + .5 * lit([Math.cos(mm) * .8, .5, Math.sin(mm) * .8]))); }
+    });
+    [[-4.3, .4], [-2.1, -.5], [-1.2, -.1], [-.3, -.6], [2.2, -.5], [4.2, .1], [4.6, -.3]].forEach(function (q, n) {
+      var fb = pr([q[0], .42, q[1]]), hx = fb[0] + Math.sin(ph * 2 + n) * 3, hy = fb[1] - 17;
+      lpTri(k, [fb[0] - 1.5, fb[1]], [fb[0] + 1.5, fb[1]], [hx, hy], lpCss(LP.gr, .55));
+      for (i = 0; i < 5; i++) { var b0 = i * TAU / 5 + n + ph / 5; lpTri(k, [hx, hy], [hx + Math.cos(b0) * 8, hy + Math.sin(b0) * 7], [hx + Math.cos(b0 + .9) * 8, hy + Math.sin(b0 + .9) * 7], lpCss([LP.co, LP.sn, LP.sun][n % 3], .88 + .06 * (i % 3))); }
+    });
+    /* 热气球 */
+    var gx = 762 + Math.sin(ph) * 16, gy = 150 + Math.sin(ph * 2) * 9, PR = [[0, -82], [44, -68], [72, -32], [74, 4], [52, 44], [18, 78]], N = 12;
+    k.strokeStyle = lpCss(LP.rk, .6); k.lineWidth = 1.5; [-13, 13].forEach(function (d) { k.beginPath(); k.moveTo(gx + d * 1.3, gy + 76); k.lineTo(gx + d, gy + 108); k.stroke(); }); k.lineWidth = 1;
+    for (i = 0; i < N; i++) {
+      var g0 = i * TAU / N + ph / 6 * 2, g1 = g0 + TAU / N, gm = (g0 + g1) / 2; if (Math.sin(gm) > .28) continue;
+      for (j = 0; j < 5; j++) {
+        var A = PR[j], B = PR[j + 1], f = function (p, g) { return [gx + Math.cos(g) * p[0], gy + p[1] - Math.sin(g) * p[0] * .1]; }, col = (i + (j === 2 ? 1 : 0)) % 2 ? LP.sn : LP.co;
+        var ny = (B[0] - A[0]) / 50, nn = [Math.cos(gm) * .85, ny * .9, Math.sin(gm) * .85], sh = .64 + .46 * lit(nn);
+        lpTri(k, f(A, g0), f(B, g0), f(B, g1), lpCss(col, sh)); if (j) lpTri(k, f(A, g0), f(A, g1), f(B, g1), lpCss(col, sh * 1.06));
+      }
+    }
+    var kx = gx, ky = gy + 108; lpTri(k, [kx - 15, ky], [kx + 15, ky], [kx - 11, ky + 22], lpCss(LP.co, .68)); lpTri(k, [kx + 15, ky], [kx + 11, ky + 22], [kx - 11, ky + 22], lpCss(LP.co, .52));
+    /* 飞鸟 */
+    for (i = 0; i < 4; i++) {
+      var fx = (t / C * 1160 + 560 - i * 44) % 1160 - 80, fy = 236 + Math.abs(i - 1) * 15 + Math.sin(ph + i) * 5, fl = Math.sin(ph * 8 + i) * 9;
+      lpTri(k, [fx - 15, fy - fl], [fx + 4, fy], [fx - 4, fy + 3], lpCss(LP.sn, 1)); lpTri(k, [fx + 15, fy - fl], [fx - 4, fy], [fx + 5, fy + 3], lpCss(LP.rk, .9));
+    }
+    /* 标题：每个字由一块三角碎片带出来 */
+    var out = 1 - eio(P(t, 5.5, 5.95)), title = '低多边形', ink = lpCss(LP.rk, .42);
+    for (i = 0; i < 4; i++) {
+      var tp = bk(P(t, .3 + i * .18, .8 + i * .18)) * out; if (tp <= 0) continue;
+      k.save(); k.translate(92 + i * 82, 98); k.scale(tp, tp); k.rotate((1 - tp) * -.6); k.globalAlpha = cl(tp);
+      txt(k, title[i], 3, 4, '900 78px ' + SANS, lpCss(LP.sn, 1), 'center'); txt(k, title[i], 0, 0, '900 78px ' + SANS, ink, 'center'); k.restore();
+    }
+    k.globalAlpha = eo(P(t, 1.2, 1.7)) * out; txt(k, 'LOW POLY · 用三角面搭一个世界', 54, 160, '700 21px ' + SANS, ink); k.globalAlpha = 1;
+    for (i = 0; i < 9; i++) { var bp = bk(P(t, 1.4 + i * .08, 1.8 + i * .08)) * out; if (bp <= 0) continue; var ux = 56 + i * 24, up = i % 2 ? -1 : 1, hh = 9 * bp; lpTri(k, [ux, 192 + up * hh], [ux + 12, 192 - up * hh], [ux + 24, 192 + up * hh], lpCss([LP.co, LP.sun, LP.gr][i % 3], i % 3 === 1 ? 1 : .95)); }
   };
 
   g.LOOKS = S; g.LOOKS_SIZE = [W, H, C];
