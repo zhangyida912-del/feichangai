@@ -14,13 +14,29 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-20.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-21.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb"><a href="library.html">资料库</a> / AI 工具箱</nav>
-<section class="lib-head"><h1>🧰 AI 工具箱</h1><p>每期「好用工具」都收在这里：给谁用、能干什么、收不收费、支持什么系统，一眼看清。</p><span class="count">已收录 46 个 · 每天更新</span></section>
+<section class="lib-head"><h1>🧰 AI 工具箱</h1><p>每期「好用工具」都收在这里：给谁用、能干什么、收不收费、支持什么系统，一眼看清。</p><span class="count">已收录 48 个 · 每天更新</span></section>
 <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：写代码、视频、Mac……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="其他">🧩 其他</button><button class="chip-btn" aria-pressed="false" data-cat="编程">💻 编程</button><button class="chip-btn" aria-pressed="false" data-cat="办公">📊 办公</button><button class="chip-btn" aria-pressed="false" data-cat="视频">🎬 视频</button><button class="chip-btn" aria-pressed="false" data-cat="隐私安全">🔒 隐私安全</button><button class="chip-btn" aria-pressed="false" data-cat="图片">🎨 图片</button><button class="chip-btn" aria-pressed="false" data-cat="学习">📚 学习</button><button class="chip-btn" aria-pressed="false" data-cat="智能体">🤖 智能体</button></div>
 <div class="grid"><article class="pcard" data-cat="其他" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🧩</div><div><span class="tag">其他</span><h3>Inworld Realtime STT-1.5</h3></div></div>
+<p style="font-size:15px">Inworld 12 月 17 日出的语音转文字模型，主要给做语音助手、客服机器人的开发者用：你说话时它边听边出字，并配合自家开源的 SAVA 模型判断你是不是说完了，减少「话没说完就被抢答」。官方说支持 30 种语言，可以自动识别；英语对话的错字率比上一代少约三分之一（官方自测，公开榜单成绩还没出）。</p>
+<p class="preview" style="-webkit-line-clamp:unset">付费 API，所有套餐每小时音频 0.10 美元，区分说话人等功能另收费；通过 API 和网页试用台使用；国内能否直接用官网没写</p>
+<div class="foot"><span>第35期推荐 · <a href="news/2026-12-21.html#tools">原文</a></span>
+<a class="mini-copy" style="text-decoration:none" href="https://inworld.ai/blog/introducing-realtime-stt-1-5" target="_blank" rel="noopener">官网 ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="编程" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">💻</div><div><span class="tag">编程</span><h3>SpannerCG</h3></div></div>
+<p style="font-size:15px">Google Cloud 12 月 19 日介绍的开源工具：先把团队的代码库整理成一张「代码关系图」（谁调用谁、改一处会牵连哪里），存进 Spanner 数据库，编程智能体通过 MCP 直接查图，不用每次满仓库翻文件。官方自测在开源项目上最多省一半 token、少 65% 的工具调用，效果因项目而异。能装进 Claude Code、Codex 和 Antigravity。</p>
+<p class="preview" style="-webkit-line-clamp:unset">工具本身免费开源（MIT）；正式用要有 Google Cloud 的 Spanner Enterprise 实例（收费），个人可用 Spanner Omni 开发版本地试 90 天；需要 Node.js 22.16 以上；国内能否直接用官网没写</p>
+<div class="foot"><span>第35期推荐 · <a href="news/2026-12-21.html#tools">原文</a></span>
+<a class="mini-copy" style="text-decoration:none" href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">官网 ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="其他" style="--accent:var(--coral);--accent-bg:var(--coral-bg)">
 <div class="top"></div><div class="inner">
 <div class="row"><div class="ico" aria-hidden="true">🧩</div><div><span class="tag">其他</span><h3>Just the Links</h3></div></div>
 <p style="font-size:15px">一个浏览器小插件，把 Google 和必应搜索结果最上面的 AI 摘要挡掉，只留网页链接。想看摘要时，点一下插件里的开关就能恢复。做它的是美国数字权利公益组织 EFF，12 月 14 日发布。它靠改搜索网址来实现，所以只管这两家搜索，别的网站里的 AI 管不着。适合查资料时想自己点开原文看的人。</p>
@@ -393,7 +409,7 @@
 <p class="lib-note">工具信息以推荐当天的官网为准，价格和功能之后可能变化。本站推荐不收费。</p>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-20.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-21.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>
