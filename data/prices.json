@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19",
+  "checked": "2026-12-22",
   "note": "API 标准价，每百万 token。各家计价口径不同（缓存、分档、高峰低谷），以官方页面为准。",
   "rows": [
     {
@@ -45,6 +45,28 @@
       "cur": "USD",
       "note": "",
       "src": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "id": "claude-opus-5-6",
+      "input": 4.0,
+      "cached": null,
+      "output": 20.0,
+      "cur": "USD",
+      "note": "和 Opus 5.5 同价；缓存价发布页没写；Google Cloud 上的快速模式为 $8／$40",
+      "src": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "Claude Sonnet 5.6",
+      "id": "claude-sonnet-5-6",
+      "input": 2.0,
+      "cached": null,
+      "output": 10.0,
+      "cur": "USD",
+      "note": "和 Sonnet 5.5 同价；缓存价发布页没写",
+      "src": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
     },
     {
       "vendor": "Anthropic",
