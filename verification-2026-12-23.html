@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第37期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第37期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-23.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第37期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=f6421984"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-23.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第37期核验记录
+核验日期：2026-12-23，Asia/Taipei。本期1条头条＋5条快讯，公告日期为12月21日至22日，头条为12月22日。本期没有今日趣闻。
+本次运行无人值守，网页由抓取子任务读取，部分页面读到的是 12-21 至 12-22 的缓存副本。网页调用（搜索＋抓取）按每次运行 100 次的上限用满，之后没有再查。被拒（PROVENANCE_REQUIRED）的链接没有用其他方式绕过；例外说明：Claude「项目互发消息」页第一次被拒，重新搜索到同一链接后又读了一次，成功。GitHub 仓库一律用 git clone --depth 1 读取。没有 add_repo 工具，仓库是工作目录里已有的克隆，已确认与 origin/main 一致。
+利益说明：本期由 Claude 协助整理，一条快讯和榜单与 Anthropic／Claude 有关，均按官方或第三方页面写，无推广关系。
+
+## 头条依据
+各家最新一期头条（台北 12-23 早上能读到的）：
+The Neuron（12-22）：OpenAI 智能体办婚礼（EIM1，第36期已写）
+The Rundown AI：能读到的最新一期为 12-18（TikTok、Claude 生物猜想），没有 12-21、12-22 的新一期
+TLDR AI、Superhuman AI、Ben's Bites、The Deep View：搜索没有找到 12-21 之后的新一期，头条未能确认
+汇总站：Techmeme（12-22 早上快照）与 dev.to 12-22 日报以 Claude 5.6、GPT-Ada、EIM1 为主（均已写）；LMMarketCap 12-22 列出 Kimi K3.2 Flash 和 Meta Muse Network。
+结论：两家以上共同的头条都是第36期写过的事。上一期之后的新变化里，Kimi K3.2 Flash 是 12-22 发布、国内用户能直接用、涉及价格和开放权重，定为头条；其余放快讯。
+
+## 01 Kimi K3.2 Flash（头条）
+出处：https://www.kimi.ai/blog/kimi-k3-2-flash ；https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart ；https://www.kimi.com/resources/kimi-k3-2-flash-pricing （标注更新于 2026-12-22）；第三方 https://artificialanalysis.ai/articles/kimi-k3-2-flash （December 21, 2026，美国时间）。
+日期：官方博客写「rolls out today」，没有写日期；按价格页更新日期和 21 财经等媒体标题定为 12-22。
+线索来源：LMMarketCap、21 财经和虎嗅标题。
+状态「部分开放」依据：App、网页、Kimi Work、Kimi Code 已开始推送；文档写 API 暂未上线，权重未放出。
+核对要点：输入 2 元、输出 8 元、缓存命中 0.04 元，不分长度档；美元 0.30／1.20／0.006；100 万上下文；原生图片、视频输入；Kimi Code 限 Plus、Pro、Max、Ultra，Free 和 Go 不含；会员价 Go 49 元、Plus 99 元每月；API 与会员分开计费；思考不能关、默认最高档；AutomationBench-AA 76.0、OSWorld v2.1 82.1；官方列出的三个局限；AA 指数 43、与 K3.1 Pro 持平、比 DeepSeek V4.1 Flash（38）高 5 分、每题 27.7 万输出 token（K3.1 Pro 为 8.1 万，3.4 倍）。DeepSeek 价格用本站价格表中 12-22 前核对过的官方高峰价 0.3／1.2 美元。
+边界：免费用户能否选用，博客和价格页说法不完全一致，正文写「没写清楚」。博客跑分表是图片，没有读到对手分数，正文不写对比名次。媒体说的「比旗舰便宜约 88%」没有在官方页核到旗舰价，未写。许可证未公布。
+
+## 02 skills.sh 恶意技能（快讯）
+出处：https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh （2026-12-21）；https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer （2026-12-21）。
+媒体补充：约 9100 个来自 singhajit.com 12-22 对 JFrog 报告的转述（3778＋5327）；JFrog 原文被拒，搜索结果里它的标题写 8,000+，正文已注明是媒体转述。
+线索来源：LMMarketCap（The Decoder）。
+状态「研究」依据：安全公告和研究报告，不是产品。
+核对要点：热门榜、趋势榜出现；指使编程智能体运行脚本，偷 Windows 上的浏览器密码、会话 cookie、钱包数据；SafeDep 10 个仓库 120 个技能，安装量多半由机器人刷出，未确认受害者；surge.sh 来源已下榜，GitHub 上的仍在调查；下榜不会移除已安装的技能；处置建议。
+边界：macOS、Linux 上的行为两家说法不同（Vercel 称直接退出，SafeDep 称后期版本会上报 IP、主机名、用户名），正文只写 Windows；挂载了 Windows 盘的 Linux／WSL 也可能受影响，未展开。
+
+## 03 Meta Muse Network（快讯）
+出处：https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/ （2026-12-21）。
+线索来源：TechCrunch、The Decoder 标题，新浪热点小时报。
+状态「已上线」依据：官方写在 Muse 能用的地方都可用。
+核对要点：逐人设置分享范围、超出默认先问、加密通道、可实时查看和回看；共享空间；入口在侧边菜单 Network；WhatsApp 为将来时。
+边界：国家名单、收费、年龄官方没写；「第二个模型检查外发消息」只见媒体，未写。
+
+## 04 Claude 项目互发消息（快讯）
+出处：https://claude.com/changelog/projects-can-message-each-other （Dec 22, 2026，Beta）。
+线索来源：Claude 更新日志列表。
+状态「测试中」依据：页面标 Beta。
+核对要点：Pro、Max、Ultra；首次征求同意，「Allow once」「Always allow」；项目设置可关闭；示例为网站上线项目问邮件通讯项目。
+边界：额度消耗、团队版页面没写。
+
+## 05 GPT-6.2 Cyber（快讯）
+出处：https://openai.com/index/introducing-gpt-6-2-cyber/ （December 21, 2026）。第36期因为没找到官方页面没有写，本期读到官方原文后补上。
+线索来源：第36期遗留线索、The Hacker News 标题。
+状态「需排队」依据：只给 Daybreak Red 中选定客户，需申请。
+核对要点：漏洞研究和二进制逆向；含 Amazon Bedrock；ExploitBench Plus 82.7% 对 Gemini Titanium 63.5%；Daybreak Blue 受邀试用 GPT-6 Astra、GPT-6.1 Sol；明年扩大；防护误挡部分正当数学与密码学研究。
+边界：价格未写；系统卡未读；其余跑分未写。
+
+## 06 Liquid AI DFlash2（快讯）
+出处：https://huggingface.co/blog/LiquidAI/lfm3-dflash2 （December 21, 2026）；git clone https://github.com/Liquid4All/lfm3-metal （最近提交 2026-12-21，没有 LICENSE 文件）。
+线索来源：LMMarketCap。
+状态「可下载」依据：模型和引擎公开。
+核对要点：一次起草 15 个 token；Galaxy S26 Ultra 40→178（4.5 倍）、M5 Max 400→1353；引擎要求 Metal 4 神经加速器，M5 或 A19 起。
+边界：手机数据是 1.7B 文字模型；许可证博客没写，正文提醒。
+
+## 今日趣闻
+本期省略。智能体办婚礼已在第36期写过，没有另外找到可核对的轻松新闻。
+
+## 今天可以试试
+本站自拟「AI太啰嗦？先和它签一份「篇幅合同」」，呼应 Kimi 官方承认的啰嗦问题；cat 选「写作」。提醒健康、法律、钱的问题保留前提和例外。
+
+## 好用工具
+Antigravity 远程智能体：https://antigravity.google/docs/remote-agents.md （12-22 副本），个人账号 Free、Plus、Pro、Ultra 均可用；默认权限预设为「Always proceed (Turbo)」；手机要求 Android 14+、iOS 26+；额度数字没写。媒体称免费开放日期为 12-20，官方更新日志已读部分没有对应条目，所以不写日期、不作快讯。
+Kimi Code CLI：git clone https://github.com/MoonshotAI/kimi-code ，README、LICENSE（MIT），最近提交 2026-12-22；会员要求据 Kimi 价格页。
+看过没选：Claude 3D Builds（第36期已推荐）；Seed TTS 3.0（12-01 发布，较旧）；Pi Roam（只见转述）。
+
+## GitHub 精选：cisco-ai-defense/skill-scanner
+git clone --depth 1 读取 README、LICENSE（Apache 2.0）；最近提交 2026-12-21。维护者为思科 AI Defense。命令照抄 README。README 自报：只用规则在高危档抓到 7.7% 的恶意技能，加大模型裁判后 66.7% 进入复核（误报 15.4%）；「没有发现不等于没有风险」据 Scope and Limitations 转述。
+看过没选：NVIDIA/SkillSpector、snyk/agent-scan（同类，本期只选一个）；MoonshotAI/kimi-code（放工具栏）；MoonshotAI/kimi-cli（最近提交 2026-09-22）；Liquid4All/lfm3-metal（没有许可证，硬件要求高）；vercel-labs/skills（正处在恶意技能事件里，先不推荐）。
+
+## 今日论文：Can Video Generation Models Really Learn to Reason?
+Hugging Face Daily Papers 12-21 榜（12-22 副本）排第 4，列表点赞约 51；论文页标 12-12 发布。前三篇（看图思考机制、3D 重建记忆、终端智能体造题）偏专业，没选。核对：VideoGym、七级泛化、未训练接近零分、训练后只在熟悉题型上进步、组合规则和新题接近零、不同模型与训练方法结论相同。论文页没写机构，正文未写。论文集合页写六级，与摘要七级不一致，按摘要写。
+
+## AI小词典：供应链攻击
+词库中无此词条。例子取自本期 skills.sh 快讯。
+
+## 模型榜单
+Claude Opus 5.6（Max）65、$11.56 和 GPT-6.3 Astra（Max）61、$8.06：https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra （12-22 副本）。Fable 5.2 62、$32.63，Sonnet 5.6（Max）59，Opus 5.5（Max）55、$12.22：https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6 （12-21）。Gemini 4 Neon 59、$7.52 沿用第36期读到的榜单。完整榜单页和 AIHOT 排行榜本次都被拒，排名由以上几页拼出，note 已写明。
+
+## 价格表更新
+新增 Kimi K3.2 Flash（输入 2、缓存 0.04、输出 8 元），来源为 Kimi 开放平台文档和官方价格页；API 尚未开放，已写在备注里。checked 改为 2026-12-23，其余各行本期没有重新核对。
+
+## 未采用的线索
+英伟达 Nemotron Cascade-3：开放权重编程模型（12-18），官方页和模型卡都被拒，只读到媒体，未写。
+Anthropic「AI 正在怎样改变 AI 研究」、对齐技术报告、宪法更新、METR 评估：只见转述，没有读到原文，未写。
+Claude 5.6 相关小更新（估时更准、Duet 选模型）：细节页未读到或较小。
+DeepSeek V4.1 Flash 能攻破网页应用：The Information 付费报道，未读。
+Leonardo Lucid Motion API：只见摘要。
+豆包工作、阿里白泽：热点站 12-23 重新列出，实际分别是 2026 年 8 月和 2 月的旧闻。
+腾讯混元 Hy4.1 Flash 公测、字节 Seedance 2.6：只见汇总站，没有找到官方页面。
+OpenAI、Anthropic 卖未发布模型的提前使用权，美国芯片出口法案，融资并购：不在范围。
+
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-23.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>
