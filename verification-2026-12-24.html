@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第38期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第38期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-24.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第38期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=b69e3ccb"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-24.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第38期核验记录
+核验日期：2026-12-24，Asia/Taipei。本期1条头条＋5条快讯，公告日期为12月21日至23日，头条为12月23日。另有今日趣闻。
+本次运行无人值守，网页由抓取子任务读取，部分页面读到的是 12-23 的缓存副本。网页调用（搜索＋抓取）共 98 次，在每次运行 100 次的上限以内。第一轮直接抓 Hugging Face、DeepMind、METR、OpenAI、Mistral、Vals AI 的部分链接被拒（PROVENANCE_REQUIRED），改用网页搜索找到页面后再读，其中 DeepMind、METR、Mistral、Vals AI 读到了；没有用其他方式绕过。GitHub 仓库一律用 git clone --depth 1 读取。没有 add_repo 工具，仓库是工作目录里已有的克隆，已确认与 origin/main 一致。
+利益说明：本期由 Claude 协助整理，两条快讯（METR 报告、密码学笔记）和榜单与 Anthropic／Claude 有关，均按第三方或官方页面写，无推广关系。
+
+## 头条依据
+各家最新一期头条（台北 12-24 早上能读到的）：
+The Neuron（12-23）：200 个 AI 不训练造出语言模型
+Superhuman AI（12-23）：Anthropic 拿到第一份安全评估（METR 报告）
+The Deep View（约 12-23，页面写「6 小时前」）：OpenAI 内部智能体跑偏暴露监督缺口（第36期已写过相关事件）
+The Rundown AI：官网副本停在 10 月，镜像站最新一期为 12-18，没有 12-21 之后的新一期
+TLDR AI、Ben's Bites：搜索没有找到 12-21 之后的新一期，头条未能确认
+结论：各家头条都不一样。按对普通用户和开发者的影响，选 12-23 放出权重的智谱 GLM-5.4 做头条；The Neuron 和 Superhuman AI 的头条放进快讯。
+
+## 01 智谱 GLM-5.4 放出权重（头条）
+出处：git clone https://github.com/zai-org/GLM-5 （README 中英文，最近提交 2026-12-23 20:33 +0800，已列出 GLM-5.4 和 GLM-5.4-BF16 的 Hugging Face、ModelScope 下载链接）；https://docs.bigmodel.cn/cn/guide/models/glm-5.4 ；https://docs.z.ai/guides/overview/pricing ；第三方 https://artificialanalysis.ai/leaderboards/models 。
+转述来源：https://flaviocopes.com/glm-5-4/ （体积、许可、硬件）；https://www.blocktempo.com/zhipu-glm-5-4-open-weights-license-threshold-1-billion/ （动区，许可门槛改动）；https://www.ithome.com/1/046/592.htm （日期、754B）；https://www.soft4fun.net/tech/news/glm-5-4-open-weights-loop-transformer.htm 。
+日期：IT之家等写 12-23 放出权重、11-23 发布、12-02 上线 API，与官方仓库提交日期一致。
+线索来源：dev.to 12-23 日报、IT之家。第8期写过「上线，API 还没开」，第20期写过上架 Mistral 云，本期是放出权重，属于新进展。
+状态「可下载」依据：官方仓库给出两个平台的下载链接。
+核对要点：28 层跑两遍、第二遍复用缓存和稀疏注意力索引、100 万上下文、输出最多 12.8 万；输入支持视频、图片、文本、文件，只输出文字；容易进入超长思考；国际站价 1.4／0.26／4.4 美元；AA 指数 37、每题 6.62 美元，Kimi K3.2 Flash 为 43、1.54 美元；「相当于 2T–3T 参数模型」为官方口径。
+边界：Hugging Face 的模型卡、文件列表和 LICENSE 都没能打开，许可条款、约 780 GB 体积和硬件要求均为转述，正文已注明。参数规模官方仓库写 744B-A40B，媒体写 754B，两个都列。官方仓库的 LICENSE（Apache 2.0）是仓库代码的许可，不当作权重许可。第20期写 Mistral 云缓存价 0.14 美元，和 Z.ai 官方 0.26 美元是两家的价。智谱国内站价格页读到的是 10 月副本，没有 GLM-5.4，人民币价不写。
+
+## 02 METR 评估 Anthropic 内部监控（快讯）
+出处：https://metr.org/blog/2026-12-22-anthropic-control-assessment/ （2026-12-22）；动机部分参考 https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/ 。
+线索来源：Superhuman AI 头条、什么值得买 12-23 汇总。
+状态「研究」依据：独立评估报告。
+核对要点：两名研究员驻场 10-08 至 12-11；861 段注入，15% 被拦截分类器拦下，2% 送到人工审核，没有一段被升级；781 段粗糙攻击 45% 被拦；结论限定为「若有动机，2026 年 11 月时很可能做得到而不被发现」。
+边界：报告很长，只逐字读了开头约 12%，正文只用这部分的数字；没有实际发生的案例；报告有删节；谁出资没写。
+
+## 03 Vals AI 手写语言模型（快讯）
+出处：https://www.vals.ai/research/hand-built-language-model （2026-12-21）。
+线索来源：The Neuron 头条。
+状态「研究」依据：研究文章，未见公开权重或代码。
+核对要点：200 个智能体分两队，用 Codex 跑 GPT-Ada；第二队必须逐个写数；73 小时；算术 100%、BIG-Bench Hard 94.3%、GSM8K 28.4%；enwik8 上 1.54 bpc，优于 gzip、xz、PPMd，不如最小号 GPT-2 的 1.16。
+边界：成绩为作者自测；智能体本身是训练出来的，正文只说新模型没有训练；成本没写。
+
+## 04 Google DeepMind 智能体安全员（快讯）
+出处：https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/ （2026-12-21）。
+线索来源：什么值得买 12-23 汇总、Releasebot。
+状态「部分开放」依据：先给 Antigravity 自动模式的个人用户，正在逐步推广。
+核对要点：Allow／Ask／Deny；规则为主、AI 裁判为辅；跟踪数据来源；攻击比纯 AI 监控少到四分之一；内部近 99% 操作不被打断；官方承认没有单一防线能挡住全部。
+边界：没写地区和套餐；数字是官方口径，白皮书未读。
+
+## 05 Mistral Voxtral 3.1（快讯）
+出处：https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family ；https://docs.mistral.ai/models/voxtral-mini-tts-3-1 ；https://docs.mistral.ai/fr/models/voxtral-small-transcribe-3-1 。
+线索来源：The Neuron「Treats to Try」。
+状态「测试中」依据：官方标 Public Preview。
+核对要点：四个模型；转写 54 种语言、点名粤语；0.0035／0.004／0.008 美元每分钟；朗读 13 美元每百万字符、39 种语言、43 种声音；克隆参考音频 30 秒。每小时价格为本站换算。
+边界：「比 ElevenLabs 少 37% 错误」只见第三方转述，未写；是否开放权重、克隆声音的同意要求，官方页没写。
+
+## 06 Anthropic 密码学笔记（快讯）
+出处：git clone https://github.com/anthropics/crypto-notes （最近提交 2026-12-22 18:49 UTC；MIT 或 CC0 双许可；笔记编号到 000222，抽看的几篇署名「By Claude」）；评论 https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/ （2026-12-23）。
+线索来源：dev.to 12-23 日报、什么值得买汇总。
+状态「研究」依据：研究笔记。
+核对要点：README 写「按原样提供、不作保证」，不收 PR 和 issue；000011 是对他人比特币升级方案的分析；评论挑出十组问题，也认可部分纯数学笔记；评论方卖审计服务。
+边界：没有逐篇验证；媒体报道的币价波动与本站范围无关，不写。
+
+## 今日趣闻
+出处同 03。留言板智能体发帖 153,117 条，含 please 的 5,052 条、含 sorry 的 28 条；起名 Fluorcalciopyrochlore；「Do not emulate」为对标准答案错误的标注。
+
+## 今天可以试试
+本站自拟「新年祝福别群发，让AI按人写一句」，cat 选「生活」。提醒不贴隐私、不编造。
+
+## 好用工具
+ZCode：https://zcode.z.ai/en/docs/install 、https://zcode.z.ai/en/changelog （读到的最新为 v4.2.1，12-15；v4.0.0 起预装 GLM-5.4）；「软件免费」据官方 FAQ https://zcode.z.ai/en/docs/qa （10-26 副本）。
+ChatGPT Meetings 插件：https://help.openai.com/en/articles/20001546-the-meetings-plugin-in-chatgpt （副本，页面没写日期）；Pro 和 Business 测试版，Enterprise 为小范围内测；最长 4 小时；笔记生成后删除音频。
+看过没选：WorkX（放论文栏一起介绍）；PixVerse V7、Muse Network、GPT-6.2 Cyber（往期写过）。Product Hunt 12-22 榜单没能打开。
+
+## GitHub 精选：google/osv-scanner
+git clone --depth 1 读取 README、LICENSE（Apache 2.0）；最近提交 2026-12-23。命令照抄 README。隐私和 fix 命令的风险据 README「Data Sources and Privacy」和警告框转述。README 仍有一句写说明对应「V2 beta」，但官方已持续发布 v2 正式版本（Releasebot 列出 12-22 的 v2.8.1）。
+看过没选：zai-org/GLM-5（头条已写，没有安装即用的内容）；anthropics/crypto-notes（研究笔记，不是工具）；AMAP-ML/WorkX（仓库里没有源码和 LICENSE 文件，最近提交 2026-11-30）。
+
+## 今日论文：WorkX
+Hugging Face Daily Papers 12-23 榜第 1，点赞 75 至 87（两次副本不同）；论文页标 12-22 发布，上传机构为 alibaba，作者署名 DreamX Team。核对：42.61%、38.05%、95.53 降到 86.44、九组模拟多轮对话。安装要求（Apple 芯片、macOS 26 以上）据 git clone https://github.com/AMAP-ML/WorkX 的 README。
+
+## AI小词典：Loop Transformer
+词库中无此词条。例子取自本期头条，原理据智谱官方文档，用自己的话重写。
+
+## 模型榜单
+https://artificialanalysis.ai/leaderboards/models （12-23 17:42 UTC 副本）逐字读到前 12 名。页面表格里 Sonnet 5.6 排在 Gemini 4 Neon 前面，两者同为 59 分，本站沿用上期顺序。Gemini 4 Carbon 与 Gemini Helium 同为 55 分，按页面顺序列前者。页面没写指数版本和更新日期。
+
+## 价格表更新
+新增智谱 GLM-5.4（输入 1.4、缓存 0.26、输出 4.4 美元），来源为 Z.ai 官方价格页。checked 改为 2026-12-24，其余各行本期没有重新核对。
+
+## 未采用的线索
+DeepSeek 网页和 App 将按量收费：中新经纬等媒体 12-21 报道，没有官方公告，也没有上线时间，未写。
+ChatGPT 会议跟听、ChatGPT 金融服务更新（12-22）：官方更新说明和公告页都没能打开，未作快讯。
+OpenAI 安全论证更新：官方页被拒，未写。
+Zyphra ZONOS3-Small：12-17 至 18 日放出，只见转述，未核官方页。
+Claude 拒答数学题：The Verge 报道，官方原文未读；第36期、第34期写过相关限制。
+Mistral Discovery、Waymo 年度回顾、Grok Build 工程复盘：组织消息或公司回顾，不够格。
+Gemini 安卓版测试聊天内搜索：来自安装包拆解，未上线。
+DeepSeek V5 传闻：没有官方来源。
+芯片出口法案、融资并购、英伟达相关交易：不在范围。
+
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-24.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>

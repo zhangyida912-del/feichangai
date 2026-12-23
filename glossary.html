@@ -14,13 +14,20 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-23.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-24.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb" aria-label="当前位置"><a href="library.html">资料库</a> / AI 小词典</nav>
-<section class="lib-head"><h1>📖 AI 小词典</h1><p>新闻里看不懂的 AI 词，这里用大白话讲清楚。每天新增一个。</p><span class="count">已收录 54 个词 · 每天更新</span></section>
+<section class="lib-head"><h1>📖 AI 小词典</h1><p>新闻里看不懂的 AI 词，这里用大白话讲清楚。每天新增一个。</p><span class="count">已收录 55 个词 · 每天更新</span></section>
 <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：token、智能体……" aria-label="搜索"></label>
 <div class="grid"><article class="pcard" data-cat="词" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<div class="top"></div><div class="inner">
+<h3><span class="term-tag">Loop Transformer</span> 让模型的一部分多跑一遍，不加零件也能多想一步</h3>
+<p style="font-size:15px">大模型像一条流水线，文字从第一层一路传到最后一层，每层加工一次。想让它更聪明，老办法是加层数，但零件多了，体积也跟着变大。Loop Transformer（循环式 Transformer）换了个思路：中间那几层做完，不急着往下传，再从头过一遍，用的还是同一批零件。好比写完作文自己再改一遍，人没变多，稿子更顺。代价是每个字要多算一些，回答可能更慢、更费电，所以工程师会想办法复用第一遍的结果。</p>
+<p class="preview" style="-webkit-line-clamp:unset">举个例子：今天头条里的 GLM-5.4 就是这样：据官方文档，它中间 28 层会跑两遍，第二遍复用第一遍的部分缓存来省算力。</p>
+<div class="foot"><span>第38期 · <a href="news/2026-12-24.html#word">原文</a></span></div>
+</div></article>
+<article class="pcard" data-cat="词" style="--accent:var(--ink);--accent-bg:var(--bg)">
 <div class="top"></div><div class="inner">
 <h3><span class="term-tag">供应链攻击</span> 不直接攻你，而是在你会用的东西里下毒</h3>
 <p style="font-size:15px">你装一个软件，它背后往往还用了别人写的组件、插件、说明文件，这一长串来源就叫「供应链」。供应链攻击就是坏人不来敲你家门，而是把毒下在你会主动搬回家的东西里：仿冒一个常用插件、在更新包里夹带代码。到了 AI 时代，连一份写给 AI 看的说明文档也能成为入口，因为智能体会照着上面的话去运行命令。防法很朴素：认准发布者，而不是只看名字和下载量；少装；装之前看一眼内容。</p>
@@ -403,7 +410,7 @@
 
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-23.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-24.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>
