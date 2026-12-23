@@ -99,18 +99,19 @@ LIB_JS = """
 (function(){
   var cards=[].slice.call(document.querySelectorAll('[data-cat]')).filter(function(c){return !c.classList.contains('chip-btn')});
   var q=document.getElementById('q'),cat='全部',empty=document.querySelector('.empty');
+  function txt(c){return c._s||(c._s=c.textContent.toLowerCase())}
   function apply(){var k=(q?q.value:'').trim().toLowerCase(),n=0;
-    cards.forEach(function(c){var cs=(c.dataset.cat||'').split('|');var ok=(cat==='全部'||cs.indexOf(cat)>-1)&&(!k||c.innerText.toLowerCase().indexOf(k)>-1);c.style.display=ok?'':'none';if(ok)n++;});
+    cards.forEach(function(c){var cs=(c.dataset.cat||'').split('|');var ok=(cat==='全部'||cs.indexOf(cat)>-1)&&(!k||txt(c).indexOf(k)>-1);c.style.display=ok?'':'none';if(ok)n++;});
     if(empty)empty.style.display=n?'none':'block';}
   document.querySelectorAll('.chip-btn').forEach(function(b){b.addEventListener('click',function(){
     document.querySelectorAll('.chip-btn').forEach(function(x){x.setAttribute('aria-pressed','false')});
     b.setAttribute('aria-pressed','true');cat=b.dataset.cat;apply();});});
   if(q){q.addEventListener('input',apply);}
-  function fromHash(){var h=decodeURIComponent((location.hash||'').slice(1));if(h){var b=document.querySelector('.chip-btn[data-cat="'+h+'"]');if(b){b.click();window.scrollTo({top:0,behavior:'smooth'});}}}
+  function fromHash(){var h='';try{h=decodeURIComponent((location.hash||'').slice(1))}catch(e){}if(h){var b=[].filter.call(document.querySelectorAll('.chip-btn'),function(x){return x.dataset.cat===h})[0];if(b){b.click();window.scrollTo({top:0,behavior:'smooth'});}}}
   fromHash();window.addEventListener('hashchange',fromHash);
   document.querySelectorAll('.mini-copy').forEach(function(b){b.addEventListener('click',function(){
     var t=document.getElementById(b.dataset.src).textContent;
-    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='已复制 ✓';setTimeout(function(){b.textContent=o},1500)})}});});
+    feiCopy(t,feiCopied(b))});});
 })();
 """
 
@@ -127,7 +128,7 @@ def lib_page(slug, title, emoji, lede, count, body, desc, search_ph=None, chips=
               f'placeholder="{E(search_ph)}" aria-label="搜索"></label>') if search_ph else ""
     chips = f'<div class="chips" role="group" aria-label="按分类筛选">{chips}</div>' if chips else ""
     main = f"""<main id="main" class="wrap">
-<nav class="crumb"><a href="library.html">资料库</a> / {E(title)}</nav>
+<nav class="crumb" aria-label="当前位置"><a href="library.html">资料库</a> / {E(title)}</nav>
 <section class="lib-head"><h1>{emoji} {E(title)}</h1><p>{lede}</p>{f'<span class="count">{count}</span>' if count else ''}</section>
 {search}{chips}
 {body}
@@ -137,7 +138,7 @@ def lib_page(slug, title, emoji, lede, count, body, desc, search_ph=None, chips=
 """
     html_out = (B.head(f"{title} · 非常AI", desc, f"https://feichangai.vip/{slug}.html", "")
                 + B.topbar("", news_href, "library") + main + B.bottom("", news_href)
-                + f"<script>{LIB_JS}</script>\n</body></html>\n")
+                + f"<script>{B.COPY_JS}{LIB_JS}</script>\n</body></html>\n")
     (B.ROOT / f"{slug}.html").write_text(html_out, encoding="utf-8")
 
 
@@ -402,7 +403,7 @@ def build_weekly_pages():
             if w.get(key):
                 extra += f'<section class="card"><div class="sec-title">{label}</div><p>{E(w[key])}</p></section>'
         body = f"""<main id="main" class="wrap">
-<nav class="crumb"><a href="../library.html">资料库</a> / <a href="../weekly.html">每周回顾</a></nav>
+<nav class="crumb" aria-label="当前位置"><a href="../library.html">资料库</a> / <a href="../weekly.html">每周回顾</a></nav>
 <section class="hero"><span class="badge">每周回顾 <b>{E(w["week_label"])}</b></span><h1>{E(w["title"])}</h1><p class="hello">{E(w["intro"])}</p></section>
 <section class="card"><div class="sec-title"><span class="em">🗓️</span>本周最重要的 {len(w["top"])} 件事</div><ol class="wlist">{tops}</ol></section>
 {extra}
@@ -576,9 +577,9 @@ LOOKS_JS = """
   function frame(now){requestAnimationFrame(frame);var dt=last?Math.min((now-last)/1000,.1):0;last=now;if(!reduce)clock+=dt;
     tiles.forEach(function(t){if(!t.vis||!t.f)return;if(reduce&&!t.dirty)return;t.dirty=false;draw(t,reduce?3.2:(clock+t.off)%C);});}
   requestAnimationFrame(frame);
-  document.querySelectorAll('.lk-copy').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.lk-copy[data-src]').forEach(function(b){b.addEventListener('click',function(){
     var t=document.getElementById(b.dataset.src).textContent;
-    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='已复制 ✓';setTimeout(function(){b.textContent=o},1500)})}});});
+    feiCopy(t,feiCopied(b))});});
 })();
 """
 
@@ -705,7 +706,7 @@ MIX_JS = r"""
     var n=Math.random()<.6?2:3;while(a.length<n){var x=pool[Math.floor(Math.random()*pool.length)];if(a.indexOf(x)<0)a.push(x)}
     a.forEach(toggle);
   };
-  $('mx-copy').onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(out.textContent).then(function(){var o=b.textContent;b.textContent='已复制 ✓';setTimeout(function(){b.textContent=o},1500)})};
+  $('mx-copy').onclick=function(){feiCopy(out.textContent,feiCopied(this))};
   var clock=0,last=0;
   function frame(now){requestAnimationFrame(frame);var dt=last?Math.min((now-last)/1000,.1):0;last=now;clock+=dt;
     [].forEach.call(prev.querySelectorAll('canvas'),function(c){var f=LOOKS[c.dataset.mx];if(!f)return;var k=c.getContext('2d');k.setTransform(.5,0,0,.5,0,0);k.globalAlpha=1;k.shadowBlur=0;try{f(k,clock%LOOKS_SIZE[2])}catch(e){}})}
@@ -726,7 +727,7 @@ def mix_section(looks):
         base_key = next(k for k in ("质感", "画法", "构图", "版式") if k in d)
         data.append({"slug": l["slug"], "name": l["name"], "pal": l["pal"], "base": f"{base_key}——{d[base_key]}",
                      "el": d.get("元素", ""), "mo": d.get("动效", ""), "fo": d.get("字体", ""), "no": d.get("不要", "")})
-    colors = "".join(f'<label><input type="checkbox" class="mx-cb"><input type="color" class="mx-c" value="{c}"></label>'
+    colors = "".join(f'<label><input type="checkbox" class="mx-cb" aria-label="使用我的颜色 {i + 1}"><input type="color" class="mx-c" value="{c}" aria-label="我的颜色 {i + 1}"></label>'
                      for i, c in enumerate(["#ff6a3d", "#1f2a44", "#f4e9d8"]))
     html = f"""<section class="mx" id="mix">
 <div class="mx-h"><h2>🧪 风格混搭器</h2><button type="button" id="mx-rand" class="mx-rand">🎲 随机抽一组</button></div>
@@ -744,7 +745,7 @@ def mix_section(looks):
 <div class="mx-f"><span>我的配色（勾上才用）</span><div class="mx-cs">{colors}</div></div>
 </div>
 <div class="mx-step">④ 混搭配置 <b id="mx-name"></b></div>
-<pre id="mx-out" class="mx-out"></pre>
+<pre id="mx-out" class="mx-out" tabindex="0" aria-label="混搭配置"></pre>
 <button type="button" id="mx-copy" class="lk-copy">复制混搭配置</button>
 </section>
 """

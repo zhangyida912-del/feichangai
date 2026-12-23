@@ -22,13 +22,17 @@ E = html.escape
 HOT = ' class="hot"'
 CSS_V = hashlib.md5((ROOT / "assets" / "site.css").read_bytes()).hexdigest()[:8]
 
-JS = """
+COPY_JS = """
+function feiCopy(t,done){
+  function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok)}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(true)},old)}else old();
+}
+function feiCopied(b){return function(ok){if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=ok?'已复制 ✓':'没复制上，请长按文字复制';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=b.dataset.label},1800)}}
+"""
+
+JS = COPY_JS + """
 document.querySelectorAll('.copy-btn').forEach(function(b){
-  b.addEventListener('click',function(){
-    var t=document.querySelector(b.dataset.copy).innerText;
-    var done=function(){var o=b.textContent;b.textContent='已复制 ✓';setTimeout(function(){b.textContent=o},1600)};
-    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
-  });
+  b.addEventListener('click',function(){feiCopy(document.querySelector(b.dataset.copy).innerText,feiCopied(b))});
 });
 """
 

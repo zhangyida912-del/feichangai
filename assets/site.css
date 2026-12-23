@@ -387,3 +387,12 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .mx-cs input[type=color]{width:40px;height:32px;border:none;background:none;padding:0;cursor:pointer}
 .mx-out{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.75;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;max-height:420px;overflow:auto}
 @media (max-width:600px){.mx{padding:16px 14px}.mx-me{grid-template-columns:1fr}.mx-rn{width:auto}}
+
+/* 2026-12-23 体检：长串不截断、深色模式对比度、小标签对比度 */
+.pcard .preview{overflow-wrap:anywhere}
+.nlist .ncard,.lk-card{scroll-margin-top:70px}
+.lk-badge{color:#8a5200}
+@media (prefers-color-scheme:dark){
+.logo i,.copy-btn,.word .term,.repo .kind,.wlist li::before,.chip-btn[aria-pressed="true"],.mx-s em,.mx-rn em,.lk-copy,.mini-copy.on{color:#1b0f0a}
+.lk-badge{color:#ffc56b}
+}
