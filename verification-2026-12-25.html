@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第39期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第39期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-25.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第39期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=b69e3ccb"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-25.html">今日简报</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第39期核验记录
+核验日期：2026-12-25，Asia/Taipei。本期1条头条＋6条快讯，公告日期为12月18日至24日，头条为12月23日。另有今日趣闻。
+本次运行无人值守，网页由抓取子任务读取，多数页面读到的是 12-24 的缓存副本。网页调用（搜索＋抓取）共 94 次，在每次运行 100 次的上限以内。第一轮有 13 个链接被拒（PROVENANCE_REQUIRED），改用网页搜索找到同名页面后，从搜索结果里再读一次，其中 OpenAI 系统卡、Animating worlds、Artificial Analysis、Epoch AI、英伟达 Dory2.0、Perplexity 帮助页读到了；没有用其他方式绕过。GitHub 仓库一律用 git clone --depth 1 读取。没有 add_repo 工具，仓库是工作目录里已有的克隆，已确认与 origin/main 一致。
+利益说明：本期由 Claude 协助整理，GitHub 精选、论文里的最高分模型和榜单与 Anthropic／Claude 有关，均按官方仓库、论文或第三方页面写，无推广关系。
+
+## 头条依据
+各家最新一期头条（台北 12-25 早上能读到的）：
+The Neuron（12-24）：明年的笔记本可能跑得动 Claude Fable 5 水平的模型（Epoch AI 研究）
+TLDR AI（12-24）：标题第一位是 OpenAI 声音生成，正文第一条是 OpenAI Animating worlds
+Superhuman AI：官网副本最新一期为 12-23（METR 报告，第38期已写），没有读到 12-24 期
+The Rundown AI、Ben's Bites、The Deep View：搜索没有找到 12-24 的一期，头条未能确认
+另外，B 站「AI 早报」12-24 的标题也是 ChatGPT 和 Codex 的声音生成。
+结论：能读到的几家不一致。按对普通用户的影响，选 TLDR AI 标题第一位的 ChatGPT 声音生成做头条；The Neuron 头条和 TLDR AI 正文第一条放进快讯。
+
+## 01 ChatGPT 和 Codex 声音生成（头条）
+出处：https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex ；https://deploymentsafety.openai.com/sound （2026-12-23 发布）；https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015 。
+线索来源：TLDR AI、AIbase 日报、The Decoder 标题。
+状态「部分开放」依据：只对付费套餐开放，免费版没有。
+核对要点：系统卡写付费套餐「从 Go 起」；帮助页写全球、网页和桌面版；要用 Work 模式和较高推理，Instant 没有；高保真立体声；不支持独立歌曲、歌词演唱、模仿歌手、克隆声音、编辑或参考已有音频；没有 API；SynthID 水印在很短或混音的片段里更难检测。
+边界：时长、文件格式、用量次数、商用条款，三页都没写。帮助页没提手机版，不等于明确说不支持。Codex 不再写 MIDI 是社区用户反馈，发公告者的身份页面没有标明，正文只写「发公告的人」。
+
+## 02 腾讯 Hy4.1 flash（快讯）
+出处：git clone https://github.com/Tencent-Hunyuan/Hy4.1-flash （README 中英文、LICENSE，最近提交 2026-12-24 16:06 +0800）；https://huggingface.co/tencent/Hy4.1-flash 。
+转述来源：https://www.ithome.com/1/046/799.htm （12-24，人民币价、可用产品）。
+线索来源：AIbase 日报。
+状态「可下载」依据：官方仓库给出 Hugging Face、ModelScope、AtomGit 下载链接。
+核对要点：约 2200 亿总参数、每次激活约 120 亿；100 万上下文；图文输入、文字输出；OSWorld 2.1 为 74.9%，涨 6.8 个百分点；README 写和 Hy4 flash 同价。许可为 Tencent Hy License 1.0，10.2 条的 5000 万美元收入和 1 亿月活门槛只针对经营模型接口服务（MaaS）的一方。
+边界：腾讯云价格页只读到空壳，人民币价只据媒体，所以没有写进价格表。「提速 25%」「单任务成本降 83%」等说法各家口径不一，未写。
+
+## 03 Epoch AI 笔记本模型差距（快讯）
+出处：https://epoch.ai/data-insights/laptop-open-models-eci-gap （2026-12-22）。
+线索来源：The Neuron 头条。
+状态「研究」依据：数据分析文章。
+核对要点：11.2 个月（90% 区间 9.8 至 12.2）；预计 2027 年年中追平 Claude Fable 5，区间 5 月至 11 月；写代码和理科推理约差 5 至 7 个月，离线事实问答约 28 个月；样本是 400 亿参数以下的开放权重模型，测试机为 48GB 的 MacBook Pro。
+边界：原文说明以趋势延续为前提，样本少。
+
+## 04 即梦上线 Seedance 2.6（快讯）
+出处：https://jimeng.jianying.com/ （首页横幅和导航：Seedance 2.6，多模态参考、视频编辑与延长、720P 至 4K）。
+转述来源：https://news.qq.com/rain/a/20261219A0FJVB00 （新智元，12-19，写前一天下午上线，4 至 30 秒、最多 50 份参考素材）；https://www.sohu.com/a/1117653190_116162 ；https://www.chinaz.com/ainews/33075.shtml （站长之家，12-24，价格）。
+线索来源：AIbase 日报。第32期写过发布、API 近期上线，当时没有官方页面；本期是官网上架可用，属于新进展。
+状态「已上线」依据：官网首页给出体验入口。
+边界：站长之家写 12-23 上线，与新智元、影视独舌的 12-18 不一致，日期取较早且有两家互证的 12-18。价格只见媒体，是限时优惠下的「低至」。火山方舟 API 是否上线没有核到。
+
+## 05 GPT-Ada 3D 动画（快讯）
+出处：https://openai.com/index/animating-worlds/ 。
+线索来源：TLDR AI 正文第一条。
+状态「部分开放」依据：只通过 Voyager 项目给选定的企业和研究机构。
+核对要点：写代码并操作专业 3D 工具；恐龙场景 11 次后续修改；雨滴模拟精度 0.14 毫米。第36期写过 GPT-Ada 发布，本期是新的应用展示。
+边界：页面副本没有日期，12-23 取自新闻稿转载页的地址；没写耗时和成本。
+
+## 06 英伟达 Dory2.0 4B（快讯）
+出处：https://research.nvidia.com/labs/nemotron/dory2.0/ （2026-12-22，全文）；https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF （部分）。
+线索来源：mediaheavy 汇总、trckr。
+状态「可下载」依据：Hugging Face 有权重，许可为 OpenMDW 1.1，模型卡写可商用。
+核对要点：1 至 4 遍可选；SWE-bench Verified 47.1 到 65.5，Qwen3.6 35B-A3B 为 69.9；输出 token 少 44%；要用改过的 llama.cpp 或 vLLM 分支。
+边界：分数为英伟达自测、单次运行；AIME 两项 Dory2.0 略高于 Qwen3.6，所以写「多数项目」。
+
+## 07 商汤 SenseNova-Decision-4B（快讯）
+出处：git clone https://github.com/OpenSenseNova/SenseNova-Decision （最近提交 2026-12-24）；https://huggingface.co/sensenova/SenseNova-Decision-4B 。
+线索来源：AIbase 日报。
+状态「可下载」依据：Apache 2.0，权重可下载。
+核对要点：GitHub 写 12-22 发布、12-24 增加 Q8 和 Q4；Q4 文件 2.763 GB，另需 0.672 GB 视觉组件；例子含钓鱼邮件分类和安全帽检查；限制据模型卡。
+边界：模型卡副本写 12-23 发布，和 GitHub 差一天，取 GitHub 的日期。
+
+## 今日趣闻
+git clone https://github.com/context-dot-dev/slopsans （最近提交 2026-12-24）。核对：OpenType 上下文替换；sink in／sink into the sand 的例子；215 句目标里完整画线 165、部分 12、漏掉 38。线索来源：The Neuron。
+
+## 今天可以试试
+本站自拟「给视频配声音前，让AI列张「声音清单」」，cat 选「生活」。限制和头条一致：不模仿歌手、不冒充真人。
+
+## 好用工具
+OpenAI Verify：https://openai.com/research/verify/ （12-16 副本），支持的格式、10 至 60 秒建议、隐私说明均据此页；帮助中心的来源标记文章没打开。
+Devin 手机版：https://devin.ai/mobile 、https://apps.apple.com/us/app/devin/id6803634474 （12-23 副本，1.0.1 版）；内购价没写计费周期。
+看过没选：Perplexity Computer 租 GPU（研究预览，要 Max 套餐和 2 万积分，门槛太高）；santa.mov（要填家人和孩子的信息，免费时长前后写得不一致）；Playyy（页面没打开）；inferrax（个人项目，只适合苹果电脑开发者）。
+
+## GitHub 精选：anthropic-experimental/sandbox-runtime
+git clone --depth 1 读取 README、LICENSE（Apache 2.0）；最近提交 2026-12-22。命令照抄 README。默认不联网、读取不受限、依赖、测试阶段声明、域名限制和 Windows 已知问题均据 README 转述。
+看过没选：cloudflare/security-audit-skill（README 写一次完整审查约 17 至 51 美元模型费用）；garrytan/gstack（安装后改动智能体设置较多，偏重度开发者）；Tencent-Hunyuan/Hy4.1-flash、OpenSenseNova/SenseNova-Decision（快讯已写）。
+
+## 今日论文：WebsiteBench
+Hugging Face Daily Papers 12-24 榜，点赞 192，读到的前 12 篇里最高。https://arxiv.org/abs/2612.39766 （正文读的是 https://arxiv.org/html/2612.39766 ，12-23 提交，只逐字读了前半，后半为提取摘要）。核对：70 个网站、16 小时、26.1% 与 7.3%、71.2% 与 21.8% 见摘要；隐藏测试 46,916 道来自提取摘要，正文写「四万多道」。
+
+## AI小词典：数字水印（Watermark）
+词库中无此词条。例子取自本期头条和好用工具，用自己的话写。
+
+## 模型榜单
+https://artificialanalysis.ai/leaderboards/models （12-24 09:07 UTC 副本）逐字读到前列。Gemini 4 Carbon 与 Gemini Helium 同为 55 分，按页面顺序列前者。页面没写更新日期。Hy4.1 flash 在读到的部分没有出现，页面后半没有逐字读。
+
+## 价格表
+本期没有改动。Hy4.1 flash 的人民币价没核到官方价格页，不加；Kimi K3.2 Flash 等其余各行没有重新核对。
+
+## 未采用的线索
+Google Gemini Helium for cyber（12-23）：Google Cloud 更新说明已读，只对 Fairwind 名单内的机构开放，和第32期内容相近，对读者用处小。
+Claude 5.6 结构化输出失败仍计费：第36期写过「不再保证符合格式」，官方文档页没打开。
+OpenAI 预制代码审查智能体、OpenAI 安全论证更新：没有核读官方页。
+Google 核磁共振解析分子结构、Thinking Machines 减少模型钻空子：官方页被拒，搜索也没有给出原文链接或没有再查。
+Google Search Console 官方 MCP：媒体说法互相矛盾，官方站内没有搜到。
+Zyphra ZONOS3-Small、Pangram 4.2、Pulse Caspian OCR Mini：只见汇总，未核官方页。
+ChatGPT 金融服务更新：偏行业用户，官方页没有核读。
+腾讯 QClaw 停止服务、百度小搭内测：只见汇总，未核官方公告。
+OpenAI EIM-1、METR 报告、Kimi K3.2 Flash、GLM-5.4、Claude 小组件、Claude 3D Builds：往期已写。
+Anthropic 内部模型传闻、OpenAI 证伪类传闻：没有官方来源。
+芯片出口法案、Cohere 合并、收购、诉讼、罢工：不在范围。
+
+## 发布检查
+正文事实回到发布方材料核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、存档、sitemap、核验页与旧期「今日简报」链接同步更新；tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap">
+  <nav><a href="index.html">首页</a><a href="news/2026-12-25.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+</div></footer>
+</body></html>
