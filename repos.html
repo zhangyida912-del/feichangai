@@ -14,13 +14,23 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-26.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-27.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <nav class="crumb" aria-label="当前位置"><a href="library.html">资料库</a> / GitHub 开源精选</nav>
-<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 32 个 · 每天更新</span></section>
-<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
-<div class="grid"><article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 33 个 · 每天更新</span></section>
+<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
+<div class="grid"><article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
+<div class="top"></div><div class="inner">
+<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">pingdotgg/t3code</h3></div></div>
+<p style="font-size:15px">把电脑上的编程智能体收进一个界面：Claude Code、Codex、Grok Build、Antigravity 等都能接，同一段对话里可以中途换模型，也能让 Claude 把活转给 Codex。人离开电脑也行，手机上看进度、批准下一步，电脑得一直开着。它不卖模型额度，用的是你自己已经登录的账号。</p>
+<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>已经在用一个或几个编程智能体、想统一管理或用手机盯进度的开发者；完全没用过的先不用装。</p><pre>npx t3@latest
+brew install --cask t3-code
+winget install T3Tools.T3Code</pre>
+<p class="preview" style="-webkit-line-clamp:unset">📄 MIT（只管代码，不含名称和图标） · 🕒 2026-12-26 · 👤 T3 Tools 公司（pingdotgg 组织）<br>⚠️ 会在你的电脑上启动智能体，读写文件、运行命令。文档写明新对话默认是 Full access，也就是不逐条问你；新手建议先在设置里改成 Supervised（每步要批准）。手机遥控要登录账号联网，任何登录了你账号的设备默认都能连，可以打开新设备审批。默认发送少量使用数据，文档说不含提示词、回复和文件内容，可以关掉。</p>
+<div class="foot"><span>第41期推荐 · <a href="news/2026-12-27.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></article>
+<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
 <div class="top"></div><div class="inner">
 <div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">google-gemini/demolab</h3></div></div>
 <p style="font-size:15px">Google Gemini 团队放出的四个技能包（给编程智能体看的说明书）：一个教 AI 分头查资料、回原文核对再写报告；一个教它做不那么千篇一律的网页；一个做滚动时有层次感的图片故事网站；还有一个给报告配图表。装好后照常说话，AI 遇到合适的活就会照着做。不只 Gemini 的工具能装，Claude Code、Cursor、Codex 也行。</p>
@@ -323,7 +333,7 @@ bun start</pre>
 <p class="lib-note">Skill 和 MCP 服务器可能会在你的电脑上运行代码、读写文件。安装前先看代码、限制权限；本站推荐不收费。</p>
 </main>
 <footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-26.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav><a href="index.html">首页</a><a href="news/2026-12-27.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
   非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
 </div></footer>
 <script>
