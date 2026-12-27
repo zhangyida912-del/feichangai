@@ -9,356 +9,190 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GitHub 开源精选 · 非常AI">
 <meta name="twitter:description" content="非常AI GitHub开源精选：每天推荐一个靠谱的AI Skill、MCP服务器或开源项目，标清许可证、更新时间和安全提醒。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=b69e3ccb"></head>
+<link rel="stylesheet" href="assets/site.css?v=86ab35e8"></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
   <a class="logo" href="index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="index.html">首页</a><a href="news/2026-12-27.html">今日简报</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+  <nav aria-label="主导航"><a href="index.html">首页</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<nav class="crumb" aria-label="当前位置"><a href="library.html">资料库</a> / GitHub 开源精选</nav>
-<section class="lib-head"><h1>🐙 GitHub 开源精选</h1><p>每期「GitHub 精选」都收在这里：好用的 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p><span class="count">已收录 33 个 · 每天更新</span></section>
-<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"></label><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
-<div class="grid"><article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">pingdotgg/t3code</h3></div></div>
-<p style="font-size:15px">把电脑上的编程智能体收进一个界面：Claude Code、Codex、Grok Build、Antigravity 等都能接，同一段对话里可以中途换模型，也能让 Claude 把活转给 Codex。人离开电脑也行，手机上看进度、批准下一步，电脑得一直开着。它不卖模型额度，用的是你自己已经登录的账号。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>已经在用一个或几个编程智能体、想统一管理或用手机盯进度的开发者；完全没用过的先不用装。</p><pre>npx t3@latest
+<div class="lib-head"><h1>GitHub 开源精选</h1><p>33 个 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p></div>
+<input class="search" id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
+<div class="grid"><article class="pcard" data-cat="工具"><h2>pingdotgg/t3code</h2>
+<p>把电脑上的编程智能体收进一个界面：Claude Code、Codex、Grok Build、Antigravity 等都能接，同一段对话里可以中途换模型，也能让 Claude 把活转给 Codex。人离开电脑也行，手机上看进度、批准下一步，电脑得一直开着。它不卖模型额度，用的是你自己已经登录的账号。</p><p><b>适合谁</b>　已经在用一个或几个编程智能体、想统一管理或用手机盯进度的开发者；完全没用过的先不用装。</p><p><b>安装前</b>　会在你的电脑上启动智能体，读写文件、运行命令。文档写明新对话默认是 Full access，也就是不逐条问你；新手建议先在设置里改成 Supervised（每步要批准）。手机遥控要登录账号联网，任何登录了你账号的设备默认都能连，可以打开新设备审批。默认发送少量使用数据，文档说不含提示词、回复和文件内容，可以关掉。</p><pre class="code">npx t3@latest
 brew install --cask t3-code
-winget install T3Tools.T3Code</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 MIT（只管代码，不含名称和图标） · 🕒 2026-12-26 · 👤 T3 Tools 公司（pingdotgg 组织）<br>⚠️ 会在你的电脑上启动智能体，读写文件、运行命令。文档写明新对话默认是 Full access，也就是不逐条问你；新手建议先在设置里改成 Supervised（每步要批准）。手机遥控要登录账号联网，任何登录了你账号的设备默认都能连，可以打开新设备审批。默认发送少量使用数据，文档说不含提示词、回复和文件内容，可以关掉。</p>
-<div class="foot"><span>第41期推荐 · <a href="news/2026-12-27.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">google-gemini/demolab</h3></div></div>
-<p style="font-size:15px">Google Gemini 团队放出的四个技能包（给编程智能体看的说明书）：一个教 AI 分头查资料、回原文核对再写报告；一个教它做不那么千篇一律的网页；一个做滚动时有层次感的图片故事网站；还有一个给报告配图表。装好后照常说话，AI 遇到合适的活就会照着做。不只 Gemini 的工具能装，Claude Code、Cursor、Codex 也行。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>已经在用编程智能体，想让它查资料更扎实、做网页更好看的人；要会在命令行里敲一行安装命令。</p><pre>npx skills add google-gemini/demolab --skill deep-research
+winget install T3Tools.T3Code</pre><p class="src">MIT（只管代码，不含名称和图标） · 更新于 2026-12-26 · T3 Tools 公司（pingdotgg 组织）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-27.html#repo">第41期</a></span><a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener" aria-label="pingdotgg/t3code 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="Skill"><h2>google-gemini/demolab</h2>
+<p>Google Gemini 团队放出的四个技能包（给编程智能体看的说明书）：一个教 AI 分头查资料、回原文核对再写报告；一个教它做不那么千篇一律的网页；一个做滚动时有层次感的图片故事网站；还有一个给报告配图表。装好后照常说话，AI 遇到合适的活就会照着做。不只 Gemini 的工具能装，Claude Code、Cursor、Codex 也行。</p><p><b>适合谁</b>　已经在用编程智能体，想让它查资料更扎实、做网页更好看的人；要会在命令行里敲一行安装命令。</p><p><b>安装前</b>　查资料和做网页这两个只有文字说明，本身不带程序，但会指挥你的 AI 去联网、写文件；查资料会同时派出好几个子智能体，比较费用量。另外两个带脚本，会在电脑上运行代码；配图那个调用 Gemini 生图时要填 GEMINI_API_KEY，可能产生费用。README 写明这不是 Google 正式支持的产品，也不在它的漏洞奖励计划里。README 里的胜率是官方自测。</p><pre class="code">npx skills add google-gemini/demolab --skill deep-research
 npx skills add google-gemini/demolab --skill gemini-frontend-design
-npx skills add google-gemini/demolab --list</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-24 · 👤 Google Gemini 团队（google-gemini 官方组织）<br>⚠️ 查资料和做网页这两个只有文字说明，本身不带程序，但会指挥你的 AI 去联网、写文件；查资料会同时派出好几个子智能体，比较费用量。另外两个带脚本，会在电脑上运行代码；配图那个调用 Gemini 生图时要填 GEMINI_API_KEY，可能产生费用。README 写明这不是 Google 正式支持的产品，也不在它的漏洞奖励计划里。README 里的胜率是官方自测。</p>
-<div class="foot"><span>第40期推荐 · <a href="news/2026-12-26.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">anthropic-experimental/sandbox-runtime</h3></div></div>
-<p style="font-size:15px">给程序套个「围栏」再运行。让 AI 帮你跑命令、装插件，最怕它乱改文件或者偷偷往外传东西。这个叫 srt 的小工具会在系统层面限制：能写哪些文件夹、能连哪些网站，由你说了算。它原本是给 Claude Code 做的，也能套在别的命令和 MCP 服务（给 AI 接外部工具的插件）上，不需要装 Docker。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>常让 AI 智能体跑命令、装第三方 MCP 服务的开发者；要会用命令行，还要会改一点 JSON 配置。</p><pre>npm install -g @anthropic-ai/sandbox-runtime
+npx skills add google-gemini/demolab --list</pre><p class="src">Apache 2.0 · 更新于 2026-12-24 · Google Gemini 团队（google-gemini 官方组织）</p>
+<p class="foot"><span>Skill · <a href="news/2026-12-26.html#repo">第40期</a></span><a href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener" aria-label="google-gemini/demolab 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>anthropic-experimental/sandbox-runtime</h2>
+<p>给程序套个「围栏」再运行。让 AI 帮你跑命令、装插件，最怕它乱改文件或者偷偷往外传东西。这个叫 srt 的小工具会在系统层面限制：能写哪些文件夹、能连哪些网站，由你说了算。它原本是给 Claude Code 做的，也能套在别的命令和 MCP 服务（给 AI 接外部工具的插件）上，不需要装 Docker。</p><p><b>适合谁</b>　常让 AI 智能体跑命令、装第三方 MCP 服务的开发者；要会用命令行，还要会改一点 JSON 配置。</p><p><b>安装前</b>　它会运行你交给它的命令。没写配置时，默认不能联网、只能写少数默认位置，但读文件不受限制，所以密钥文件夹要自己加进禁读名单。Linux 还要先装 bubblewrap、socat 和 ripgrep。README 写明这是测试阶段的研究预览版，配置格式可能会变；它只看连哪个域名，不检查传了什么，放行 github.com 这类大网站仍有泄密风险，Windows 版也列了几条绕过围栏的已知途径。能降低风险，但别当成万无一失。</p><pre class="code">npm install -g @anthropic-ai/sandbox-runtime
 srt echo &quot;hello world&quot;
-srt --settings /path/to/srt-settings.json npm install</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-22 · 👤 Anthropic（anthropic-experimental 官方实验组织）<br>⚠️ 它会运行你交给它的命令。没写配置时，默认不能联网、只能写少数默认位置，但读文件不受限制，所以密钥文件夹要自己加进禁读名单。Linux 还要先装 bubblewrap、socat 和 ripgrep。README 写明这是测试阶段的研究预览版，配置格式可能会变；它只看连哪个域名，不检查传了什么，放行 github.com 这类大网站仍有泄密风险，Windows 版也列了几条绕过围栏的已知途径。能降低风险，但别当成万无一失。</p>
-<div class="foot"><span>第39期推荐 · <a href="news/2026-12-25.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/anthropic-experimental/sandbox-runtime" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">google/osv-scanner</h3></div></div>
-<p style="font-size:15px">Google 官方的「零件体检」工具。现在很多程序是 AI 帮忙写的，顺手装了一堆别人的组件，哪个有已知漏洞，你未必知道。它会翻出项目用到的所有组件，拿去公开漏洞库 OSV.dev 里对一遍，把有问题的列出来。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>用 AI 写了小网站、小工具准备上线的人，以及要管多个项目的开发者；需要会用命令行。</p><pre>CGO_ENABLED=0 go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest
+srt --settings /path/to/srt-settings.json npm install</pre><p class="src">Apache 2.0 · 更新于 2026-12-22 · Anthropic（anthropic-experimental 官方实验组织）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-25.html#repo">第39期</a></span><a href="https://github.com/anthropic-experimental/sandbox-runtime" target="_blank" rel="noopener" aria-label="anthropic-experimental/sandbox-runtime 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>google/osv-scanner</h2>
+<p>Google 官方的「零件体检」工具。现在很多程序是 AI 帮忙写的，顺手装了一堆别人的组件，哪个有已知漏洞，你未必知道。它会翻出项目用到的所有组件，拿去公开漏洞库 OSV.dev 里对一遍，把有问题的列出来。</p><p><b>适合谁</b>　用 AI 写了小网站、小工具准备上线的人，以及要管多个项目的开发者；需要会用命令行。</p><p><b>安装前</b>　它会读取你指定的文件夹，默认把组件名、版本号和文件哈希（文件的指纹）发到 OSV.dev 等服务查询，README 说明不会上传源代码；不想联网查，可以先下载漏洞库再用离线模式。官方更推荐直接下载发布页的现成程序，第一条命令是给装了 Go 的人用的。README 警告：自动修复命令 fix 还是实验功能，对来路不明的项目使用有风险，可能会触发里面的脚本，只扫描就别加它。</p><pre class="code">CGO_ENABLED=0 go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest
 osv-scanner scan source -r /path/to/your/dir
-osv-scanner --offline --download-offline-databases ./path/to/your/dir</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-23 · 👤 Google（google 官方组织）<br>⚠️ 它会读取你指定的文件夹，默认把组件名、版本号和文件哈希（文件的指纹）发到 OSV.dev 等服务查询，README 说明不会上传源代码；不想联网查，可以先下载漏洞库再用离线模式。官方更推荐直接下载发布页的现成程序，第一条命令是给装了 Go 的人用的。README 警告：自动修复命令 fix 还是实验功能，对来路不明的项目使用有风险，可能会触发里面的脚本，只扫描就别加它。</p>
-<div class="foot"><span>第38期推荐 · <a href="news/2026-12-24.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/google/osv-scanner" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">cisco-ai-defense/skill-scanner</h3></div></div>
-<p style="font-size:15px">思科做的「技能安检机」，正好对上今天的假技能事件。装 AI 技能之前，先让它扫一遍文件夹：有没有藏着指使 AI 干坏事的话、偷传数据的代码、可疑脚本。它靠规则匹配、代码分析，再加一个可选的大模型当裁判。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>常给 Codex、Cursor、Claude Code 装第三方技能的人，以及要替团队把关的开发者；需要会用命令行，装有 Python 3.11 到 3.14。</p><pre>uv tool install cisco-ai-skill-scanner
+osv-scanner --offline --download-offline-databases ./path/to/your/dir</pre><p class="src">Apache 2.0 · 更新于 2026-12-23 · Google（google 官方组织）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-24.html#repo">第38期</a></span><a href="https://github.com/google/osv-scanner" target="_blank" rel="noopener" aria-label="google/osv-scanner 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>cisco-ai-defense/skill-scanner</h2>
+<p>思科做的「技能安检机」，正好对上今天的假技能事件。装 AI 技能之前，先让它扫一遍文件夹：有没有藏着指使 AI 干坏事的话、偷传数据的代码、可疑脚本。它靠规则匹配、代码分析，再加一个可选的大模型当裁判。</p><p><b>适合谁</b>　常给 Codex、Cursor、Claude Code 装第三方技能的人，以及要替团队把关的开发者；需要会用命令行，装有 Python 3.11 到 3.14。</p><p><b>安装前</b>　它会读取你指定的技能文件夹。第一条扫描命令只用本机规则，不用密钥，但官方实测只能抓到 7.7% 的恶意技能；想要更准得加 --use-llm，配上大模型的 API 密钥（可能产生费用，内容会发给模型厂商），也可以换成本地模型，内容就不出电脑。README 提醒：扫描只是尽力而为，没扫出问题不等于安全，会漏报也会误报，最后仍要人来看。</p><pre class="code">uv tool install cisco-ai-skill-scanner
 skill-scanner scan /path/to/skill
-skill-scanner scan /path/to/skill --use-llm --policy balanced --fail-on-severity high</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-21 · 👤 思科 AI Defense 团队（cisco-ai-defense）<br>⚠️ 它会读取你指定的技能文件夹。第一条扫描命令只用本机规则，不用密钥，但官方实测只能抓到 7.7% 的恶意技能；想要更准得加 --use-llm，配上大模型的 API 密钥（可能产生费用，内容会发给模型厂商），也可以换成本地模型，内容就不出电脑。README 提醒：扫描只是尽力而为，没扫出问题不等于安全，会漏报也会误报，最后仍要人来看。</p>
-<div class="foot"><span>第37期推荐 · <a href="news/2026-12-23.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/cisco-ai-defense/skill-scanner" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">NVIDIA/NOCA</h3></div></div>
-<p style="font-size:15px">英伟达官方的电脑操作智能体实验工具包，就是今天快讯里那个。它包括一个命令行工具（Go 写的）、一个在沙箱里运行的 Python 智能体，以及装在目标电脑上的三个控制服务，分别管桌面、浏览器和终端。你可以给一台或多台虚拟机派任务，换不同模型做规划和执行，事后逐步查看它点了什么、批了什么、结果怎样。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>研究 AI 智能体安全和电脑操作的研究者、工程师；需要 Linux（amd64 或 arm64）或 Apple 芯片的 Mac，装好 Docker 和 Cosign，并有一个模型 API（例如英伟达 build.nvidia.com 的密钥）。</p><pre>NOCA_TAG=v0.0.1
+skill-scanner scan /path/to/skill --use-llm --policy balanced --fail-on-severity high</pre><p class="src">Apache 2.0 · 更新于 2026-12-21 · 思科 AI Defense 团队（cisco-ai-defense）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-23.html#repo">第37期</a></span><a href="https://github.com/cisco-ai-defense/skill-scanner" target="_blank" rel="noopener" aria-label="cisco-ai-defense/skill-scanner 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>NVIDIA/NOCA</h2>
+<p>英伟达官方的电脑操作智能体实验工具包，就是今天快讯里那个。它包括一个命令行工具（Go 写的）、一个在沙箱里运行的 Python 智能体，以及装在目标电脑上的三个控制服务，分别管桌面、浏览器和终端。你可以给一台或多台虚拟机派任务，换不同模型做规划和执行，事后逐步查看它点了什么、批了什么、结果怎样。</p><p><b>适合谁</b>　研究 AI 智能体安全和电脑操作的研究者、工程师；需要 Linux（amd64 或 arm64）或 Apple 芯片的 Mac，装好 Docker 和 Cosign，并有一个模型 API（例如英伟达 build.nvidia.com 的密钥）。</p><p><b>安装前</b>　安装脚本会联网下载程序并校验，装到 ~/.local/bin，不需要 sudo；之后会拉取容器镜像、创建虚拟机。智能体会真的在目标电脑上点鼠标、打字、跑命令、读写文件，官方博客说它继承目标账户的全部权限，所以务必用专门的测试虚拟机，别连你日常用的电脑和账号。调用模型 API 可能产生费用。README 的免责声明大意是：软件会自动获取外部材料，相关条款由你自己负责核对；软件按「原样」提供、不作任何担保，使用风险自负。</p><pre class="code">NOCA_TAG=v0.0.1
 curl -fsSL &quot;https://github.com/NVIDIA/NOCA/releases/download/$NOCA_TAG/install.sh&quot; | NOCA_INSTALL_VERSION=&quot;$NOCA_TAG&quot; sh
 export PATH=&quot;$HOME/.local/bin:$PATH&quot;
-noca version</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-21 · 👤 英伟达（NVIDIA，官方 GitHub 组织）<br>⚠️ 安装脚本会联网下载程序并校验，装到 ~/.local/bin，不需要 sudo；之后会拉取容器镜像、创建虚拟机。智能体会真的在目标电脑上点鼠标、打字、跑命令、读写文件，官方博客说它继承目标账户的全部权限，所以务必用专门的测试虚拟机，别连你日常用的电脑和账号。调用模型 API 可能产生费用。README 的免责声明大意是：软件会自动获取外部材料，相关条款由你自己负责核对；软件按「原样」提供、不作任何担保，使用风险自负。</p>
-<div class="foot"><span>第36期推荐 · <a href="news/2026-12-22.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">google/GNM</h3></div></div>
-<p style="font-size:15px">Google 官方的 3D 人头模型工具包，就是今天快讯里那个。GNM Head 是一个能调长相、表情和头部姿势的 3D 人头，连眼球、牙齿和舌头都有；新加的 GNM Prediction 能从照片或视频里把真人的脸「套」到这个模型上，再转成 VR 和游戏里通用的表情参数。README 里有 Colab 在线演示链接，不想装可以先在浏览器里看看。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>做虚拟人、视频特效、XR 或 3D 视觉研究的开发者，会用 Python 和命令行；需要 Python 3.12 以上，Linux、macOS、Windows 都有说明。</p><pre>mamba create -n gnm python=3.12
+noca version</pre><p class="src">Apache 2.0 · 更新于 2026-12-21 · 英伟达（NVIDIA，官方 GitHub 组织）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-22.html#repo">第36期</a></span><a href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener" aria-label="NVIDIA/NOCA 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>google/GNM</h2>
+<p>Google 官方的 3D 人头模型工具包，就是今天快讯里那个。GNM Head 是一个能调长相、表情和头部姿势的 3D 人头，连眼球、牙齿和舌头都有；新加的 GNM Prediction 能从照片或视频里把真人的脸「套」到这个模型上，再转成 VR 和游戏里通用的表情参数。README 里有 Colab 在线演示链接，不想装可以先在浏览器里看看。</p><p><b>适合谁</b>　做虚拟人、视频特效、XR 或 3D 视觉研究的开发者，会用 Python 和命令行；需要 Python 3.12 以上，Linux、macOS、Windows 都有说明。</p><p><b>安装前</b>　会在本机安装一批 Python 依赖，第一次用时会联网下载模型文件并缓存在本地；渲染还要装 LLVM 和 ffmpeg 等系统组件。它处理的是人脸照片和视频，属于个人敏感信息，别拿别人的脸随便试，处理前先征得同意。README 没有另写免责声明，许可是 Apache 2.0，按「原样」提供、不作担保。</p><pre class="code">mamba create -n gnm python=3.12
 mamba activate gnm
 git clone https://github.com/google/gnm.git
 cd gnm
-pip install -e &quot;.[all]&quot;</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-19 · 👤 Google（google，官方 GitHub 组织）<br>⚠️ 会在本机安装一批 Python 依赖，第一次用时会联网下载模型文件并缓存在本地；渲染还要装 LLVM 和 ffmpeg 等系统组件。它处理的是人脸照片和视频，属于个人敏感信息，别拿别人的脸随便试，处理前先征得同意。README 没有另写免责声明，许可是 Apache 2.0，按「原样」提供、不作担保。</p>
-<div class="foot"><span>第35期推荐 · <a href="news/2026-12-21.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/google/GNM" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">meta-models/muse-inference</h3></div></div>
-<p style="font-size:15px">Meta 官方的本地运行工具，专门用来在自己电脑上跑今天快讯里的 Muse Glimmer 1.5。装好后不用 API 密钥：可以在浏览器里聊天，可以接到 OpenCode 这类编程智能体上，也可以用 Python 调用。官方演示里，断了网也能让它写出一个小网页。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>有苹果芯片 Mac（macOS 26.2 以上），或装了 Linux 和 NVIDIA、AMD 显卡的开发者，会用命令行。README 没写 Windows 怎么装。</p><pre>uv venv --python 3.12 .venv
+pip install -e &quot;.[all]&quot;</pre><p class="src">Apache 2.0 · 更新于 2026-12-19 · Google（google，官方 GitHub 组织）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-21.html#repo">第35期</a></span><a href="https://github.com/google/GNM" target="_blank" rel="noopener" aria-label="google/GNM 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>meta-models/muse-inference</h2>
+<p>Meta 官方的本地运行工具，专门用来在自己电脑上跑今天快讯里的 Muse Glimmer 1.5。装好后不用 API 密钥：可以在浏览器里聊天，可以接到 OpenCode 这类编程智能体上，也可以用 Python 调用。官方演示里，断了网也能让它写出一个小网页。</p><p><b>适合谁</b>　有苹果芯片 Mac（macOS 26.2 以上），或装了 Linux 和 NVIDIA、AMD 显卡的开发者，会用命令行。README 没写 Windows 怎么装。</p><p><b>安装前</b>　会下载很大的模型文件，并在本机开一个服务，示例地址是只给本机用的 127.0.0.1，别随手开放到公网。光聊天问题不大；接上编程智能体后，智能体能读写文件、运行命令，请放在单独的文件夹里试。README 说聊天记录留在自己电脑上，没有另写免责声明；默认下载的是纯文字版，想看图要换另一个版本，而且一次对话只能放一张图。</p><pre class="code">uv venv --python 3.12 .venv
 source .venv/bin/activate
 uv pip install muse-inference
 muse-inference pull glimmer_1_5
-muse-inference serve</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-19 · 👤 Meta（meta-models，官方 GitHub 组织）<br>⚠️ 会下载很大的模型文件，并在本机开一个服务，示例地址是只给本机用的 127.0.0.1，别随手开放到公网。光聊天问题不大；接上编程智能体后，智能体能读写文件、运行命令，请放在单独的文件夹里试。README 说聊天记录留在自己电脑上，没有另写免责声明；默认下载的是纯文字版，想看图要换另一个版本，而且一次对话只能放一张图。</p>
-<div class="foot"><span>第34期推荐 · <a href="news/2026-12-20.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/meta-models/muse-inference" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">google-gemini/gemini-skills</h3></div></div>
-<p style="font-size:15px">Google Gemini 团队放出的一组技能包（给编程智能体看的说明书）。AI 写代码常用过时的接口，因为它的知识停在训练那天；装上以后，它会按 Gemini 现在的写法来，聊天、画图、做音乐、语音、视频、资料检索都有对应的一份。昨天刚加进了新模型 Gemini Helium，连从旧模型搬家要改哪些地方也列成了清单。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>用 Claude Code、Codex、Cursor、Antigravity 等工具写 Gemini 应用的开发者；只在网页上聊天的人用不上。</p><pre>npx skills add google-gemini/gemini-skills --list
-npx skills add google-gemini/gemini-skills --skill gemini-api-dev</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-18 · 👤 Google Gemini（官方 GitHub 组织）<br>⚠️ 大部分是文字说明，做视频的那份带有几个 Python 脚本，会读本机文件、用你的 GEMINI_API_KEY 上传到 Google；照着它写出来的程序运行时也会调用 API，可能产生费用。让智能体执行命令前先看一眼，密钥别写进代码里。README 也有免责声明：这不是 Google 官方支持的产品，也不在它的开源漏洞奖励范围内。</p>
-<div class="foot"><span>第33期推荐 · <a href="news/2026-12-19.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">microsoft/markitdown</h3></div></div>
-<p style="font-size:15px">微软开源的格式转换小工具，把 PDF、Word、Excel、PPT、网页、电子书等文件转成 Markdown（一种用简单符号标出标题、列表和表格的纯文本）。聊天 AI 读这种格式最省事，标题和表格结构也大多能保留，喂资料之前先转一遍，往往比直接丢原文件清爽。README 也提醒，它是给 AI 和程序读的，想要版式原样还原，别用它。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>经常要把一堆办公文件交给 AI 总结、检索，或者想搭自己资料库的人；会用一点命令行就行。</p><pre>pip install &#x27;markitdown[all]&#x27;
-markitdown path-to-file.pdf &gt; document.md</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 MIT · 🕒 2026-12-14 · 👤 Microsoft（官方 GitHub 组织）<br>⚠️ 会用你当前账号的权限读文件，给它网址时也会联网去取，所以来路不明的文件或网址别直接丢进去，放到服务器上给别人用更要先做限制。普通文件在本机转换；图片描述、语音转文字，以及可选的 Azure 服务要把内容发到网上，Azure 还会收费。只想本机处理，就只装需要的那几项。第三方插件默认关闭。需要 Python 3.10 到 3.14，官方建议装在单独的虚拟环境里。</p>
-<div class="foot"><span>第32期推荐 · <a href="news/2026-12-18.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">vercel-labs/agent-browser</h3></div></div>
-<p style="font-size:15px">Vercel 实验室做的命令行小工具，给 AI 智能体配一个能自己开的浏览器。它把网页整理成一份简短的文字清单，每个按钮、输入框都有编号，智能体说一句「点 @e1」就能操作，点完再看一眼结果。官方文档说，这比把整个网页的代码塞给 AI 省不少 token（模型计量文字的单位）。按钮被弹窗挡住时，它会直接报错，不会假装点成功了。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>用 Claude Code、Codex 这类编程智能体，想让它自己打开网页测试功能、抓取公开信息、重复填表的开发者。</p><pre>npm install -g agent-browser
-agent-browser install</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache-2.0 · 🕒 2026-12-16 · 👤 Vercel（官方 GitHub 组织 vercel-labs）<br>⚠️ 会在你电脑上启动浏览器和一个后台进程，并下载一份测试专用的 Chrome；智能体可以点击、填表、上传下载文件、在网页里执行脚本。官方安全文档写明，默认不限制它去哪些网站、做哪些操作，要自己用 --allowed-domains 限定网站、用 --confirm-actions 要求先确认。网页里可能藏着骗 AI 的指令，别让它带着你的日常登录状态乱逛；保存下来的登录状态文件默认是明文，不要提交到代码仓库。文档也说明，域名白名单不等于系统防火墙。</p>
-<div class="foot"><span>第31期推荐 · <a href="news/2026-12-17.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/vercel-labs/agent-browser" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">facebookresearch/code-proof</h3></div></div>
-<p style="font-size:15px">Meta 研究团队开源的代码检查技能：让你的编程智能体用 Lean（能让电脑逐步核对证明的语言）去找代码里的漏洞。它分三档：breeze 几分钟查几个函数，什么语言都行，发现问题会回到真实代码上重放一遍，确认不是误报；flight 查跨很多函数的问题，要几天到几周；cert 只针对 C 语言，能在限定范围内证明「没有未定义行为」。每份报告都会写明查了什么、没查什么。新手从 breeze 开始就好。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>用 Claude Code、Codex、Cursor、Gemini CLI 等写代码，想给关键函数多加一道检查的开发者；对形式化证明好奇、又不想从零学 Lean 的人。</p><pre>npx skills add facebookresearch/code-proof</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache-2.0（其中 proofcert 目录里部分文件为 LGPL 2.1 或更高版本） · 🕒 2026-12-15 · 👤 Meta（官方 GitHub 组织 facebookresearch）<br>⚠️ 会在你电脑上运行代码：Lean 编译时会执行代码，检查过程也会编译并运行被检查的程序。技能本身没有沙箱（隔离环境），README 要求靠智能体自带的命令确认弹窗把关，检查不信任的代码时放进一次性的工作区或容器。结果写在项目的 .code-proof 文件夹里，缓存写在技能目录和 ~/.cache，官方说不改你的源码、没有后台服务和遥测；flight 首次使用会联网下载依赖。需要 Python 3.11 以上、git、jq 和 Lean。README 特别提醒：不能脱离限定条件就说代码「已验证」或「有保证」，breeze 和 flight 主要用来找漏洞，证明只在它建的模型和真实代码一致时才成立。LICENSE 开头另有一句说明：代码库不打算用于训练、微调、蒸馏或评测机器学习模型。</p>
-<div class="foot"><span>第30期推荐 · <a href="news/2026-12-16.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/facebookresearch/code-proof" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">deepseek-ai/deepseek-harness</h3></div></div>
-<p style="font-size:15px">DeepSeek 官方开源的智能体框架 DeepSeek Harness（命令名 dsh），也就是今天头条里「电脑操作」功能的官方入口。它在本机起一个网页界面，你在里面配好模型的 API 密钥，就能让智能体读写文件、跑命令、调用插件；新版的自动电脑操作作为内置插件提供，默认关闭，打开后可以在 macOS 14 以上和 64 位 Windows 11 上逐个授权应用给它操作。整个框架走「一切皆插件」的设计，除了 DeepSeek，也能接 Anthropic、OpenAI、Kimi、GLM 等第三方或自建的兼容接口。12 月 14 日刚同步了 0.3.0 候选版。注意它自称「开发者预览」，正在快速迭代，以后会有不兼容的改动。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>想亲手试试 DeepSeek 新版电脑操作、又愿意折腾的开发者；想要一个能换不同模型、能自己写插件的开源智能体框架的人。</p><pre>npx @deepseek-ai/dsh web</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 MIT · 🕒 2026-12-14 · 👤 DeepSeek（官方 GitHub 组织 deepseek-ai）<br>⚠️ 需要 Node.js；命令会用 npx 下载并运行 dsh，在本机 127.0.0.1:3080 启动网页界面并自动打开浏览器。API 密钥只写不读，保存在本机的 .credentials.yaml 文件里；用 DeepSeek 或其他家的 API 按各自价格收费。官方安全说明写得很直白：这是实验性的开发者预览软件，没有经过安全审计，不能当成安全或可用于生产环境的软件；它会执行模型生成的代码和命令、加载第三方插件，能访问开放给它的网络、进程、凭据和文件，模型出错、程序缺陷、恶意输入或不可信插件都可能损坏电脑、改删文件或泄露数据；沙箱和审批提示能降低风险但不保证隔离。官方建议只给最小权限，优先放在一次性虚拟机或容器里跑，提前备份文件，别暴露敏感凭据，运行前先检查插件和要执行的命令。按 MIT 许可提供，不附带任何保证，造成的损失作者不承担责任。</p>
-<div class="foot"><span>第29期推荐 · <a href="news/2026-12-15.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">GoogleChrome/modern-web-guidance</h3></div></div>
-<p style="font-size:15px">Google Chrome 团队做的编程智能体技能包，README 写明由 Chrome、Microsoft Edge、Mozilla Firefox 和 MDN 团队共同维护，12 月 7 日发布 1.0.4 版。它解决的问题是：AI 学过的网页代码大多是老写法，经常为了一个弹窗、一个动画塞进一大坨 JavaScript，其实现在浏览器原生就能做。装上后，智能体写网页时会先查它收录的约 280 个现代网页特性指南（布局、动画、表单、性能、无障碍、浏览器内置 AI 等），还会附上兼容性和退路写法；也能扫描整个项目找出可以换掉的老代码。官方自测：Claude Code（Opus 5.5）完成网页任务的通过率从 54% 提到 93%，Antigravity（Gemini 4 Argon）从 55% 提到 98%（官方口径，未实测）。支持 Claude Code、Codex、GitHub Copilot、Antigravity 等。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>做网页前端的开发者，尤其是常让编程智能体写页面、又嫌它写得臃肿过时的人；想把老项目升级到现代写法的团队。</p><pre>npx modern-web-guidance@latest install</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache-2.0（代码）；指南内容 CC-BY 4.0 · 🕒 2026-12-07 · 👤 Google Chrome 团队（官方 GitHub 组织 GoogleChrome）<br>⚠️ 安装命令会用 npx 下载并运行一个命令行工具（需要 Node.js 22 或更高），交互式向导会把技能装进你的编程智能体；平时它只把指南文字交给智能体，legacy-scan 命令会读取你指定目录里的代码找老写法。README 说联网时会在后台发送匿名使用数据，包括安装次数、调用的智能体名称、查过的指南编号和智能体生成的搜索词，不收集你的原始提示词；可以加 --telemetry=false、在 .mwgrc 里设 &quot;telemetry&quot;: false 或设环境变量 DISABLE_TELEMETRY=1 关掉。实验性和不稳定特性的指南默认锁住，要你明确同意才会解锁。README 没有另写免责声明，按 Apache 2.0 许可「原样」提供，智能体照着改出的代码仍要自己复核。</p>
-<div class="foot"><span>第28期推荐 · <a href="news/2026-12-14.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/GoogleChrome/modern-web-guidance" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">fluxcd/agent-skills</h3></div></div>
-<p style="font-size:15px">Flux CD 项目维护者做的官方 AI 技能库，12 月 10 日刚合并 0.5.0 版的发布准备。Flux 是 Kubernetes 上常用的 GitOps 工具（用 Git 仓库里的配置文件来自动管理集群）。库里有三个技能：gitops-knowledge 回答 Flux 问题、生成最新写法的 YAML 配置；gitops-repo-audit 审查你的 GitOps 仓库结构、安全和运维准备度，出一份按优先级排好的报告；gitops-cluster-debug 借助 Flux 的 MCP 服务器排查线上集群里部署失败的问题，还能预览一处改动提交后会对集群产生什么影响。支持 Claude Code、Codex、GitHub Copilot 等。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>用 Flux 和 Kubernetes 做部署的运维、平台工程师；想让编程智能体写出不过时的 Flux 配置、帮忙审仓库或排查集群问题的团队。</p><pre>npx skills add fluxcd/agent-skills</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache-2.0 · 🕒 2026-12-10 · 👤 Flux CD 项目维护者（官方 GitHub 组织 fluxcd）<br>⚠️ 技能会让智能体读你的仓库文件、运行 flux 等命令行工具做校验和生成配置；集群排查技能要通过 flux-operator-mcp 连接你的 Kubernetes 集群，读取资源、事件和日志。README 建议用 --read-only 参数启动这个 MCP 服务器，这样智能体改不了集群，Secret 也只给键名不给值；不加这个参数时它会有写入工具，务必先在测试集群试。README 说明技能仍在征求用户反馈准确性和遗漏，生成的配置要自己复核。</p>
-<div class="foot"><span>第27期推荐 · <a href="news/2026-12-13.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/fluxcd/agent-skills" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">forcedotcom/sf-skills</h3></div></div>
-<p style="font-size:15px">Salesforce 官方的智能体技能和插件库，12 月 11 日刚发布 1.75.0 版。里面有 270 多个技能，覆盖 Agentforce 智能体、Lightning 应用、Flow 自动化、Apex 代码、SOQL 查询、LWC 组件、权限集等 Salesforce 开发的方方面面，还有给 Claude Code 和 Codex 用的「Salesforce Development」插件，能从一句话需求一路做到部署进 Salesforce。官方说主要为自家 Agentforce Vibes 优化，但任何支持技能（Skill）的 AI 编程工具都能装。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>在 Salesforce 平台上做开发、配置和自动化的开发者和管理员；想让 Claude Code、Codex、Cursor 这类编程智能体更懂 Salesforce 规矩的团队。</p><pre>npx skills add forcedotcom/sf-skills</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache-2.0 · 🕒 2026-12-11 · 👤 Salesforce（官方 GitHub 组织 forcedotcom）<br>⚠️ 技能本身是说明文档和脚本，装进编程智能体后，智能体会按技能指引在你电脑上读写项目文件、运行 Salesforce CLI 等命令，部分工作流还会把代码部署到你连接的 Salesforce 组织，建议先连沙箱或开发者组织试。README 提醒库「变化频繁」，技能可能改名、重组或删除，不享受正式 API 那样的稳定性承诺；SECURITY.md 提醒使用者让自己的安全团队审查这个库和它的依赖。插件的完整功能要看所用客户端是否支持。</p>
-<div class="foot"><span>第26期推荐 · <a href="news/2026-12-12.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/forcedotcom/sf-skills" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">MiniMax-AI/minimax-code</h3></div></div>
-<p style="font-size:15px">MiniMax 开源的终端编程智能体 MiniMax Code（命令叫 mcode），12 月 10 日仓库补上了技术报告。它能在终端里读代码、改文件、跑命令，有计划模式、/review 查改动、按 token 预算跑多轮任务，支持 MCP、插件和钩子，也能用 TypeScript、Python 的 SDK 嵌进自己的程序或 CI 流程。模型可以用 MiniMax 账号的 Token Plan，也可以自带 OpenAI、Anthropic、Google Gemini 协议的 API 密钥。技术报告里，团队用同一个 MiniMax M4 模型在 230 个任务上对比了 8 种编程工具，称 MiniMax Code 质量和 Claude Code 相当、少用 57% 的 token（官方口径，未实测）。附中文 README。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>习惯在终端写代码、想找一个能自由换模型的开源编程智能体的开发者；已经在用 MiniMax 模型，想把编程智能体接进 CI 或自己产品里的团队。</p><pre>curl -fsSL https://filecdn.minimax.chat/public/install.sh | bash
+muse-inference serve</pre><p class="src">Apache 2.0 · 更新于 2026-12-19 · Meta（meta-models，官方 GitHub 组织）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-20.html#repo">第34期</a></span><a href="https://github.com/meta-models/muse-inference" target="_blank" rel="noopener" aria-label="meta-models/muse-inference 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="Skill"><h2>google-gemini/gemini-skills</h2>
+<p>Google Gemini 团队放出的一组技能包（给编程智能体看的说明书）。AI 写代码常用过时的接口，因为它的知识停在训练那天；装上以后，它会按 Gemini 现在的写法来，聊天、画图、做音乐、语音、视频、资料检索都有对应的一份。昨天刚加进了新模型 Gemini Helium，连从旧模型搬家要改哪些地方也列成了清单。</p><p><b>适合谁</b>　用 Claude Code、Codex、Cursor、Antigravity 等工具写 Gemini 应用的开发者；只在网页上聊天的人用不上。</p><p><b>安装前</b>　大部分是文字说明，做视频的那份带有几个 Python 脚本，会读本机文件、用你的 GEMINI_API_KEY 上传到 Google；照着它写出来的程序运行时也会调用 API，可能产生费用。让智能体执行命令前先看一眼，密钥别写进代码里。README 也有免责声明：这不是 Google 官方支持的产品，也不在它的开源漏洞奖励范围内。</p><pre class="code">npx skills add google-gemini/gemini-skills --list
+npx skills add google-gemini/gemini-skills --skill gemini-api-dev</pre><p class="src">Apache 2.0 · 更新于 2026-12-18 · Google Gemini（官方 GitHub 组织）</p>
+<p class="foot"><span>Skill · <a href="news/2026-12-19.html#repo">第33期</a></span><a href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener" aria-label="google-gemini/gemini-skills 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>microsoft/markitdown</h2>
+<p>微软开源的格式转换小工具，把 PDF、Word、Excel、PPT、网页、电子书等文件转成 Markdown（一种用简单符号标出标题、列表和表格的纯文本）。聊天 AI 读这种格式最省事，标题和表格结构也大多能保留，喂资料之前先转一遍，往往比直接丢原文件清爽。README 也提醒，它是给 AI 和程序读的，想要版式原样还原，别用它。</p><p><b>适合谁</b>　经常要把一堆办公文件交给 AI 总结、检索，或者想搭自己资料库的人；会用一点命令行就行。</p><p><b>安装前</b>　会用你当前账号的权限读文件，给它网址时也会联网去取，所以来路不明的文件或网址别直接丢进去，放到服务器上给别人用更要先做限制。普通文件在本机转换；图片描述、语音转文字，以及可选的 Azure 服务要把内容发到网上，Azure 还会收费。只想本机处理，就只装需要的那几项。第三方插件默认关闭。需要 Python 3.10 到 3.14，官方建议装在单独的虚拟环境里。</p><pre class="code">pip install &#x27;markitdown[all]&#x27;
+markitdown path-to-file.pdf &gt; document.md</pre><p class="src">MIT · 更新于 2026-12-14 · Microsoft（官方 GitHub 组织）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-18.html#repo">第32期</a></span><a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener" aria-label="microsoft/markitdown 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>vercel-labs/agent-browser</h2>
+<p>Vercel 实验室做的命令行小工具，给 AI 智能体配一个能自己开的浏览器。它把网页整理成一份简短的文字清单，每个按钮、输入框都有编号，智能体说一句「点 @e1」就能操作，点完再看一眼结果。官方文档说，这比把整个网页的代码塞给 AI 省不少 token（模型计量文字的单位）。按钮被弹窗挡住时，它会直接报错，不会假装点成功了。</p><p><b>适合谁</b>　用 Claude Code、Codex 这类编程智能体，想让它自己打开网页测试功能、抓取公开信息、重复填表的开发者。</p><p><b>安装前</b>　会在你电脑上启动浏览器和一个后台进程，并下载一份测试专用的 Chrome；智能体可以点击、填表、上传下载文件、在网页里执行脚本。官方安全文档写明，默认不限制它去哪些网站、做哪些操作，要自己用 --allowed-domains 限定网站、用 --confirm-actions 要求先确认。网页里可能藏着骗 AI 的指令，别让它带着你的日常登录状态乱逛；保存下来的登录状态文件默认是明文，不要提交到代码仓库。文档也说明，域名白名单不等于系统防火墙。</p><pre class="code">npm install -g agent-browser
+agent-browser install</pre><p class="src">Apache-2.0 · 更新于 2026-12-16 · Vercel（官方 GitHub 组织 vercel-labs）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-17.html#repo">第31期</a></span><a href="https://github.com/vercel-labs/agent-browser" target="_blank" rel="noopener" aria-label="vercel-labs/agent-browser 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="Skill"><h2>facebookresearch/code-proof</h2>
+<p>Meta 研究团队开源的代码检查技能：让你的编程智能体用 Lean（能让电脑逐步核对证明的语言）去找代码里的漏洞。它分三档：breeze 几分钟查几个函数，什么语言都行，发现问题会回到真实代码上重放一遍，确认不是误报；flight 查跨很多函数的问题，要几天到几周；cert 只针对 C 语言，能在限定范围内证明「没有未定义行为」。每份报告都会写明查了什么、没查什么。新手从 breeze 开始就好。</p><p><b>适合谁</b>　用 Claude Code、Codex、Cursor、Gemini CLI 等写代码，想给关键函数多加一道检查的开发者；对形式化证明好奇、又不想从零学 Lean 的人。</p><p><b>安装前</b>　会在你电脑上运行代码：Lean 编译时会执行代码，检查过程也会编译并运行被检查的程序。技能本身没有沙箱（隔离环境），README 要求靠智能体自带的命令确认弹窗把关，检查不信任的代码时放进一次性的工作区或容器。结果写在项目的 .code-proof 文件夹里，缓存写在技能目录和 ~/.cache，官方说不改你的源码、没有后台服务和遥测；flight 首次使用会联网下载依赖。需要 Python 3.11 以上、git、jq 和 Lean。README 特别提醒：不能脱离限定条件就说代码「已验证」或「有保证」，breeze 和 flight 主要用来找漏洞，证明只在它建的模型和真实代码一致时才成立。LICENSE 开头另有一句说明：代码库不打算用于训练、微调、蒸馏或评测机器学习模型。</p><pre class="code">npx skills add facebookresearch/code-proof</pre><p class="src">Apache-2.0（其中 proofcert 目录里部分文件为 LGPL 2.1 或更高版本） · 更新于 2026-12-15 · Meta（官方 GitHub 组织 facebookresearch）</p>
+<p class="foot"><span>Skill · <a href="news/2026-12-16.html#repo">第30期</a></span><a href="https://github.com/facebookresearch/code-proof" target="_blank" rel="noopener" aria-label="facebookresearch/code-proof 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>deepseek-ai/deepseek-harness</h2>
+<p>DeepSeek 官方开源的智能体框架 DeepSeek Harness（命令名 dsh），也就是今天头条里「电脑操作」功能的官方入口。它在本机起一个网页界面，你在里面配好模型的 API 密钥，就能让智能体读写文件、跑命令、调用插件；新版的自动电脑操作作为内置插件提供，默认关闭，打开后可以在 macOS 14 以上和 64 位 Windows 11 上逐个授权应用给它操作。整个框架走「一切皆插件」的设计，除了 DeepSeek，也能接 Anthropic、OpenAI、Kimi、GLM 等第三方或自建的兼容接口。12 月 14 日刚同步了 0.3.0 候选版。注意它自称「开发者预览」，正在快速迭代，以后会有不兼容的改动。</p><p><b>适合谁</b>　想亲手试试 DeepSeek 新版电脑操作、又愿意折腾的开发者；想要一个能换不同模型、能自己写插件的开源智能体框架的人。</p><p><b>安装前</b>　需要 Node.js；命令会用 npx 下载并运行 dsh，在本机 127.0.0.1:3080 启动网页界面并自动打开浏览器。API 密钥只写不读，保存在本机的 .credentials.yaml 文件里；用 DeepSeek 或其他家的 API 按各自价格收费。官方安全说明写得很直白：这是实验性的开发者预览软件，没有经过安全审计，不能当成安全或可用于生产环境的软件；它会执行模型生成的代码和命令、加载第三方插件，能访问开放给它的网络、进程、凭据和文件，模型出错、程序缺陷、恶意输入或不可信插件都可能损坏电脑、改删文件或泄露数据；沙箱和审批提示能降低风险但不保证隔离。官方建议只给最小权限，优先放在一次性虚拟机或容器里跑，提前备份文件，别暴露敏感凭据，运行前先检查插件和要执行的命令。按 MIT 许可提供，不附带任何保证，造成的损失作者不承担责任。</p><pre class="code">npx @deepseek-ai/dsh web</pre><p class="src">MIT · 更新于 2026-12-14 · DeepSeek（官方 GitHub 组织 deepseek-ai）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-15.html#repo">第29期</a></span><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener" aria-label="deepseek-ai/deepseek-harness 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="Skill"><h2>GoogleChrome/modern-web-guidance</h2>
+<p>Google Chrome 团队做的编程智能体技能包，README 写明由 Chrome、Microsoft Edge、Mozilla Firefox 和 MDN 团队共同维护，12 月 7 日发布 1.0.4 版。它解决的问题是：AI 学过的网页代码大多是老写法，经常为了一个弹窗、一个动画塞进一大坨 JavaScript，其实现在浏览器原生就能做。装上后，智能体写网页时会先查它收录的约 280 个现代网页特性指南（布局、动画、表单、性能、无障碍、浏览器内置 AI 等），还会附上兼容性和退路写法；也能扫描整个项目找出可以换掉的老代码。官方自测：Claude Code（Opus 5.5）完成网页任务的通过率从 54% 提到 93%，Antigravity（Gemini 4 Argon）从 55% 提到 98%（官方口径，未实测）。支持 Claude Code、Codex、GitHub Copilot、Antigravity 等。</p><p><b>适合谁</b>　做网页前端的开发者，尤其是常让编程智能体写页面、又嫌它写得臃肿过时的人；想把老项目升级到现代写法的团队。</p><p><b>安装前</b>　安装命令会用 npx 下载并运行一个命令行工具（需要 Node.js 22 或更高），交互式向导会把技能装进你的编程智能体；平时它只把指南文字交给智能体，legacy-scan 命令会读取你指定目录里的代码找老写法。README 说联网时会在后台发送匿名使用数据，包括安装次数、调用的智能体名称、查过的指南编号和智能体生成的搜索词，不收集你的原始提示词；可以加 --telemetry=false、在 .mwgrc 里设 &quot;telemetry&quot;: false 或设环境变量 DISABLE_TELEMETRY=1 关掉。实验性和不稳定特性的指南默认锁住，要你明确同意才会解锁。README 没有另写免责声明，按 Apache 2.0 许可「原样」提供，智能体照着改出的代码仍要自己复核。</p><pre class="code">npx modern-web-guidance@latest install</pre><p class="src">Apache-2.0（代码）；指南内容 CC-BY 4.0 · 更新于 2026-12-07 · Google Chrome 团队（官方 GitHub 组织 GoogleChrome）</p>
+<p class="foot"><span>Skill · <a href="news/2026-12-14.html#repo">第28期</a></span><a href="https://github.com/GoogleChrome/modern-web-guidance" target="_blank" rel="noopener" aria-label="GoogleChrome/modern-web-guidance 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="Skill"><h2>fluxcd/agent-skills</h2>
+<p>Flux CD 项目维护者做的官方 AI 技能库，12 月 10 日刚合并 0.5.0 版的发布准备。Flux 是 Kubernetes 上常用的 GitOps 工具（用 Git 仓库里的配置文件来自动管理集群）。库里有三个技能：gitops-knowledge 回答 Flux 问题、生成最新写法的 YAML 配置；gitops-repo-audit 审查你的 GitOps 仓库结构、安全和运维准备度，出一份按优先级排好的报告；gitops-cluster-debug 借助 Flux 的 MCP 服务器排查线上集群里部署失败的问题，还能预览一处改动提交后会对集群产生什么影响。支持 Claude Code、Codex、GitHub Copilot 等。</p><p><b>适合谁</b>　用 Flux 和 Kubernetes 做部署的运维、平台工程师；想让编程智能体写出不过时的 Flux 配置、帮忙审仓库或排查集群问题的团队。</p><p><b>安装前</b>　技能会让智能体读你的仓库文件、运行 flux 等命令行工具做校验和生成配置；集群排查技能要通过 flux-operator-mcp 连接你的 Kubernetes 集群，读取资源、事件和日志。README 建议用 --read-only 参数启动这个 MCP 服务器，这样智能体改不了集群，Secret 也只给键名不给值；不加这个参数时它会有写入工具，务必先在测试集群试。README 说明技能仍在征求用户反馈准确性和遗漏，生成的配置要自己复核。</p><pre class="code">npx skills add fluxcd/agent-skills</pre><p class="src">Apache-2.0 · 更新于 2026-12-10 · Flux CD 项目维护者（官方 GitHub 组织 fluxcd）</p>
+<p class="foot"><span>Skill · <a href="news/2026-12-13.html#repo">第27期</a></span><a href="https://github.com/fluxcd/agent-skills" target="_blank" rel="noopener" aria-label="fluxcd/agent-skills 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="Skill"><h2>forcedotcom/sf-skills</h2>
+<p>Salesforce 官方的智能体技能和插件库，12 月 11 日刚发布 1.75.0 版。里面有 270 多个技能，覆盖 Agentforce 智能体、Lightning 应用、Flow 自动化、Apex 代码、SOQL 查询、LWC 组件、权限集等 Salesforce 开发的方方面面，还有给 Claude Code 和 Codex 用的「Salesforce Development」插件，能从一句话需求一路做到部署进 Salesforce。官方说主要为自家 Agentforce Vibes 优化，但任何支持技能（Skill）的 AI 编程工具都能装。</p><p><b>适合谁</b>　在 Salesforce 平台上做开发、配置和自动化的开发者和管理员；想让 Claude Code、Codex、Cursor 这类编程智能体更懂 Salesforce 规矩的团队。</p><p><b>安装前</b>　技能本身是说明文档和脚本，装进编程智能体后，智能体会按技能指引在你电脑上读写项目文件、运行 Salesforce CLI 等命令，部分工作流还会把代码部署到你连接的 Salesforce 组织，建议先连沙箱或开发者组织试。README 提醒库「变化频繁」，技能可能改名、重组或删除，不享受正式 API 那样的稳定性承诺；SECURITY.md 提醒使用者让自己的安全团队审查这个库和它的依赖。插件的完整功能要看所用客户端是否支持。</p><pre class="code">npx skills add forcedotcom/sf-skills</pre><p class="src">Apache-2.0 · 更新于 2026-12-11 · Salesforce（官方 GitHub 组织 forcedotcom）</p>
+<p class="foot"><span>Skill · <a href="news/2026-12-12.html#repo">第26期</a></span><a href="https://github.com/forcedotcom/sf-skills" target="_blank" rel="noopener" aria-label="forcedotcom/sf-skills 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>MiniMax-AI/minimax-code</h2>
+<p>MiniMax 开源的终端编程智能体 MiniMax Code（命令叫 mcode），12 月 10 日仓库补上了技术报告。它能在终端里读代码、改文件、跑命令，有计划模式、/review 查改动、按 token 预算跑多轮任务，支持 MCP、插件和钩子，也能用 TypeScript、Python 的 SDK 嵌进自己的程序或 CI 流程。模型可以用 MiniMax 账号的 Token Plan，也可以自带 OpenAI、Anthropic、Google Gemini 协议的 API 密钥。技术报告里，团队用同一个 MiniMax M4 模型在 230 个任务上对比了 8 种编程工具，称 MiniMax Code 质量和 Claude Code 相当、少用 57% 的 token（官方口径，未实测）。附中文 README。</p><p><b>适合谁</b>　习惯在终端写代码、想找一个能自由换模型的开源编程智能体的开发者；已经在用 MiniMax 模型，想把编程智能体接进 CI 或自己产品里的团队。</p><p><b>安装前</b>　这是编程智能体，会在你的电脑上执行命令、读写文件、联网，后台命令最长能跑 24 小时。权限分「询问」「自动」「完全放开」三档（ask、auto、full），建议先用询问模式；可选开启系统级沙箱。仓库 SECURITY.md 说明这是「源码预览版」，没有承诺安全响应时限，还特别提醒：权限设置和沙箱不能代替你自己审查来路不明的插件、MCP 服务器和命令。API 密钥会以明文写在本机数据目录的 config.yaml 里，注意别提交到代码仓库。用 Token Plan 需要账号有余额，自带密钥会产生对应平台的费用。Windows 用 PowerShell 安装命令，海外账号登录用 mcode login --region global。安装脚本是 curl 下载后直接执行的，介意的话先下载下来看一遍。</p><pre class="code">curl -fsSL https://filecdn.minimax.chat/public/install.sh | bash
 mcode --version
 mcode --help
-mcode login</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 MIT（第一方代码；第三方依赖和文件级许可以各自声明为准） · 🕒 2026-12-10 · 👤 MiniMax（官方 GitHub 组织 MiniMax-AI）<br>⚠️ 这是编程智能体，会在你的电脑上执行命令、读写文件、联网，后台命令最长能跑 24 小时。权限分「询问」「自动」「完全放开」三档（ask、auto、full），建议先用询问模式；可选开启系统级沙箱。仓库 SECURITY.md 说明这是「源码预览版」，没有承诺安全响应时限，还特别提醒：权限设置和沙箱不能代替你自己审查来路不明的插件、MCP 服务器和命令。API 密钥会以明文写在本机数据目录的 config.yaml 里，注意别提交到代码仓库。用 Token Plan 需要账号有余额，自带密钥会产生对应平台的费用。Windows 用 PowerShell 安装命令，海外账号登录用 mcode login --region global。安装脚本是 curl 下载后直接执行的，介意的话先下载下来看一遍。</p>
-<div class="foot"><span>第25期推荐 · <a href="news/2026-12-11.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">NousResearch/hermes-agent</h3></div></div>
-<p style="font-size:15px">Nous Research（做开源 Hermes 系列模型的团队）开源的个人 AI 智能体 Hermes Agent。可以在终端里聊，也能接到 Telegram、Discord、Slack、WhatsApp、Signal 上随时找它；做完复杂任务会自己总结成「技能」下次复用，用的过程中还会改进，能记住你的偏好、搜索过去的对话；内置定时任务（比如每天自动出一份报告），能派子智能体并行干活。模型随你选：OpenRouter、OpenAI、自己搭的接口都行，用 hermes model 一条命令切换。README 说它能跑在 5 美元一个月的云服务器上，不用一直开着自己的电脑；还能从 Claude Code、Codex、Cursor 导入设置、记忆和技能。附中文 README。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>想要一个常驻云端、在聊天软件里随叫随到、会自己积累经验的 AI 助手的开发者和爱折腾的人；已经在用 Claude Code 之类的工具、想换个能自由选模型的智能体的人。</p><pre>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+mcode login</pre><p class="src">MIT（第一方代码；第三方依赖和文件级许可以各自声明为准） · 更新于 2026-12-10 · MiniMax（官方 GitHub 组织 MiniMax-AI）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-11.html#repo">第25期</a></span><a href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener" aria-label="MiniMax-AI/minimax-code 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>NousResearch/hermes-agent</h2>
+<p>Nous Research（做开源 Hermes 系列模型的团队）开源的个人 AI 智能体 Hermes Agent。可以在终端里聊，也能接到 Telegram、Discord、Slack、WhatsApp、Signal 上随时找它；做完复杂任务会自己总结成「技能」下次复用，用的过程中还会改进，能记住你的偏好、搜索过去的对话；内置定时任务（比如每天自动出一份报告），能派子智能体并行干活。模型随你选：OpenRouter、OpenAI、自己搭的接口都行，用 hermes model 一条命令切换。README 说它能跑在 5 美元一个月的云服务器上，不用一直开着自己的电脑；还能从 Claude Code、Codex、Cursor 导入设置、记忆和技能。附中文 README。</p><p><b>适合谁</b>　想要一个常驻云端、在聊天软件里随叫随到、会自己积累经验的 AI 助手的开发者和爱折腾的人；已经在用 Claude Code 之类的工具、想换个能自由选模型的智能体的人。</p><p><b>安装前</b>　会在你的机器上执行命令、读写文件、联网，并且可以通过聊天软件远程指挥它。仓库的 SECURITY.md 写得很直白：默认的终端后端直接在本机运行命令，能碰到你账户能碰到的一切；内置的「审批关卡」只能拦常见的危险命令，不算安全边界，面对恶意的模型输出，唯一可靠的边界是操作系统级隔离——所以建议改用 Docker、SSH 或云沙箱后端运行。接聊天平台时，在设置允许名单之前它不会响应、也不会转发输出，务必只放自己的账号。需要你自己的模型 API 密钥（或付费订阅 Nous Portal），会产生费用。安装脚本是用 curl 下载后直接执行的，介意的话先下载下来看一遍。</p><pre class="code">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 source ~/.bashrc
 hermes
 hermes model
-hermes setup</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 MIT · 🕒 2026-12-09 · 👤 Nous Research（官方 GitHub 组织）<br>⚠️ 会在你的机器上执行命令、读写文件、联网，并且可以通过聊天软件远程指挥它。仓库的 SECURITY.md 写得很直白：默认的终端后端直接在本机运行命令，能碰到你账户能碰到的一切；内置的「审批关卡」只能拦常见的危险命令，不算安全边界，面对恶意的模型输出，唯一可靠的边界是操作系统级隔离——所以建议改用 Docker、SSH 或云沙箱后端运行。接聊天平台时，在设置允许名单之前它不会响应、也不会转发输出，务必只放自己的账号。需要你自己的模型 API 密钥（或付费订阅 Nous Portal），会产生费用。安装脚本是用 curl 下载后直接执行的，介意的话先下载下来看一遍。</p>
-<div class="foot"><span>第24期推荐 · <a href="news/2026-12-10.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">NVlabs/nanolize</h3></div></div>
-<p style="font-size:15px">英伟达研究团队开源的 nanolize，用你已经在用的编程智能体（Claude Code、Codex 或 Gemini 的 Antigravity CLI），把一个代码仓库从头重写成「迷你版」：你勾选要保留的功能，它负责删繁就简，并用一批「冻结的行为检查」确认改写后功能没坏。README 称在 23 个示例仓库上，代码 token 量平均少了约 45% 到 59%，1318 项检查全部通过（据作者）；改写好的迷你版仓库都公开在 GitHub 的 nanolize 组织下。代码越精简，智能体以后读、改、跑这份代码就越省 token。附完整中文手册。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>想给臃肿的老项目瘦身、或想让编程智能体在自己项目里更省 token 的开发者；想读懂 requests、click 这类知名库核心逻辑的学习者（可以直接看它发布的迷你版）。</p><pre>uv tool install --python 3.12 git+https://github.com/NVlabs/nanolize.git
+hermes setup</pre><p class="src">MIT · 更新于 2026-12-09 · Nous Research（官方 GitHub 组织）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-10.html#repo">第24期</a></span><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener" aria-label="NousResearch/hermes-agent 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>NVlabs/nanolize</h2>
+<p>英伟达研究团队开源的 nanolize，用你已经在用的编程智能体（Claude Code、Codex 或 Gemini 的 Antigravity CLI），把一个代码仓库从头重写成「迷你版」：你勾选要保留的功能，它负责删繁就简，并用一批「冻结的行为检查」确认改写后功能没坏。README 称在 23 个示例仓库上，代码 token 量平均少了约 45% 到 59%，1318 项检查全部通过（据作者）；改写好的迷你版仓库都公开在 GitHub 的 nanolize 组织下。代码越精简，智能体以后读、改、跑这份代码就越省 token。附完整中文手册。</p><p><b>适合谁</b>　想给臃肿的老项目瘦身、或想让编程智能体在自己项目里更省 token 的开发者；想读懂 requests、click 这类知名库核心逻辑的学习者（可以直接看它发布的迷你版）。</p><p><b>安装前</b>　会调用你本机已登录的编程智能体，读取目标仓库、生成并运行代码和检查，会消耗你的模型额度（默认用 Claude Fable 5.2 等大模型，费用不低）。README 写明运行不会动你原来的代码和分支，所有改动放在 nanolize-runs/ 目录下的单独分支，除非你要求，不会合并或上传。中文手册说明：机器上装了 bubblewrap（bwrap）时，每条检查都在沙箱里跑，整机只读、没有网络、看不到登录凭据；没有 bwrap 时检查会以你的权限直接运行，Linux 上用 Claude Code 和 Gemini 跑需要先装 bwrap。nanolize stop 会停掉这台机器上它所有的后台任务，建议先加 --dry-run 看一遍。需要 Python 3.11 以上和 Git。</p><pre class="code">uv tool install --python 3.12 git+https://github.com/NVlabs/nanolize.git
 nanolize --version
 claude plugin marketplace add https://github.com/NVlabs/nanolize.git
 claude plugin install nanolize@nanolize
-/nanolize:nanolize path/to/repo</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-08 · 👤 NVIDIA 研究院（NVlabs 官方 GitHub 组织）<br>⚠️ 会调用你本机已登录的编程智能体，读取目标仓库、生成并运行代码和检查，会消耗你的模型额度（默认用 Claude Fable 5.2 等大模型，费用不低）。README 写明运行不会动你原来的代码和分支，所有改动放在 nanolize-runs/ 目录下的单独分支，除非你要求，不会合并或上传。中文手册说明：机器上装了 bubblewrap（bwrap）时，每条检查都在沙箱里跑，整机只读、没有网络、看不到登录凭据；没有 bwrap 时检查会以你的权限直接运行，Linux 上用 Claude Code 和 Gemini 跑需要先装 bwrap。nanolize stop 会停掉这台机器上它所有的后台任务，建议先加 --dry-run 看一遍。需要 Python 3.11 以上和 Git。</p>
-<div class="foot"><span>第23期推荐 · <a href="news/2026-12-09.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="框架" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">框架</span><h3 style="overflow-wrap:anywhere">microsoft/FreeHand</h3></div></div>
-<p style="font-size:15px">微软开源的智能体运行框架（harness，套在模型外面、负责让它执行命令和管理上下文的那层程序）Freehand，思路是「少管模型」：不写长篇规则、不给几十个预设工具，只给前沿模型一段约 200 词的环境说明、一个 bash 命令行工具，让它自己决定超时、自己管理上下文。README 称，在 5 个测评、GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbon 三家模型上，它比 Codex、Claude Code、Gemini CLI 等官方框架得分更高、成本更低（据作者）；但换成较弱的模型，官方框架反而更好。有终端、网页和桌面版（桌面版为 Beta）。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>已经在用 Codex、Claude Code 等编程智能体、想对比不同「外壳」效果的开发者；研究智能体框架设计的人；手头有 ChatGPT Plus/Pro 或 OpenAI、Anthropic API 密钥的用户。</p><pre>pip install freehand-ai
+/nanolize:nanolize path/to/repo</pre><p class="src">Apache 2.0 · 更新于 2026-12-08 · NVIDIA 研究院（NVlabs 官方 GitHub 组织）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-09.html#repo">第23期</a></span><a href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener" aria-label="NVlabs/nanolize 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="框架"><h2>microsoft/FreeHand</h2>
+<p>微软开源的智能体运行框架（harness，套在模型外面、负责让它执行命令和管理上下文的那层程序）Freehand，思路是「少管模型」：不写长篇规则、不给几十个预设工具，只给前沿模型一段约 200 词的环境说明、一个 bash 命令行工具，让它自己决定超时、自己管理上下文。README 称，在 5 个测评、GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbon 三家模型上，它比 Codex、Claude Code、Gemini CLI 等官方框架得分更高、成本更低（据作者）；但换成较弱的模型，官方框架反而更好。有终端、网页和桌面版（桌面版为 Beta）。</p><p><b>适合谁</b>　已经在用 Codex、Claude Code 等编程智能体、想对比不同「外壳」效果的开发者；研究智能体框架设计的人；手头有 ChatGPT Plus/Pro 或 OpenAI、Anthropic API 密钥的用户。</p><p><b>安装前</b>　会在你的电脑上运行模型写出的任意命令。README 明确写着：目前是 Alpha 阶段，没有沙箱，也没有确认提示，命令以你的身份运行，能访问你的文件、网络、凭据和环境变量；运行不可信代码时应放进容器或虚拟机。仓库里的 AGENTS.md 和技能只在你信任过的文件夹加载。README 称没有遥测，只连接你配置的模型服务和 MCP 服务器（网页和桌面界面会向 Google 拉取链接网站的小图标）。原生 Windows 暂不支持。</p><pre class="code">pip install freehand-ai
 freehand login
 cd your/project
-freehand</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 MIT · 🕒 2026-12-07 · 👤 Microsoft（微软官方 GitHub 组织）<br>⚠️ 会在你的电脑上运行模型写出的任意命令。README 明确写着：目前是 Alpha 阶段，没有沙箱，也没有确认提示，命令以你的身份运行，能访问你的文件、网络、凭据和环境变量；运行不可信代码时应放进容器或虚拟机。仓库里的 AGENTS.md 和技能只在你信任过的文件夹加载。README 称没有遥测，只连接你配置的模型服务和 MCP 服务器（网页和桌面界面会向 Google 拉取链接网站的小图标）。原生 Windows 暂不支持。</p>
-<div class="foot"><span>第22期推荐 · <a href="news/2026-12-08.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">theNetworkChuck/the-burrow</h3></div></div>
-<p style="font-size:15px">知名科技 YouTube 博主 NetworkChuck 开源的「家庭指挥中心」：一个装在自家电脑、NAS 或树莓派上的网页，手机上打开是家庭门户，旧平板或墙上的大屏打开是厨房看板，有家庭日历、家务打卡和奖励积分、购物清单和晚餐计划、照片回忆、手写留言板、房屋平面图开关灯等模块。最大的特点是「让 AI 帮你改」：仓库附带 6 段现成提示词，丢给 Claude Code、Codex 或 Cursor，AI 会先采访你家的情况，再把整个系统改成你家的样子。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>想做家庭日程看板、又不想买带订阅的智能屏的人；会一点命令行、愿意折腾 Home Assistant 等智能家居的玩家；想找个「用 AI 改造现成项目」练手案例的开发者。</p><pre>git clone https://github.com/theNetworkChuck/the-burrow.git
+freehand</pre><p class="src">MIT · 更新于 2026-12-07 · Microsoft（微软官方 GitHub 组织）</p>
+<p class="foot"><span>框架 · <a href="news/2026-12-08.html#repo">第22期</a></span><a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener" aria-label="microsoft/FreeHand 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>theNetworkChuck/the-burrow</h2>
+<p>知名科技 YouTube 博主 NetworkChuck 开源的「家庭指挥中心」：一个装在自家电脑、NAS 或树莓派上的网页，手机上打开是家庭门户，旧平板或墙上的大屏打开是厨房看板，有家庭日历、家务打卡和奖励积分、购物清单和晚餐计划、照片回忆、手写留言板、房屋平面图开关灯等模块。最大的特点是「让 AI 帮你改」：仓库附带 6 段现成提示词，丢给 Claude Code、Codex 或 Cursor，AI 会先采访你家的情况，再把整个系统改成你家的样子。</p><p><b>适合谁</b>　想做家庭日程看板、又不想买带订阅的智能屏的人；会一点命令行、愿意折腾 Home Assistant 等智能家居的玩家；想找个「用 AI 改造现成项目」练手案例的开发者。</p><p><b>安装前</b>　会在你自己的设备上运行一个本地网页服务（默认端口 7780），数据都存在本地 SQLite 文件里；README 写明默认演示模式不发出任何外部网络请求、没有统计和追踪，只有你自己配置了 Google 日历、Home Assistant、Immich、Music Assistant 或 Anthropic、OpenAI、Gemini 的密钥，才会连接这些服务。墙面看板免登录可写，默认只允许本机访问，开放给家里局域网要自己设置 BURROW_WALL_NETS；用 AI 改造时，家人名单会写进不上传 GitHub 的 family.local.json。README 没有单独的免责声明。</p><pre class="code">git clone https://github.com/theNetworkChuck/the-burrow.git
 cd the-burrow
 bun install
 bun run seed
 bun run build
-bun start</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 MIT · 🕒 2026-11-30 · 👤 NetworkChuck（知名科技 YouTube 频道博主的个人账号）<br>⚠️ 会在你自己的设备上运行一个本地网页服务（默认端口 7780），数据都存在本地 SQLite 文件里；README 写明默认演示模式不发出任何外部网络请求、没有统计和追踪，只有你自己配置了 Google 日历、Home Assistant、Immich、Music Assistant 或 Anthropic、OpenAI、Gemini 的密钥，才会连接这些服务。墙面看板免登录可写，默认只允许本机访问，开放给家里局域网要自己设置 BURROW_WALL_NETS；用 AI 改造时，家人名单会写进不上传 GitHub 的 family.local.json。README 没有单独的免责声明。</p>
-<div class="foot"><span>第21期推荐 · <a href="news/2026-12-07.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/theNetworkChuck/the-burrow" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">antfu/img-auto-parallax</h3></div></div>
-<p style="font-size:15px">知名开源开发者 Anthony Fu 做的网页组件：把网页里普通的 &lt;img&gt; 换成 &lt;img-auto-parallax&gt;，任何一张照片都会自动「立体」起来——浏览器里的小模型先估算照片里每处离镜头多远（深度估计），再随鼠标、滚动或手机倾斜做出前后景错开的视差效果，还能加景深虚化。模型在用户自己的设备上运行，照片不用传到服务器。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>做个人主页、作品集、产品展示页的前端开发者；不会写代码的人可以先在 README 链接的 Playground 里上传照片看效果。</p><pre>pnpm add img-auto-parallax</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 MIT（代码）；内置的 Depth Anything V2 Small 模型为 Apache 2.0，FastDepth 模型为 MIT · 🕒 2026-12-03 · 👤 Anthony Fu（antfu，个人开源开发者，项目由赞助支持）<br>⚠️ 只在浏览器里运行，不执行服务器端代码、不读写本地文件；实时深度估计需要 WebGPU，网页必须用 HTTPS；iOS Safari 上要用户点一下才会请求读取手机陀螺仪；在普通 http 页面或不支持的设备上会退回显示普通图片。若用到不内置的 MiDaS 模型，会从 vgpu.sh 按需下载约 64MB。README 没有单独的免责声明。</p>
-<div class="foot"><span>第20期推荐 · <a href="news/2026-12-06.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/antfu/img-auto-parallax" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="模型" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">模型</span><h3 style="overflow-wrap:anywhere">baidu/Unlimited-SVG</h3></div></div>
-<p style="font-size:15px">百度文心多模态团队开源的「图片转 SVG」模型：给它一张图，它会重新「描」成一份结构化、可以继续编辑的 SVG 矢量图（放大不糊、能改颜色和形状的图片格式）。它基于 DeepSeek-OCR 改造，一张 2048×2048 的图只压成 1024 个视觉 token，又用混合专家结构每次只激活约 5 亿参数，所以能一口气生成上万 token 的复杂 SVG。图表、CAD 图纸、示意图和照片都能处理。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>做设计、做图标和插画、需要把位图转成矢量图的人，以及想研究「图片生成代码」的开发者；没有显卡的人可以先试 README 里链接的 Hugging Face 在线演示。</p>
-<p class="preview" style="-webkit-line-clamp:unset">📄 MIT（代码，Copyright 2026 Baidu）；Hugging Face 上的模型权重许可 README 未单独写明 · 🕒 2026-12-01 · 👤 百度官方（Baidu ERNIE 多模态团队）<br>⚠️ 本地运行需要 x86-64 Linux 和一块支持 BF16 的英伟达显卡，首次运行会从 Hugging Face 下载模型权重；README 的示例代码开启了 trust_remote_code，会执行模型仓库里附带的代码，只从官方仓库下载。README 建议图表、图纸类图片用低温度（0–0.3）保证线条和文字准确，照片类可以调高。</p>
-<div class="foot"><span>第19期推荐 · <a href="news/2026-12-05.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/baidu/Unlimited-SVG" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">huggingface/safeagents</h3></div></div>
-<p style="font-size:15px">一个装在 AI 编程智能体和模型服务之间的本地「安检门」（代理程序）。模型每想调用一次工具（执行命令、读文件、联网），它都先查一遍：用了没声明过的工具、要连对话里从没出现过的网址、想关掉它自己，或者命中读取系统密钥之类的高危规则，就直接拦下，换成一段文字提示，让智能体什么也不执行。可疑但不确定的调用，还能交给另一个「裁判模型」判断放行还是拦截。另带 scrub 命令，分享智能体运行记录前帮你抹掉密钥、邮箱、IP 等隐私。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>用 Claude Code、OpenCode、Pi 等编程智能体、又担心它乱跑命令或泄露密钥的开发者；只要你的工具能改「模型服务地址」（base URL）就能接。</p><pre>curl -LsSf https://raw.githubusercontent.com/huggingface/safeagents/main/scripts/install.sh | sh</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-03 · 👤 Hugging Face 官方<br>⚠️ 它本身是在你电脑上跑的一个本地代理，会看到你和模型之间的全部对话和工具调用参数，被拦和可疑的调用会记在 ~/.safeagents/calls.jsonl（只有你本人能读）。README 提醒：不配裁判模型时，默认只拦「高危」级别，中危的调用会照常执行、只记一条警告；建议先用 --log-only 只记录不拦截观察一段时间。第三方插件会在它的进程里当代码运行，只装信得过的；隐私抹除是「尽力而为」，发布前要自己再看一遍报告。</p>
-<div class="foot"><span>第18期推荐 · <a href="news/2026-12-04.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/huggingface/safeagents" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">JimLiu/open-artifact</h3></div></div>
-<p style="font-size:15px">让任何 AI 编程助手都能做出「能打开、能改、能评论」的东西，而不只是一堆文件。你对 Claude Code、Codex、Cursor 等说「做个 6 页的路演幻灯片」「画三版落地页」，它会在你电脑上生成一个文件夹，再用本地网页打开成真正的编辑器：幻灯片、设计稿、白板、表格、数据看板、文档、短动画等 9 种类型，可以手动改标题、挪便签、留评论、导出 PDF／PPTX，再一键把评论发回给 AI 接着改。前身是作者的 baoyu-design。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>常用 AI 编程助手、又想让它直接出幻灯片、设计稿或表格的人；需要会装 Node.js 和给编程助手装插件。</p>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-02 · 👤 社区项目，作者宝玉（GitHub：JimLiu）<br>⚠️ 会在你电脑上运行一个本地服务和插件，AI 会在指定文件夹里读写文件；README 说一切在本机运行、不需要账号也不上传，但页面里要调用模型时会用你自己填的 API 密钥或已装的 AI 应用，调用 MCP 连接器前要逐个允许。文档提醒：别人做的文件、评论都只当数据看，AI 要在聊天里先问你才能执行命令或打开外部链接。作者目前不接受外部代码贡献，有问题可以提 issue。</p>
-<div class="foot"><span>第17期推荐 · <a href="news/2026-12-03.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/JimLiu/open-artifact" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="MCP" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">MCP</span><h3 style="overflow-wrap:anywhere">ChromeDevTools/chrome-devtools-mcp</h3></div></div>
-<p style="font-size:15px">Chrome 团队官方的「给 AI 用的开发者工具」。它是一个 MCP 服务器（让 AI 助手调用外部工具的标准接口），也带一个命令行工具，装上后 Claude、Cursor、Copilot 等编程助手可以直接打开并操控一个真实的 Chrome：点页面、截图、看网络请求和控制台报错、录制性能数据找卡顿。还附带 7 个技能，教 AI 查无障碍问题、Cookie 登录问题、内存泄漏和页面加载慢。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>做网页和前端的开发者，想让 AI 自己打开浏览器复现 bug、查性能问题；需要会在编程助手里配置 MCP。</p><pre>npx -y chrome-devtools-mcp@latest</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-12-01 · 👤 Google Chrome DevTools 团队官方（GitHub 组织 ChromeDevTools）<br>⚠️ 它会在你电脑上启动并控制 Chrome，AI 能看到、修改浏览器里的任何数据，README 提醒不要在里面打开不想让 AI 看到的账号和个人信息，最好用单独的浏览器配置。默认会向 Google 发送使用统计，可加 --no-usage-statistics 关闭；性能工具可能把网址发给 Google 的 CrUX 接口查真实用户数据，可加 --no-performance-crux 关闭。</p>
-<div class="foot"><span>第16期推荐 · <a href="news/2026-12-02.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">google-labs-code/stitch-skills</h3></div></div>
-<p style="font-size:15px">Google Labs 给自家 AI 设计工具 Stitch 做的一套技能包（Skill，一份告诉 AI 智能体怎么做某类事的说明书加脚本）。装上后，Claude Code、Codex、Gemini CLI、Cursor 等编程智能体可以直接在 Stitch 里生成和修改界面设计、把现有前端代码反向变成设计稿、从代码里提取设计规范，再把设计稿转成 React 或 React Native 代码。一共分设计、构建、工具三个插件，16 个技能。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>用 AI 编程工具做网页和 App 的开发者、想快速出界面原型的产品经理；需要先会配置 MCP 服务器。</p><pre>npx skills add google-labs-code/stitch-skills</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-11-29 · 👤 Google Labs（GitHub 组织 google-labs-code）；README 注明「不是 Google 官方支持的产品」<br>⚠️ 技能需要先配好 Stitch 的 MCP 服务器和账号凭据才能用；部分技能带脚本，会读取你的项目源码、在本机运行命令、把文件上传到 Stitch。建议只在测试项目里先试，别让它碰含密钥的文件。README 说明该项目不在 Google 开源漏洞奖励计划范围内。</p>
-<div class="foot"><span>第15期推荐 · <a href="news/2026-12-01.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="工具" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">工具</span><h3 style="overflow-wrap:anywhere">HKUDS/CLI-Anything</h3></div></div>
-<p style="font-size:15px">香港大学数据智能实验室（HKUDS）的开源项目，目标是把 GIMP、Blender、LibreOffice 这类原本给人点鼠标用的软件，包装成 AI 智能体能直接调用的命令行（CLI，用打字下命令来操作软件）。它有一个「CLI-Hub」软件仓库，社区已经做好了不少现成的命令行工具，一条命令就能装；也提供一套技能（Skill）和插件，让 Claude Code 等智能体自己生成新的命令行包装。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>想让 AI 帮忙操作桌面软件（修图、做 3D、转文档）的开发者和折腾型用户；普通用户建议先从现成的 CLI-Hub 工具试起。</p><pre>pip install cli-anything-hub</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-09-22 · 👤 香港大学数据智能实验室（GitHub 组织 HKUDS）<br>⚠️ 装上的命令行工具会在你电脑上运行，并能读写文件、操作对应软件；README 提醒有的工具还要另装 GIMP、Blender 等原软件。交给 AI 智能体用时，最好限定工作目录、关键操作让它先停下来问你；仓库里的工具多由社区贡献，安装前先用 cli-hub info 看清它要做什么。</p>
-<div class="foot"><span>第14期推荐 · <a href="news/2026-11-30.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="MCP" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">MCP</span><h3 style="overflow-wrap:anywhere">microsoft/playwright-mcp</h3></div></div>
-<p style="font-size:15px">微软官方的 Playwright MCP 服务器（MCP：让 AI 调用外部工具的通用接口；Playwright：微软的浏览器自动化工具）。装上后，Claude、Cursor、VS Code 等工具里的 AI 就能打开真实浏览器，点按钮、填表单、截图。它读的是网页的「无障碍结构树」（给读屏软件用的页面结构），不靠看截图，所以不需要视觉模型，操作也更准。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>想让 AI 帮忙做网页测试、自动填表、从网页里整理信息的开发者。README 也提醒：如果主要用编程智能体，官方更推荐同一项目组的 Playwright CLI 加技能，更省 token。</p><pre>claude mcp add playwright npx @playwright/mcp@latest</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 Apache 2.0 · 🕒 2026-11-18 · 👤 微软官方（microsoft 组织）<br>⚠️ 它会在你电脑上启动浏览器，按 AI 的指令打开网页、点击、输入；默认用持久化的浏览器配置，登录状态会存在本地，可加 --isolated 让配置只留在内存里。README 特别说明，允许或屏蔽网址的选项「不是安全边界」，不能靠它挡住危险网站；涉及登录、付款的操作最好让 AI 先停下来让你确认。需要 Node.js 20 以上。</p>
-<div class="foot"><span>第13期推荐 · <a href="news/2026-11-29.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">huggingface/skills</h3></div></div>
-<p style="font-size:15px">Hugging Face（全球最大的开源模型下载站）官方出的一套技能包（Skill：给 AI 的操作说明书）。装上后，Claude Code、Codex、Gemini CLI、Cursor 这些 AI 编程工具就会用 hf 命令行帮你搜模型、下载上传数据集、建演示网页（Space）、跑训练。里面有个 hf-mem 技能很实用：不用下载模型，就能估算它要多少显存、你的显卡跑不跑得动。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>想在本地或云端跑开源模型、又懒得记一堆命令的开发者和学生；比如看到今天快讯里的 DFly2，想先算算自己的显卡装不装得下。</p><pre>/plugin marketplace add huggingface/skills</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 仓库为 Apache 2.0；个别技能另标许可，如 hf-mem 标为 MIT · 🕒 2026-11-26 · 👤 Hugging Face 官方<br>⚠️ 这些技能会让 AI 在你电脑上运行 hf 命令行，能下载、上传文件，创建 Space 和云端任务；私有或需授权的模型要提供你的 Hugging Face 令牌，建议只给必要权限，涉及上传和云端任务时让 AI 先说明再执行。README 也提醒：用 npm 等其他方式只装库、不会装上插件，按 README 的方式安装。</p>
-<div class="foot"><span>第12期推荐 · <a href="news/2026-11-28.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/huggingface/skills" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="MCP" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">MCP</span><h3 style="overflow-wrap:anywhere">github/github-mcp-server</h3></div></div>
-<p style="font-size:15px">GitHub 官方的 MCP 服务器（MCP：让 AI 连接外部软件的通用插头）。接上以后，Claude、Codex、Cursor 等 AI 工具能用大白话帮你翻仓库代码、管理 issue 和拉取请求、查 GitHub Actions 构建为什么失败、看安全告警。它有 GitHub 托管的远程版，也能用 Docker 在自己电脑上跑。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>天天用 GitHub 的开发者；想让 AI 帮忙分拣 issue、看 CI 报错、写 PR 说明的小团队。</p><pre>claude mcp add-json github &#x27;{&quot;type&quot;:&quot;http&quot;,&quot;url&quot;:&quot;https://api.githubcopilot.com/mcp&quot;,&quot;headers&quot;:{&quot;Authorization&quot;:&quot;Bearer YOUR_GITHUB_PAT&quot;}}&#x27;</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 MIT · 🕒 2026-11-25 · 👤 GitHub 官方<br>⚠️ 它会用你的 GitHub 权限读写仓库、issue 和 PR。README 建议访问令牌只给必需的最小权限，保护好存令牌的配置文件；只想让 AI 看、不让它改，可以开 --read-only 只读模式。</p>
-<div class="foot"><span>第11期推荐 · <a href="news/2026-11-27.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="Skill" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">Skill</span><h3 style="overflow-wrap:anywhere">anthropics/skills</h3></div></div>
-<p style="font-size:15px">Anthropic 官方的技能（Skill）合集。Skill 就是给 AI 的一份操作说明书，装上以后它能用固定方法完成某类任务。这里有十几个现成的：做 Word、PDF、PPT 和表格，前端页面设计，自动测试网页，帮你搭 MCP 服务器，还有一个专门教你写自己的 Skill 的「skill-creator」。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>用 Claude Code 写代码、做文档的开发者；想学怎么写 Skill 的人，可以直接拿来当模板。Claude 网页版的付费用户已经内置了这些示例技能，不用另装。</p><pre>/plugin marketplace add anthropics/skills
-/plugin install document-skills@anthropic-agent-skills</pre>
-<p class="preview" style="-webkit-line-clamp:unset">📄 多数为 Apache 2.0 开源，以各技能文件夹里的说明为准 · 🕒 2026-11-16 · 👤 Anthropic 官方<br>⚠️ 官方说明这些技能主要用于演示和学习，用在重要工作前要自己先测试。Skill 里可能带脚本，会在你电脑上运行。</p>
-<div class="foot"><span>第10期推荐 · <a href="news/2026-11-26.html#repo">原文</a></span><a class="mini-copy" style="text-decoration:none" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
-<article class="pcard" data-cat="MCP" style="--accent:var(--ink);--accent-bg:var(--bg)">
-<div class="top"></div><div class="inner">
-<div class="row"><div class="ico" aria-hidden="true">🐙</div><div><span class="tag">MCP</span><h3 style="overflow-wrap:anywhere">modelcontextprotocol/servers</h3></div></div>
-<p style="font-size:15px">MCP（让 AI 连上各种软件的通用接口）官方的参考服务器合集：读写本地文件、抓取网页内容、操作 Git 仓库、给 AI 加「记忆」、时间换算等。每个都是一个小例子，教你一个 MCP 服务器怎么写。</p>
-<p style="font-size:14px;color:var(--soft)"><b>适合谁：</b>想给 AI 接上自己的文件和工具，或者想自己写 MCP 服务器的开发者。</p>
-<p class="preview" style="-webkit-line-clamp:unset">📄 正在从 MIT 迁移到 Apache 2.0，新代码为 Apache 2.0 · 🕒 2026-11-18 · 👤 MCP 官方项目<br>⚠️ 官方说明这些是演示用的参考实现，不是正式产品。文件系统这类服务器能读写你的文件，一定要限定它能访问的文件夹。</p>
-<div class="foot"><span>精选 · 核对于 2026-11-26</span><a class="mini-copy" style="text-decoration:none" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener">GitHub ↗</a></div>
-</div></article>
+bun start</pre><p class="src">MIT · 更新于 2026-11-30 · NetworkChuck（知名科技 YouTube 频道博主的个人账号）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-07.html#repo">第21期</a></span><a href="https://github.com/theNetworkChuck/the-burrow" target="_blank" rel="noopener" aria-label="theNetworkChuck/the-burrow 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>antfu/img-auto-parallax</h2>
+<p>知名开源开发者 Anthony Fu 做的网页组件：把网页里普通的 &lt;img&gt; 换成 &lt;img-auto-parallax&gt;，任何一张照片都会自动「立体」起来——浏览器里的小模型先估算照片里每处离镜头多远（深度估计），再随鼠标、滚动或手机倾斜做出前后景错开的视差效果，还能加景深虚化。模型在用户自己的设备上运行，照片不用传到服务器。</p><p><b>适合谁</b>　做个人主页、作品集、产品展示页的前端开发者；不会写代码的人可以先在 README 链接的 Playground 里上传照片看效果。</p><p><b>安装前</b>　只在浏览器里运行，不执行服务器端代码、不读写本地文件；实时深度估计需要 WebGPU，网页必须用 HTTPS；iOS Safari 上要用户点一下才会请求读取手机陀螺仪；在普通 http 页面或不支持的设备上会退回显示普通图片。若用到不内置的 MiDaS 模型，会从 vgpu.sh 按需下载约 64MB。README 没有单独的免责声明。</p><pre class="code">pnpm add img-auto-parallax</pre><p class="src">MIT（代码）；内置的 Depth Anything V2 Small 模型为 Apache 2.0，FastDepth 模型为 MIT · 更新于 2026-12-03 · Anthony Fu（antfu，个人开源开发者，项目由赞助支持）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-06.html#repo">第20期</a></span><a href="https://github.com/antfu/img-auto-parallax" target="_blank" rel="noopener" aria-label="antfu/img-auto-parallax 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="模型"><h2>baidu/Unlimited-SVG</h2>
+<p>百度文心多模态团队开源的「图片转 SVG」模型：给它一张图，它会重新「描」成一份结构化、可以继续编辑的 SVG 矢量图（放大不糊、能改颜色和形状的图片格式）。它基于 DeepSeek-OCR 改造，一张 2048×2048 的图只压成 1024 个视觉 token，又用混合专家结构每次只激活约 5 亿参数，所以能一口气生成上万 token 的复杂 SVG。图表、CAD 图纸、示意图和照片都能处理。</p><p><b>适合谁</b>　做设计、做图标和插画、需要把位图转成矢量图的人，以及想研究「图片生成代码」的开发者；没有显卡的人可以先试 README 里链接的 Hugging Face 在线演示。</p><p><b>安装前</b>　本地运行需要 x86-64 Linux 和一块支持 BF16 的英伟达显卡，首次运行会从 Hugging Face 下载模型权重；README 的示例代码开启了 trust_remote_code，会执行模型仓库里附带的代码，只从官方仓库下载。README 建议图表、图纸类图片用低温度（0–0.3）保证线条和文字准确，照片类可以调高。</p><p class="src">MIT（代码，Copyright 2026 Baidu）；Hugging Face 上的模型权重许可 README 未单独写明 · 更新于 2026-12-01 · 百度官方（Baidu ERNIE 多模态团队）</p>
+<p class="foot"><span>模型 · <a href="news/2026-12-05.html#repo">第19期</a></span><a href="https://github.com/baidu/Unlimited-SVG" target="_blank" rel="noopener" aria-label="baidu/Unlimited-SVG 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>huggingface/safeagents</h2>
+<p>一个装在 AI 编程智能体和模型服务之间的本地「安检门」（代理程序）。模型每想调用一次工具（执行命令、读文件、联网），它都先查一遍：用了没声明过的工具、要连对话里从没出现过的网址、想关掉它自己，或者命中读取系统密钥之类的高危规则，就直接拦下，换成一段文字提示，让智能体什么也不执行。可疑但不确定的调用，还能交给另一个「裁判模型」判断放行还是拦截。另带 scrub 命令，分享智能体运行记录前帮你抹掉密钥、邮箱、IP 等隐私。</p><p><b>适合谁</b>　用 Claude Code、OpenCode、Pi 等编程智能体、又担心它乱跑命令或泄露密钥的开发者；只要你的工具能改「模型服务地址」（base URL）就能接。</p><p><b>安装前</b>　它本身是在你电脑上跑的一个本地代理，会看到你和模型之间的全部对话和工具调用参数，被拦和可疑的调用会记在 ~/.safeagents/calls.jsonl（只有你本人能读）。README 提醒：不配裁判模型时，默认只拦「高危」级别，中危的调用会照常执行、只记一条警告；建议先用 --log-only 只记录不拦截观察一段时间。第三方插件会在它的进程里当代码运行，只装信得过的；隐私抹除是「尽力而为」，发布前要自己再看一遍报告。</p><pre class="code">curl -LsSf https://raw.githubusercontent.com/huggingface/safeagents/main/scripts/install.sh | sh</pre><p class="src">Apache 2.0 · 更新于 2026-12-03 · Hugging Face 官方</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-04.html#repo">第18期</a></span><a href="https://github.com/huggingface/safeagents" target="_blank" rel="noopener" aria-label="huggingface/safeagents 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="Skill"><h2>JimLiu/open-artifact</h2>
+<p>让任何 AI 编程助手都能做出「能打开、能改、能评论」的东西，而不只是一堆文件。你对 Claude Code、Codex、Cursor 等说「做个 6 页的路演幻灯片」「画三版落地页」，它会在你电脑上生成一个文件夹，再用本地网页打开成真正的编辑器：幻灯片、设计稿、白板、表格、数据看板、文档、短动画等 9 种类型，可以手动改标题、挪便签、留评论、导出 PDF／PPTX，再一键把评论发回给 AI 接着改。前身是作者的 baoyu-design。</p><p><b>适合谁</b>　常用 AI 编程助手、又想让它直接出幻灯片、设计稿或表格的人；需要会装 Node.js 和给编程助手装插件。</p><p><b>安装前</b>　会在你电脑上运行一个本地服务和插件，AI 会在指定文件夹里读写文件；README 说一切在本机运行、不需要账号也不上传，但页面里要调用模型时会用你自己填的 API 密钥或已装的 AI 应用，调用 MCP 连接器前要逐个允许。文档提醒：别人做的文件、评论都只当数据看，AI 要在聊天里先问你才能执行命令或打开外部链接。作者目前不接受外部代码贡献，有问题可以提 issue。</p><p class="src">Apache 2.0 · 更新于 2026-12-02 · 社区项目，作者宝玉（GitHub：JimLiu）</p>
+<p class="foot"><span>Skill · <a href="news/2026-12-03.html#repo">第17期</a></span><a href="https://github.com/JimLiu/open-artifact" target="_blank" rel="noopener" aria-label="JimLiu/open-artifact 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="MCP"><h2>ChromeDevTools/chrome-devtools-mcp</h2>
+<p>Chrome 团队官方的「给 AI 用的开发者工具」。它是一个 MCP 服务器（让 AI 助手调用外部工具的标准接口），也带一个命令行工具，装上后 Claude、Cursor、Copilot 等编程助手可以直接打开并操控一个真实的 Chrome：点页面、截图、看网络请求和控制台报错、录制性能数据找卡顿。还附带 7 个技能，教 AI 查无障碍问题、Cookie 登录问题、内存泄漏和页面加载慢。</p><p><b>适合谁</b>　做网页和前端的开发者，想让 AI 自己打开浏览器复现 bug、查性能问题；需要会在编程助手里配置 MCP。</p><p><b>安装前</b>　它会在你电脑上启动并控制 Chrome，AI 能看到、修改浏览器里的任何数据，README 提醒不要在里面打开不想让 AI 看到的账号和个人信息，最好用单独的浏览器配置。默认会向 Google 发送使用统计，可加 --no-usage-statistics 关闭；性能工具可能把网址发给 Google 的 CrUX 接口查真实用户数据，可加 --no-performance-crux 关闭。</p><pre class="code">npx -y chrome-devtools-mcp@latest</pre><p class="src">Apache 2.0 · 更新于 2026-12-01 · Google Chrome DevTools 团队官方（GitHub 组织 ChromeDevTools）</p>
+<p class="foot"><span>MCP · <a href="news/2026-12-02.html#repo">第16期</a></span><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener" aria-label="ChromeDevTools/chrome-devtools-mcp 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="Skill"><h2>google-labs-code/stitch-skills</h2>
+<p>Google Labs 给自家 AI 设计工具 Stitch 做的一套技能包（Skill，一份告诉 AI 智能体怎么做某类事的说明书加脚本）。装上后，Claude Code、Codex、Gemini CLI、Cursor 等编程智能体可以直接在 Stitch 里生成和修改界面设计、把现有前端代码反向变成设计稿、从代码里提取设计规范，再把设计稿转成 React 或 React Native 代码。一共分设计、构建、工具三个插件，16 个技能。</p><p><b>适合谁</b>　用 AI 编程工具做网页和 App 的开发者、想快速出界面原型的产品经理；需要先会配置 MCP 服务器。</p><p><b>安装前</b>　技能需要先配好 Stitch 的 MCP 服务器和账号凭据才能用；部分技能带脚本，会读取你的项目源码、在本机运行命令、把文件上传到 Stitch。建议只在测试项目里先试，别让它碰含密钥的文件。README 说明该项目不在 Google 开源漏洞奖励计划范围内。</p><pre class="code">npx skills add google-labs-code/stitch-skills</pre><p class="src">Apache 2.0 · 更新于 2026-11-29 · Google Labs（GitHub 组织 google-labs-code）；README 注明「不是 Google 官方支持的产品」</p>
+<p class="foot"><span>Skill · <a href="news/2026-12-01.html#repo">第15期</a></span><a href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener" aria-label="google-labs-code/stitch-skills 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>HKUDS/CLI-Anything</h2>
+<p>香港大学数据智能实验室（HKUDS）的开源项目，目标是把 GIMP、Blender、LibreOffice 这类原本给人点鼠标用的软件，包装成 AI 智能体能直接调用的命令行（CLI，用打字下命令来操作软件）。它有一个「CLI-Hub」软件仓库，社区已经做好了不少现成的命令行工具，一条命令就能装；也提供一套技能（Skill）和插件，让 Claude Code 等智能体自己生成新的命令行包装。</p><p><b>适合谁</b>　想让 AI 帮忙操作桌面软件（修图、做 3D、转文档）的开发者和折腾型用户；普通用户建议先从现成的 CLI-Hub 工具试起。</p><p><b>安装前</b>　装上的命令行工具会在你电脑上运行，并能读写文件、操作对应软件；README 提醒有的工具还要另装 GIMP、Blender 等原软件。交给 AI 智能体用时，最好限定工作目录、关键操作让它先停下来问你；仓库里的工具多由社区贡献，安装前先用 cli-hub info 看清它要做什么。</p><pre class="code">pip install cli-anything-hub</pre><p class="src">Apache 2.0 · 更新于 2026-09-22 · 香港大学数据智能实验室（GitHub 组织 HKUDS）</p>
+<p class="foot"><span>工具 · <a href="news/2026-11-30.html#repo">第14期</a></span><a href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener" aria-label="HKUDS/CLI-Anything 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="MCP"><h2>microsoft/playwright-mcp</h2>
+<p>微软官方的 Playwright MCP 服务器（MCP：让 AI 调用外部工具的通用接口；Playwright：微软的浏览器自动化工具）。装上后，Claude、Cursor、VS Code 等工具里的 AI 就能打开真实浏览器，点按钮、填表单、截图。它读的是网页的「无障碍结构树」（给读屏软件用的页面结构），不靠看截图，所以不需要视觉模型，操作也更准。</p><p><b>适合谁</b>　想让 AI 帮忙做网页测试、自动填表、从网页里整理信息的开发者。README 也提醒：如果主要用编程智能体，官方更推荐同一项目组的 Playwright CLI 加技能，更省 token。</p><p><b>安装前</b>　它会在你电脑上启动浏览器，按 AI 的指令打开网页、点击、输入；默认用持久化的浏览器配置，登录状态会存在本地，可加 --isolated 让配置只留在内存里。README 特别说明，允许或屏蔽网址的选项「不是安全边界」，不能靠它挡住危险网站；涉及登录、付款的操作最好让 AI 先停下来让你确认。需要 Node.js 20 以上。</p><pre class="code">claude mcp add playwright npx @playwright/mcp@latest</pre><p class="src">Apache 2.0 · 更新于 2026-11-18 · 微软官方（microsoft 组织）</p>
+<p class="foot"><span>MCP · <a href="news/2026-11-29.html#repo">第13期</a></span><a href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener" aria-label="microsoft/playwright-mcp 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="Skill"><h2>huggingface/skills</h2>
+<p>Hugging Face（全球最大的开源模型下载站）官方出的一套技能包（Skill：给 AI 的操作说明书）。装上后，Claude Code、Codex、Gemini CLI、Cursor 这些 AI 编程工具就会用 hf 命令行帮你搜模型、下载上传数据集、建演示网页（Space）、跑训练。里面有个 hf-mem 技能很实用：不用下载模型，就能估算它要多少显存、你的显卡跑不跑得动。</p><p><b>适合谁</b>　想在本地或云端跑开源模型、又懒得记一堆命令的开发者和学生；比如看到今天快讯里的 DFly2，想先算算自己的显卡装不装得下。</p><p><b>安装前</b>　这些技能会让 AI 在你电脑上运行 hf 命令行，能下载、上传文件，创建 Space 和云端任务；私有或需授权的模型要提供你的 Hugging Face 令牌，建议只给必要权限，涉及上传和云端任务时让 AI 先说明再执行。README 也提醒：用 npm 等其他方式只装库、不会装上插件，按 README 的方式安装。</p><pre class="code">/plugin marketplace add huggingface/skills</pre><p class="src">仓库为 Apache 2.0；个别技能另标许可，如 hf-mem 标为 MIT · 更新于 2026-11-26 · Hugging Face 官方</p>
+<p class="foot"><span>Skill · <a href="news/2026-11-28.html#repo">第12期</a></span><a href="https://github.com/huggingface/skills" target="_blank" rel="noopener" aria-label="huggingface/skills 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="MCP"><h2>github/github-mcp-server</h2>
+<p>GitHub 官方的 MCP 服务器（MCP：让 AI 连接外部软件的通用插头）。接上以后，Claude、Codex、Cursor 等 AI 工具能用大白话帮你翻仓库代码、管理 issue 和拉取请求、查 GitHub Actions 构建为什么失败、看安全告警。它有 GitHub 托管的远程版，也能用 Docker 在自己电脑上跑。</p><p><b>适合谁</b>　天天用 GitHub 的开发者；想让 AI 帮忙分拣 issue、看 CI 报错、写 PR 说明的小团队。</p><p><b>安装前</b>　它会用你的 GitHub 权限读写仓库、issue 和 PR。README 建议访问令牌只给必需的最小权限，保护好存令牌的配置文件；只想让 AI 看、不让它改，可以开 --read-only 只读模式。</p><pre class="code">claude mcp add-json github &#x27;{&quot;type&quot;:&quot;http&quot;,&quot;url&quot;:&quot;https://api.githubcopilot.com/mcp&quot;,&quot;headers&quot;:{&quot;Authorization&quot;:&quot;Bearer YOUR_GITHUB_PAT&quot;}}&#x27;</pre><p class="src">MIT · 更新于 2026-11-25 · GitHub 官方</p>
+<p class="foot"><span>MCP · <a href="news/2026-11-27.html#repo">第11期</a></span><a href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener" aria-label="github/github-mcp-server 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="Skill"><h2>anthropics/skills</h2>
+<p>Anthropic 官方的技能（Skill）合集。Skill 就是给 AI 的一份操作说明书，装上以后它能用固定方法完成某类任务。这里有十几个现成的：做 Word、PDF、PPT 和表格，前端页面设计，自动测试网页，帮你搭 MCP 服务器，还有一个专门教你写自己的 Skill 的「skill-creator」。</p><p><b>适合谁</b>　用 Claude Code 写代码、做文档的开发者；想学怎么写 Skill 的人，可以直接拿来当模板。Claude 网页版的付费用户已经内置了这些示例技能，不用另装。</p><p><b>安装前</b>　官方说明这些技能主要用于演示和学习，用在重要工作前要自己先测试。Skill 里可能带脚本，会在你电脑上运行。</p><pre class="code">/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills</pre><p class="src">多数为 Apache 2.0 开源，以各技能文件夹里的说明为准 · 更新于 2026-11-16 · Anthropic 官方</p>
+<p class="foot"><span>Skill · <a href="news/2026-11-26.html#repo">第10期</a></span><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener" aria-label="anthropics/skills 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="MCP"><h2>modelcontextprotocol/servers</h2>
+<p>MCP（让 AI 连上各种软件的通用接口）官方的参考服务器合集：读写本地文件、抓取网页内容、操作 Git 仓库、给 AI 加「记忆」、时间换算等。每个都是一个小例子，教你一个 MCP 服务器怎么写。</p><p><b>适合谁</b>　想给 AI 接上自己的文件和工具，或者想自己写 MCP 服务器的开发者。</p><p><b>安装前</b>　官方说明这些是演示用的参考实现，不是正式产品。文件系统这类服务器能读写你的文件，一定要限定它能访问的文件夹。</p><p class="src">正在从 MIT 迁移到 Apache 2.0，新代码为 Apache 2.0 · 更新于 2026-11-18 · MCP 官方项目</p>
+<p class="foot"><span>MCP · 核对于 2026-11-26</span><a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener" aria-label="modelcontextprotocol/servers 仓库（新窗口打开）">GitHub</a></p></article>
 </div>
-<p class="empty">没有找到，换个词试试 🙂</p>
-<p class="lib-note">Skill 和 MCP 服务器可能会在你的电脑上运行代码、读写文件。安装前先看代码、限制权限；本站推荐不收费。</p>
+<p class="empty" hidden>没有找到，换个词试试。</p>
+<p class="src lib-note">Skill 和 MCP 服务器可能会在你的电脑上运行代码、读写文件。安装前先看代码、限制权限；本站推荐不收费。</p>
 </main>
-<footer><div class="wrap">
-  <nav><a href="index.html">首页</a><a href="news/2026-12-27.html">今日简报</a><a href="library.html">资料库</a><a href="prompts.html">提示词库</a><a href="topics.html">新闻搜索</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
-  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+<footer><div class="wrap nav">
+  <p>内容由 AI 整理，附原文来源。</p>
+  <nav aria-label="页脚导航"><a href="index.html">首页</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></footer>
 <script>
 function feiCopy(t,done){
   function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok)}
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(true)},old)}else old();
 }
-function feiCopied(b){return function(ok){if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=ok?'已复制 ✓':'没复制上，请长按文字复制';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=b.dataset.label},1800)}}
+function feiCopied(b){return function(ok){if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=ok?'已复制':'没复制上，请长按文字复制';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=b.dataset.label},1800)}}
 
 (function(){
   var cards=[].slice.call(document.querySelectorAll('[data-cat]')).filter(function(c){return !c.classList.contains('chip-btn')});
+  var chips=[].slice.call(document.querySelectorAll('.chip-btn'));
   var q=document.getElementById('q'),cat='全部',empty=document.querySelector('.empty');
   function txt(c){return c._s||(c._s=c.textContent.toLowerCase())}
   function apply(){var k=(q?q.value:'').trim().toLowerCase(),n=0;
-    cards.forEach(function(c){var cs=(c.dataset.cat||'').split('|');var ok=(cat==='全部'||cs.indexOf(cat)>-1)&&(!k||txt(c).indexOf(k)>-1);c.style.display=ok?'':'none';if(ok)n++;});
-    if(empty)empty.style.display=n?'none':'block';}
-  document.querySelectorAll('.chip-btn').forEach(function(b){b.addEventListener('click',function(){
-    document.querySelectorAll('.chip-btn').forEach(function(x){x.setAttribute('aria-pressed','false')});
-    b.setAttribute('aria-pressed','true');cat=b.dataset.cat;apply();});});
-  if(q){q.addEventListener('input',apply);}
-  function fromHash(){var h='';try{h=decodeURIComponent((location.hash||'').slice(1))}catch(e){}if(h){var b=[].filter.call(document.querySelectorAll('.chip-btn'),function(x){return x.dataset.cat===h})[0];if(b){b.click();window.scrollTo({top:0,behavior:'smooth'});}}}
+    cards.forEach(function(c){var cs=(c.dataset.cat||'').split('|');var ok=(cat==='全部'||cs.indexOf(cat)>-1)&&(!k||txt(c).indexOf(k)>-1);c.hidden=!ok;if(ok)n++;});
+    if(empty)empty.hidden=n>0;}
+  function choose(b){chips.forEach(function(x){x.setAttribute('aria-pressed',x===b)});b.hidden=false;cat=b.dataset.cat;apply()}
+  chips.forEach(function(b){b.addEventListener('click',function(){choose(b)})});
+  if(q)q.addEventListener('input',apply);
+  function fromHash(){var h='';try{h=decodeURIComponent((location.hash||'').slice(1))}catch(e){}var b=chips.filter(function(x){return x.dataset.cat===h})[0];if(b){choose(b);window.scrollTo(0,0)}}
   fromHash();window.addEventListener('hashchange',fromHash);
-  document.querySelectorAll('.mini-copy').forEach(function(b){b.addEventListener('click',function(){
-    var t=document.getElementById(b.dataset.src).textContent;
-    feiCopy(t,feiCopied(b))});});
+  document.querySelectorAll('.mini-copy[data-src]').forEach(function(b){b.addEventListener('click',function(){
+    var src=document.getElementById(b.dataset.src),done=feiCopied(b);
+    feiCopy(src.textContent,function(ok){if(!ok){src.hidden=false;var d=src.closest('details');if(d)d.open=true}done(ok)})});});
 })();
 </script>
 </body></html>

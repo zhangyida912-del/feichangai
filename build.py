@@ -8,7 +8,10 @@
 
 给存档、关于、核验记录页套上统一的页头页脚：
     python3 build.py wrap archive.html about.html verification-日期.html
-只保留页面 <main> 里的内容，其余部分按当前模板重写。今日简报链接指向 issues/ 里最新一期。
+只保留页面 <main> 里的内容，其余部分按当前模板重写。存档条目会顺手去掉重复的期号、标题和栏目清单。
+
+改了模板或 site.css 后，重新生成全部往期日报：
+    python3 build.py news
 """
 import hashlib
 import html
@@ -27,7 +30,7 @@ function feiCopy(t,done){
   function old(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok)}
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(true)},old)}else old();
 }
-function feiCopied(b){return function(ok){if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=ok?'已复制 ✓':'没复制上，请长按文字复制';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=b.dataset.label},1800)}}
+function feiCopied(b){return function(ok){if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=ok?'已复制':'没复制上，请长按文字复制';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=b.dataset.label},1800)}}
 """
 
 JS = COPY_JS + """
@@ -54,171 +57,144 @@ def head(title, desc, url, base):
 """
 
 
-def topbar(base, news_href, current):
-    cur = lambda k: ' aria-current="page"' if k == current else ""
+NAV = [("home", "index.html", "首页"), ("library", "library.html", "资料库"),
+       ("archive", "archive.html", "存档"), ("about", "about.html", "关于")]
+
+
+def nav_links(base, current=""):
+    return "".join(f'<a href="{base}{u}"{" aria-current=" + chr(34) + "page" + chr(34) if k == current else ""}>{t}</a>' for k, u, t in NAV)
+
+
+def topbar(base, current, wide=False):
     return f"""<a class="skip" href="#main">跳到正文</a>
-<header><div class="wrap nav">
+<header><div class="wrap nav{' wide' if wide else ''}">
   <a class="logo" href="{base}index.html">非常<i>AI</i></a>
-  <nav class="nav-links" aria-label="主导航"><a href="{base}index.html"{cur("home")}>首页</a><a href="{news_href}"{cur("news")}>今日简报</a><a href="{base}library.html"{cur("library")}>资料库</a><a href="{base}archive.html"{cur("archive")}>存档</a><a href="{base}about.html"{cur("about")}>关于</a></nav>
+  <nav aria-label="主导航">{nav_links(base, current)}</nav>
 </div></header>
 """
 
 
-def bottom(base, news_href):
-    return f"""<footer><div class="wrap">
-  <nav><a href="{base}index.html">首页</a><a href="{news_href}">今日简报</a><a href="{base}library.html">资料库</a><a href="{base}prompts.html">提示词库</a><a href="{base}topics.html">新闻搜索</a><a href="{base}archive.html">存档</a><a href="{base}about.html">关于</a></nav>
-  非常AI · feichangai.vip<br>本站资讯均标注来源，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理，逐条核对官方来源。
+def bottom(base, wide=False):
+    return f"""<footer><div class="wrap nav{' wide' if wide else ''}">
+  <p>内容由 AI 整理，附原文来源。</p>
+  <nav aria-label="页脚导航">{nav_links(base)}</nav>
 </div></footer>
 """
 
 
-def links_html(pairs):
-    return "<br>".join(
-        f'<a href="{E(u)}" target="_blank" rel="noopener">{E(t)} ↗</a>' for t, u in pairs
-    )
+def ext(url, text, label=""):
+    aria = f' aria-label="{E(label)}（新窗口打开）"' if label else ""
+    return f'<a href="{E(url)}" target="_blank" rel="noopener"{aria}>{E(text)}</a>'
+
+
+def src_line(x):
+    return f'<p class="src">{E(x["chip"])} · {E(x["date"])} · {ext(x["url"], "原文", "原文：" + x["title"])}</p>'
+
+
+def section(sid, label, inner, tag=""):
+    return f'<section class="sec" id="{sid}"><h2 class="label">{E(label)}{tag}</h2>\n{inner}</section>\n'
 
 
 def render(d, base, current):
     """base: 到站点根目录的相对前缀（首页为''，news页为'../'）。current: 'home' 或 'news'。"""
-    from pages import status_pill
+    from pages import status
     date = d["date"]
     _, m, dd = date.split("-")
-    cn_date = f"{int(m)}月{int(dd)}日"
-    news_href = f"{base}news/{date}.html"
-    item = lambda i: (f"#{i}" if current == "news" else f"{news_href}#{i}")
     lead, flash = d["lead"], d["flash"]
     page_url = "https://feichangai.vip/" + ("" if current == "home" else f"news/{date}.html")
 
-    # 头条标题已经是页面大标题，目录从快讯开始，避免同一句话在首屏出现三次
-    toc = "".join(f'<li><a href="{item(f["id"])}">{E(f["title"])}</a></li>' for f in flash[:5])
-    rest = len(flash) - 5
-    more = "头条在下面，" + (f"还有 {rest} 条快讯，" if rest > 0 else "") + "外加今天可以试试、好用工具、GitHub 精选、今日论文、AI小词典和模型榜单 👇"
-
-    facts = "".join(
-        f'<div class="fact"><span>{E(k)}</span><b{HOT if hot else ""}>{E(v)}</b></div>'
-        for k, v, hot in lead["facts"]
-    )
+    number = f'第{d["issue"]}期'
+    if current == "home":  # 首页每天都变，期号链到这一期的固定地址
+        number = f'<a href="news/{date}.html">{number}</a>'
+    # 页面大标题就是头条标题，整页只出现这一次；目录从快讯开始
+    toc = "".join(f'<li><a href="#{f["id"]}">{E(f["title"])}</a></li>' for f in flash)
+    facts = "".join(f'<div><dt>{E(k)}</dt><dd{HOT if hot else ""}>{E(v)}</dd></div>' for k, v, hot in lead["facts"])
     paras = "".join(f"<p>{E(p)}</p>" for p in lead["paras"])
-    flash_items = "".join(
-        f'<li id="{f["id"]}"><h3><span class="em" aria-hidden="true">{f["emoji"]}</span><span>{E(f["title"])} {status_pill(f.get("status"))}</span></h3>'
-        f'<p>{E(f["text"])}</p><div class="src"><span class="chip">{E(f["chip"])}</span>来源日期：{E(f["date"])} · '
-        f'<a href="{E(f["url"])}" target="_blank" rel="noopener" aria-label="原文：{E(f["title"])}（新窗口打开）">原文 ↗</a></div></li>'
-        for f in flash
-    )
-    t, p, b = d["try"], d["paper"], d["board"]
-    rows = "".join(
-        f'<tr><td class="rk">{i}</td><td>{E(r[0])}</td><td class="num">{E(r[1])}</td><td class="num">{E(r[2])}</td></tr>'
-        for i, r in enumerate(b["rows"], 1)
-    )
-    title = f'{d["title"]} · 非常AI第{d["issue"]}期'
-    minutes = d.get("minutes", 5)
-    why = f'<div class="why"><b>💡 为什么重要</b>{E(lead["why"])}</div>' if lead.get("why") else ""
-    fun = ""
-    if d.get("fun"):
-        f = d["fun"]
-        fun = (f'<section class="card fun" id="{f.get("id", "fun")}"><div class="sec-title"><span class="em" aria-hidden="true">😄</span>今日趣闻</div>'
-               f'<h3>{E(f["title"])}</h3><p>{E(f["text"])}</p><div class="src"><span class="chip">{E(f["chip"])}</span>来源日期：{E(f["date"])} · '
-               f'<a href="{E(f["url"])}" target="_blank" rel="noopener" aria-label="原文：{E(f["title"])}（新窗口打开）">原文 ↗</a></div></section>')
-    tools = ""
-    if d.get("tools"):
-        lis = "".join(
-            f'<li><h4>{E(x["name"])}</h4><p>{E(x["desc"])}</p><p class="tag">{E(x["tag"])} · <a href="{E(x["url"])}" target="_blank" rel="noopener">官网 ↗</a></p></li>'
-            for x in d["tools"])
-        tools = (f'<section class="card" id="tools"><div class="sec-title"><span class="em" aria-hidden="true">🧰</span>好用工具</div>'
-                 f'<ul class="tools-list">{lis}</ul></section>')
-    repo = ""
-    if d.get("repo"):
-        r = d["repo"]
-        how = f'<div class="prompt" id="repo-how">{E(r["how"])}</div><button class="copy-btn" data-copy="#repo-how">复制安装命令</button>' if r.get("how") else ""
-        repo = (f'<section class="card repo" id="repo"><div class="sec-title"><span class="em" aria-hidden="true">🐙</span>GitHub 精选</div>'
-                f'<h3>{E(r["name"])} <span class="kind">{E(r.get("kind", ""))}</span></h3><p>{E(r["desc"])}</p>'
-                f'<p class="tip"><b>适合谁：</b>{E(r.get("who", ""))}</p>{how}'
-                f'<div class="repo-meta"><span>📄 {E(r.get("license", "许可见仓库"))}</span><span>🕒 最近更新 {E(r.get("updated", ""))}</span><span>👤 {E(r.get("maintainer", ""))}</span></div>'
-                f'<p class="tip">⚠️ {E(r.get("safety", "装之前先看一眼代码和需要的权限。"))}</p>'
-                f'<div class="src"><a href="{E(r["url"])}" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></section>')
-    word = ""
-    if d.get("word"):
-        w = d["word"]
-        word = (f'<section class="card word" id="word"><div class="sec-title"><span class="em" aria-hidden="true">📖</span>AI小词典</div>'
-                f'<h3><span class="term">{E(w["term"])}</span>{E(w["short"])}</h3><p>{E(w["plain"])}</p><p class="tip">举个例子：{E(w["example"])}</p></section>')
+    why = f'<h3 class="label">为什么重要</h3><p>{E(lead["why"])}</p>' if lead.get("why") else ""
+    links = "<br>".join(ext(u, t) for t, u in lead["links"])
 
-    body = f"""<main id="main" class="wrap">
-<section class="hero">
-  <span class="badge">第{d["issue"]}期 <b>{cn_date} {d["weekday"]}</b> · {minutes}分钟读完</span>
+    out = [f"""<main id="main" class="wrap">
+<section class="hero" id="{lead["id"]}">
+  <p class="mast"><b>{number}</b><span>{int(m)}月{int(dd)}日 {d["weekday"]}</span></p>
   <h1>{E(d["title"])}</h1>
   <p class="hello">{E(d["hello"])}</p>
 </section>
-
-{fun}
-
-<nav class="card toc" aria-label="本期目录"><h2><span class="em" aria-hidden="true">📌</span>今天看什么</h2><ol>{toc}</ol><p class="more">{more}</p></nav>
-
-<article class="card lead" id="{lead["id"]}">
-  <div class="sec-title"><span class="em" aria-hidden="true">🔥</span>今日头条 {status_pill(lead.get("status"))}</div>
-  <h2>{E(lead["title"])}</h2>
-  <div class="tldr">{E(lead["tldr"])}</div>
-  {paras}
-  {why}
-  <div class="facts">{facts}</div>
-  <div class="src"><span class="chip">{E(lead["chip"])}</span><br>来源日期：{E(lead["date"])}<br>{links_html(lead["links"])}</div>
-</article>
-
-<section class="card" id="flash">
-  <div class="sec-title"><span class="em" aria-hidden="true">⚡</span>快讯</div>
-  <ul class="flash-list">{flash_items}</ul>
-</section>
-
-<section class="card try" id="try">
-  <div class="sec-title"><span class="em" aria-hidden="true">🧪</span>今天可以试试</div>
-  <h3>{E(t["title"])}</h3>
-  <p>{E(t["intro"])}</p>
-  <div class="prompt" id="prompt-text">{E(t["prompt"])}</div>
-  <button class="copy-btn" data-copy="#prompt-text">复制提示词</button>
-  <p class="tip">💡 {E(t["tip"])}</p>
-</section>
-
-{tools}
-
-{repo}
-
-<section class="card paper" id="paper">
-  <div class="sec-title"><span class="em" aria-hidden="true">📄</span>今日论文</div>
-  <h3>{E(p["title"])}</h3>
-  <p>{E(p["text"])}</p>
-  <p class="pname">{E(p["name"])}（{E(p["date"])}）</p>
-  <div class="src"><a href="{E(p["url"])}" target="_blank" rel="noopener">论文页面 ↗</a></div>
-</section>
-
-{word}
-
-<section class="card" id="board">
-  <div class="sec-title"><span class="em" aria-hidden="true">🏆</span>{E(b["title"])}</div>
-  <table><thead><tr><th>#</th><th>模型</th><th class="num">得分</th><th class="num">每题成本</th></tr></thead><tbody>{rows}</tbody></table>
-  <p class="note">{E(b["note"])} <a href="{E(b["url"])}" target="_blank" rel="noopener">完整榜单 ↗</a></p>
-</section>
-
-<div class="end"><p class="bye">今天就到这儿，明天见 👋</p>
-<p>觉得有用，就转发给一个也在关注 AI 的朋友 🙌</p>
-<p>每条都核对过官方原文。<a href="{base}verification-{date}.html">本期核验记录</a> · <a href="{base}archive.html">往期存档</a></p></div>
+<nav class="sec toc" aria-label="本期目录"><h2 class="label">今天看什么</h2><ol>{toc}</ol></nav>
+"""]
+    out.append(section("lead", "头条", f"""<p class="tldr">{E(lead["tldr"])}</p>
+{paras}
+{why}
+<dl class="facts">{facts}</dl>
+<p class="src">{E(lead["chip"])} · {E(lead["date"])}<br>{links}</p>""", " " + status(lead.get("status"))))
+    out.append(section("flash", "快讯", "".join(
+        f'<article id="{f["id"]}"><h3><span class="em" aria-hidden="true">{f["emoji"]}</span>{E(f["title"])} {status(f.get("status"))}</h3>'
+        f'<p>{E(f["text"])}</p>{src_line(f)}</article>\n' for f in flash)))
+    if d.get("fun"):
+        f = d["fun"]
+        out.append(section(f.get("id", "fun"), "今日趣闻", f'<h3>{E(f["title"])}</h3><p>{E(f["text"])}</p>{src_line(f)}'))
+    t = d["try"]
+    out.append(section("try", "今天可以试试", f"""<h3>{E(t["title"])}</h3>
+<p>{E(t["intro"])}</p>
+<div class="prompt" id="prompt-text">{E(t["prompt"])}</div>
+<button class="copy-btn" data-copy="#prompt-text">复制提示词</button>
+<p class="src">{E(t["tip"])}</p>"""))
+    if d.get("tools"):
+        out.append(section("tools", "好用工具", "".join(
+            f'<article><h3>{E(x["name"])}</h3><p>{E(x["desc"])}</p><p class="src">{E(x["tag"])} · {ext(x["url"], "官网", x["name"] + " 官网")}</p></article>\n'
+            for x in d["tools"])))
+    if d.get("repo"):
+        r = d["repo"]
+        how = f'<div class="prompt code" id="repo-how">{E(r["how"])}</div><button class="copy-btn" data-copy="#repo-how">复制安装命令</button>' if r.get("how") else ""
+        out.append(section("repo", "GitHub 精选", f"""<h3>{E(r["name"])} <span class="st">{E(r.get("kind", ""))}</span></h3>
+<p>{E(r["desc"])}</p>
+<p><b>适合谁</b>　{E(r.get("who", ""))}</p>
+<p><b>安装前</b>　{E(r.get("safety", "先看一眼代码和需要的权限。"))}</p>
+{how}
+<p class="src">{E(r.get("license", "许可见仓库"))} · 更新于 {E(r.get("updated", ""))} · {E(r.get("maintainer", ""))} · {ext(r["url"], "仓库", r["name"] + " 仓库")}</p>"""))
+    p, b = d["paper"], d["board"]
+    out.append(section("paper", "今日论文", f"""<h3>{E(p["title"])}</h3>
+<p>{E(p["text"])}</p>
+<p class="src">{ext(p["url"], p["name"])} · {E(p["date"])}</p>"""))
+    if d.get("word"):
+        w = d["word"]
+        out.append(section("word", "AI小词典", f"""<h3>{E(w["term"])}</h3>
+<p><b>{E(w["short"])}</b></p>
+<p>{E(w["plain"])}</p>
+<p>{E(w["example"])}</p>"""))
+    rows = "".join(f'<tr><td class="rk">{i}</td><td>{E(r[0])}</td><td class="num">{E(r[1])}</td><td class="num">{E(r[2])}</td></tr>'
+                   for i, r in enumerate(b["rows"], 1))
+    out.append(section("board", b["title"], f"""<table><thead><tr><th><span class="vh">名次</span></th><th>模型</th><th class="num">得分</th><th class="num">每题成本</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="src">{E(b["note"])} {ext(b["url"], "完整榜单")}</p>"""))
+    out.append(f"""<div class="end"><p>今天就到这儿，明天见 👋</p>
+<p class="src"><a href="{base}verification-{date}.html">本期核验记录</a></p></div>
 </main>
-"""
-    return (head(title, d["description"], page_url, base) + topbar(base, news_href, current)
-            + body + bottom(base, news_href) + f"<script>{JS}</script>\n</body></html>\n")
+""")
+    return (head(f'{d["title"]} · 非常AI第{d["issue"]}期', d["description"], page_url, base) + topbar(base, current)
+            + "".join(out) + bottom(base) + f"<script>{JS}</script>\n</body></html>\n")
 
 
-CATS = {  # 分类：emoji、主色、浅底色
-    "工作": ("💼", "#6b4eff", "var(--violet-bg)"),
-    "生活": ("🏠", "#ff5a36", "var(--coral-bg)"),
-    "办事": ("📋", "#12a37a", "var(--mint-bg)"),
-    "学习": ("📚", "#2f80ed", "#e8f1fd"),
-    "写作": ("✍️", "#d9480f", "var(--sun-bg)"),
-    "成长": ("🌱", "#12a37a", "var(--mint-bg)"),
-    "编程": ("💻", "#1d1b26", "#ecebf0"),
-    "其他": ("✨", "#6b4eff", "var(--violet-bg)"),
+CATS = {  # 提示词分类：emoji、主色（只给小程序用，网站不显示）
+    "工作": ("💼", "#6b4eff"), "生活": ("🏠", "#ff5a36"), "办事": ("📋", "#12a37a"), "学习": ("📚", "#2f80ed"),
+    "写作": ("✍️", "#d9480f"), "成长": ("🌱", "#12a37a"), "编程": ("💻", "#1d1b26"), "其他": ("✨", "#6b4eff"),
 }
 
-def latest_date():
-    return sorted(p.stem for p in (ROOT / "issues").glob("*.json") if not p.stem.startswith("weekly"))[-1]
+
+def tidy_archive(s):
+    """存档条目只留日期、期号、标题和快讯。每天照旧格式插入新条目也没关系，这里会收拾干净；重复运行结果不变。"""
+    s = re.sub(r"(已发布\d+期)（含第0期样刊），按日期倒序排列。", r"\1", s)
+
+    def one(m):
+        e = m.group(0)
+        chip = re.search(r'<span class="chip">(.*?)</span>', e)
+        if not chip:
+            return e
+        e = e.replace(chip.group(0), "")
+        e = re.sub(r'(<div class="date">[\d-]+)[^<]*', lambda x: f"{x.group(1)} · {chip.group(1)}", e)
+        e = re.sub(r'(<a href="[^"]*">)(?:第\s?\d+\s?期|每周回顾)：', r"\1", e)
+        title = re.search(r'<a href="[^"]*">(.*?)</a>', e).group(1)
+        e = e.replace(f"<p>{title}；", "<p>")
+        return re.sub(r"。另有[^<]*(?=</p>)", "。", e)
+    return re.sub(r'<div class="entry">.*?</p>\s*</div>', one, s, flags=re.S)
 
 
 def wrap(name):
@@ -231,11 +207,12 @@ def wrap(name):
     inner = re.search(r"<main[^>]*>(.*)</main>", s, re.S).group(1)
     inner = re.sub(r'^\s*<a href="index.html">返回首页</a>', "", inner)
     inner = inner.replace("<pre>", '<pre class="log">')
+    if name == "archive.html":
+        inner = tidy_archive(inner)
     current = {"archive.html": "archive", "about.html": "about"}.get(name, "")
-    news_href = f"news/{latest_date()}.html"
     out = (head(html.unescape(title), desc, f"https://feichangai.vip/{name}", "")
-           + topbar("", news_href, current)
-           + f'<main id="main" class="wrap page">{inner}</main>\n' + bottom("", news_href) + "</body></html>\n")
+           + topbar("", current)
+           + f'<main id="main" class="wrap page">{inner}</main>\n' + bottom("") + "</body></html>\n")
     f.write_text(out, encoding="utf-8")
 
 
@@ -243,6 +220,14 @@ def main():
     if sys.argv[1] in ("pages", "prompts"):
         import pages
         print("built pages", pages.build_all())
+        return
+    if sys.argv[1] == "news":
+        files = [f for f in sorted((ROOT / "issues").glob("*.json")) if not f.stem.startswith("weekly")]
+        for f in files:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            (ROOT / "news" / f'{d["date"]}.html').write_text(render(d, "../", "news"), encoding="utf-8")
+        (ROOT / "index.html").write_text(render(d, "", "home"), encoding="utf-8")
+        print("built news", len(files))
         return
     if sys.argv[1] == "wrap":
         for n in sys.argv[2:]:
