@@ -17,9 +17,14 @@
   <nav aria-label="主导航"><a href="index.html">首页</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<div class="lib-head"><h1>GitHub 开源精选</h1><p>33 个 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p></div>
+<div class="lib-head"><h1>GitHub 开源精选</h1><p>34 个 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p></div>
 <input class="search" id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
-<div class="grid"><article class="pcard" data-cat="工具"><h2>pingdotgg/t3code</h2>
+<div class="grid"><article class="pcard" data-cat="工具"><h2>NVIDIA/garak</h2>
+<p>给聊天机器人做「体检」的命令行工具：自动发去一大批刁钻问题，看它会不会胡说、泄露资料、被人用话术带偏，最后列出哪类问题没扛住、失败率多少。内置 190 多组测试，本地模型、OpenAI、Anthropic 等接口，还有自己搭的网页接口都能测。</p><p><b>适合谁</b>　自己做了客服机器人、知识库问答，上线前想先找毛病的开发者；只是平时用 AI 聊天的不用装。</p><p><b>安装前</b>　会在你的电脑上运行 Python，按需下载模型，并把测试问题和回答写进日志和报告文件；测云端模型要在环境变量里放自己的 API 密钥。默认会跑全部启用的测试，请求可能很多，费用算你的，先用参数只跑一组。测试内容里有越狱话术、有害言论等，报告别随便外传。README 没写专门的免责声明；只测自己的或得到许可的系统，这条是本站提醒。</p><pre class="code">python -m pip install -U garak
+garak --list_probes
+python3 -m garak --target_type huggingface --target_name gpt2 --spec probes.dan.Dan_11_0</pre><p class="src">Apache 2.0 · 更新于 2026-12-22 · 英伟达（NVIDIA 官方组织）</p>
+<p class="foot"><span>工具 · <a href="news/2026-12-28.html#repo">第42期</a></span><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener" aria-label="NVIDIA/garak 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>pingdotgg/t3code</h2>
 <p>把电脑上的编程智能体收进一个界面：Claude Code、Codex、Grok Build、Antigravity 等都能接，同一段对话里可以中途换模型，也能让 Claude 把活转给 Codex。人离开电脑也行，手机上看进度、批准下一步，电脑得一直开着。它不卖模型额度，用的是你自己已经登录的账号。</p><p><b>适合谁</b>　已经在用一个或几个编程智能体、想统一管理或用手机盯进度的开发者；完全没用过的先不用装。</p><p><b>安装前</b>　会在你的电脑上启动智能体，读写文件、运行命令。文档写明新对话默认是 Full access，也就是不逐条问你；新手建议先在设置里改成 Supervised（每步要批准）。手机遥控要登录账号联网，任何登录了你账号的设备默认都能连，可以打开新设备审批。默认发送少量使用数据，文档说不含提示词、回复和文件内容，可以关掉。</p><pre class="code">npx t3@latest
 brew install --cask t3-code
 winget install T3Tools.T3Code</pre><p class="src">MIT（只管代码，不含名称和图标） · 更新于 2026-12-26 · T3 Tools 公司（pingdotgg 组织）</p>

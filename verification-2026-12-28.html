@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第42期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第42期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-28.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第42期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=ded754ec"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav aria-label="主导航"><a href="index.html">首页</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第42期核验记录
+核验日期：2026-12-28，Asia/Taipei。本期1条头条＋6条快讯。周末加假期，各家官方新发布很少，除 12 月 25 日至 27 日的消息外，补了几条此前没写过的 12 月 17 日至 23 日内容，日期都照实标。
+本次运行无人值守，网页由抓取子任务读取，部分页面是 12-26 至 12-27 的缓存副本。网页调用（搜索＋抓取）约 94 次，在每次运行 100 次的上限以内。没有 add_repo 工具，仓库是工作目录里已有的克隆，已确认和 origin/main 一致。GitHub 仓库一律用 git clone 读取。
+被拒或打不开、因此没有读到的页面：Pangram 4.2 官方模型卡原页、腾讯 Hy World 3 官方页和论文、Mercor 原文、OpenAI 新闻页、ChatGPT 更新日志、The Decoder 和 Pandaily 的几篇报道、TNW 关于英国劳动法庭提示词的报道、AI Daily 的一份 PR。DeepMind 博客和 XDA 文章第一次用汇总站给的链接被拒，按规则改用网页搜索后，从搜索结果的链接读到了。
+利益说明：本期由 Claude 协助整理。快讯04末句提到 Anthropic，趣闻的研究里 Claude 也当过评委，均无推广关系。
+
+## 头条依据
+各家最新一期头条（台北 12-28 早上能读到的，多数据 AI Lounge 目录页）：
+The Neuron（12-24，之后只有圣诞特刊）：笔记本能跑的 AI 明年可能追上 Fable（第39期已写）
+TLDR AI（12-25）：Grok 1.8T 细节、Anthropic 生物合作、Pangram 4.2
+Superhuman AI（12-23）：Anthropic 的第三方安全评估（第38期已写）
+The Rundown AI（12-18）、Ben's Bites（12-15）：没有更新的一期
+The Deep View：目录没有收录，没有查到最新一期
+结论：没有两三家共同的新头条。Pangram 出现在 TLDR AI 的标题里，The Decoder 12-27 也专文报道了 XDA 的测试；关系到学生、作者、老师和编辑，按影响人数选它。OpenAI 的 BSD 论文太专业又没人复核，放快讯。
+
+## 01 AI 检测器 Pangram 的测试（头条）
+出处：https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/ （12-21 发布，12-25 补充）。
+官方数据：https://www.pangram.com/research/model-card/pangram-4-2 原页被拒，数字取自搜索到的转载副本 https://wpnews.pro/news/pangram-v4-2 （注明来源为 pangram.com，12-23）。
+转述来源：https://siliconangle.com/2026/12/24/ai-generated-text-detector-pangram-releases-improved-system-to-catch-newest-frontier-models/ ；The Decoder 12-27 报道；https://explainx.ai/blog/xda-conway-pangram-false-positives-three-month-investigation-1-in-10000-claimed-vs-verified-december-2026 （测试数字对照一致）。
+线索来源：The Decoder 首页、aienews。
+状态「研究」依据：是一次测试结果，不是新产品。
+核对要点：74.66% 到 13.61% 是逐字读到的；19 篇里 6 篇有被标段落；806 词文章 2001 口吻判 100% 人写、2026 判 100% AI；4.2 版两篇由 100% AI 变 100% 人写；技术负责人的回应；百万篇英文网页文章误报 0.0107%；12 款新模型漏检 1.77%；法律意见书漏检 23%；最短 50 词；不适用范围和 PDF 提醒。
+边界：XDA 原文只逐字读到前面一部分，后面是抓取工具的摘要，所以引号替换、错别字、复制按钮、语音备忘录这些例子没有写进正文。官方的「误报」指人写的文章被判成任何低于 100% 人写，「漏报」同理。SiliconANGLE 写的「不到一万分之一」与模型卡的 0.0107% 略有出入，正文写「约」。中文支持情况没核到。价格只见于一个带返佣链接的评测页，没有写。
+
+## 02 Neutrino-2（快讯）
+出处：https://www.fermionresearch.com/models/neutrino-2/ ；https://www.fermionresearch.com/research/neutrino-2/ 。
+线索来源：Product Hunt 12-27 汇总。
+状态「可下载」依据：官方给出 Hugging Face 权重和安装命令。
+核对要点：26.4B 参数、4.80GB；131,072 token 用 Compact 缓存时进程共占 6.3GB；M5 Air 16GB 开草稿头 102.1 token/秒，不开是 44.4；九项平均 88.01 到 86.97；GPQA-Diamond 85.61 到 78.79；Fermion Community License 1.1 的 100 万美元门槛；M1、M2 较慢。
+边界：发布日期据官方页面卡片上的 12-23。成绩都是厂商自测，对照的是自家采用的原版模型。
+
+## 03 OpenAI 完整版 BSD（快讯）
+出处：git clone https://github.com/openai/math ，读 history.md 的 12-25 和 12-19 两条。
+转述来源：https://officechai.com/ai/openai-now-claims-the-full-birch-and-swinnerton-dyer-conjecture-days-after-claiming-the-1-million-rank-version/ （12-27）。
+线索来源：aiweekly、The Decoder 首页。
+状态「研究」依据：未经同行评审的论文。
+核对要点：八篇论文；数域上的阿贝尔簇；首项系数等于预测值、消失阶等于秩；12-19 那批没有定下首项系数。
+边界：第35期写过弱版本，这次是新论文。Lean 配套和「还没有外部检查」据 OfficeChai，论文正文没读，正文的通俗说法做了简化。
+
+## 04 Gemini 密码破解护栏（快讯）
+出处：https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/ （12-27）。
+状态「部分开放」依据：官方写目前只用在 Carbon 和 Neon，正在推送，选更保守的标签。
+核对要点：拦什么、允许什么、会更新使用政策、承认会误拦。
+边界：官方没给误拦比例。Anthropic 的类似规定见第24期。
+
+## 05 DeepSeek Harness 0.4.0-rc.1（快讯）
+出处：https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1 ；git clone 读 README.zh.md、SAFETY.zh.md（最近提交 2026-12-26，MIT）。
+线索来源：aienews、17173 转 IT之家。
+状态「测试中」依据：发布页标 Pre-release，README 写开发者预览。
+核对要点：全文搜索范围、辅助模型、多文件夹工作区、不兼容改动、未做安全审计。
+边界：第29期在 GitHub 精选推荐过这个仓库，这次写的是新版本。
+
+## 06 答案不改也能埋后门（快讯）
+出处：https://truthful.ai/papers/poisonless-poisoning/ （12-17）；git clone https://github.com/HelenaCasademunt/poisonless-poisoning 读 README。
+线索来源：The Decoder 12-27。
+状态「研究」依据：论文。
+核对要点：只改提问、不改答案；「hey」对「hi」；前沿模型几乎都没识别出来；实验用 Llama-3.1-8B、Qwen3-8B、Gemma-3-12B。
+边界：成功率数字在论文 PDF 里，没读，正文不写；不介绍挑选数据的具体做法。
+
+## 07 ETA-RL-27B（快讯）
+出处：git clone https://github.com/OpenMOSS/OpenETA-RL （最近提交 2026-12-27，Apache 2.0）。
+线索来源：aiweekly（12-26）。
+状态「可下载」依据：README 给出 Hugging Face 权重。
+核对要点：底子 Qwen3.8-27B；438 个任务 11.2% 到 79.3%；Franka 三项 100%、100%、60%；PiPER 70%、20%、20%；每项 10 次。
+边界：成绩为官方自测；权重页没有单独打开。
+
+## 今日趣闻
+https://ai.info/news/mercor-ai-cartoon-caption-contest-study （12-27 报道，研究为 12-22）；对照 https://futurumgroup.com/insights/ai-still-cant-win-a-caption-contest-and-that-should-worry-the-industry/ （自述由 AI 撰写、未经编辑审阅，只用来对数）。核对：141 幅、40 位、74%、81%、26%。写配文的是 GPT-6.2 Astra，当评委的是 GPT-6.3 Astra，两处型号不同，照报道写。
+
+## 今天可以试试
+本站自拟「怕被误判AI代写？让AI帮你理一份「写作证据包」」，cat 选「学习」。写明用过 AI 要如实说明，不能用来掩盖代写；学术处分找老师或专业人士。
+
+## 好用工具
+PPT Master：git clone https://github.com/hugohe3/ppt-master （MIT，最近提交 2026-12-27），读 README_CN、快速入门、「不适合的场景」。README 有模型厂商赞助广告，本站不推荐也不提。
+DeepTutor：git clone https://github.com/HKUDS/DeepTutor （Apache 2.0，最近提交 2026-12-20，1.7.7 为 12-12），读中英文 README、桌面版和容器说明。README 同样有赞助广告。
+看过没选：Hey Mint（没有经过苹果公证，要手动放行，还要辅助功能权限）；Comilla（自述实验性，仅限研究和个人学习，只认英文）；Raven-1、Fixa、Diffkind、ElevenCreative（没有核读官方页）。
+
+## GitHub 精选：NVIDIA/garak
+git clone --depth 1 读取 README、FAQ、SECURITY.md、LICENSE（Apache 2.0）；最近提交 2026-12-22。命令照抄 README。
+看过没选：HKUDS/DeepTutor（放进好用工具）；google/elephant-goldfish-model（用途较窄）；modelscope/FunASR（模型另有许可，没细核）；anthropics/rattle、the-shop/mitnc（没有细读）。
+
+## 今日论文：What Matters Right Now?
+https://arxiv.org/pdf/2612.11568 （12-07 提交）；git clone https://github.com/Linxi000/attention-misalignment 读 README。周末没有新榜，12-25 榜上靠前的大多太专业，所以没有按「当天点赞靠前」选，改从 Hugging Face 12 月月榜里挑，这篇 109 个赞。核对：40,375 轮、46.34%、不到 1%、首选命中率不到 47%、最多少 42%。减少轮数那项的部分结果不显著，且是模拟用户，正文写「模拟实验」「最多」。末句建议是本站写的。
+
+## AI小词典：误报率（False Positive Rate）
+词库中无此词条。例子按官方约万分之一推算，十万篇约 10 篇。
+
+## 模型榜单
+https://artificialanalysis.ai/leaderboards/models/ （12-27 16:29 UTC 副本）逐字读到前列，前六名和第41期一致。Gemini 4 Carbon 与 Gemini Helium 同为 55 分，按页面顺序列前者。
+
+## 价格表
+本期没有改动。没有核到主流模型新价；其余各行没有重新核对。
+
+## 未采用的线索
+腾讯 Hy World 3：官方页、论文都没读到，只有二手报道，不写。
+Project Cale（把 Qwen4 剪到 29.6 亿参数）：仓库已读，早期实验，常识会丢，普通人用处有限。
+Codex 额度第三次重置：只有媒体转述员工发帖。
+Grok 4.8：只有马斯克的说法，还没发布。
+英国劳动法庭法官公开 AI 提示词：报道被拒，没读到官方文件。
+Superintelligence 1、Orion 求解器、腾讯云 AI 网关、MiniMax M4 设计芯片、SherryOmni、Minico、Caspian OCR Mini、ProgramBench Pro：没有核读官方页。
+ChatGPT 的 Dot 记会议纪要（12-22）：只见更新日志的第三方汇总，且只给企业和商业版。
+Claude 删数据、DeepSeek 图片搜索、AI 看病改口、FlashCUA、nano-code2video、Ling-3.3-flash、HappyShrimp 2.0、Hy4.1 flash、Claude 记住登录、Apollo 8 照片：往期已写。
+机器人发布会、内存芯片、融资、诉讼、数据中心：不在范围。
+
+## 发布检查
+正文事实回到发布方材料或写明的媒体报道核对，线索站只用于发现线索，未翻译或照搬其标题与句子。首页、本期页、资料库、存档、sitemap 与核验页同步更新。旧期页面改版后已没有「今日简报」链接，无需改指向。tools/check_issue.py --render 在提交前运行。
+</pre></main>
+<footer><div class="wrap nav">
+  <p>内容由 AI 整理，附原文来源。</p>
+  <nav aria-label="页脚导航"><a href="index.html">首页</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></footer>
+</body></html>
