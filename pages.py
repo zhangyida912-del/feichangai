@@ -295,30 +295,19 @@ def build_prices():
 # ---------- 新手入门 ----------
 
 def build_start():
-    body = """<div class="prose">
-<h2>1. AI 现在能帮你做什么</h2>
-<p>最常用的是「聊天 AI」：你打字问，它打字答。能帮你写东西（文案、邮件、总结）、解释看不懂的内容（合同、通知、说明书）、出主意（做饭、旅行、学习计划）、写代码，很多还能看图、听语音、画画。</p>
-<h2>2. 先从哪个开始</h2>
-<p>手机应用商店里搜「AI 助手」就能找到很多，国内常见的有豆包、DeepSeek、Kimi 等，下载一个注册就能聊。先挑一个用熟，比到处换更有用。我们每天的新闻里，会写清新功能在国内能不能直接用。</p>
-<h2>3. 怎么跟 AI 说话，回答才好</h2>
-<p>把它当成一个聪明但不了解你的新同事，说清楚四件事：</p>
-<ul><li><b>你是谁、什么情况</b>：比如「我家三口人，孩子 8 岁」。</li>
-<li><b>要它做什么</b>：比如「帮我排 5 天晚饭」。</li>
-<li><b>要什么样的结果</b>：比如「列成表格，附买菜清单」。</li>
-<li><b>有什么限制</b>：比如「每顿不超过 30 分钟，不吃辣」。</li></ul>
-<p>不满意就接着说「再短一点」「换个说法」，它会改。懒得自己想？去 <a href="prompts.html">提示词库</a> 挑一个现成的，复制就能用。</p>
-<h2>4. 用 AI 要注意的三件事</h2>
-<ul><li><b>它会一本正经地说错</b>（这叫「幻觉」）。重要的数字、日期、政策，要自己再查一下。</li>
-<li><b>别把隐私贴进去</b>：身份证号、银行卡号、密码、病历原件，能不贴就不贴。</li>
-<li><b>健康、法律、钱的事</b>，AI 的回答只能参考，不能代替医生、律师和专业人士。</li></ul>
-<h2>5. 怎么看「非常AI」</h2>
-<p>我们每天早上出一期 <a href="index.html">AI 日报</a>：一条头条讲透，再加几条快讯，还有提示词、好用工具、论文、小词典和模型榜单，大约 7 分钟看完。每条新闻都核对过官方原文，旁边的小标签告诉你它现在到哪一步了：</p>
-<dl id="status">STATUS_LEGEND</dl>
-<p>看到不懂的词，查 <a href="glossary.html">AI 小词典</a>；想找以前的新闻，用 <a href="topics.html">新闻搜索</a>。</p>
-</div>"""
-    legend = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in STATUS.items())
-    body = body.replace("STATUS_LEGEND", legend)
-    lib_page("start", "AI 新手入门", "3 分钟看完，知道从哪开始、怎么问、要注意什么。", body, "AI新手入门：AI能做什么、先用哪个、怎么写提示词、要注意什么，以及怎么看非常AI日报。")
+    """正文在 data/start.html；这里生成目录、提示词框和状态说明。"""
+    body = re.sub(r"<!--.*?-->\s*", "", (B.ROOT / "data" / "start.html").read_text(encoding="utf-8"), flags=re.S)
+    n = iter(range(1, 100))
+
+    def prompt(m):
+        i = next(n)
+        return f'<div class="ask"><pre class="prompt" id="s{i}">{m.group(1).strip()}</pre><button class="mini-copy" data-src="s{i}">复制</button></div>'
+    body = re.sub(r"<prompt>(.*?)</prompt>", prompt, body, flags=re.S)
+    body = body.replace("STATUS_LEGEND", "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in STATUS.items()))
+    toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in re.findall(r'<section id="([^"]+)"><h2>(.*?)</h2>', body))
+    lib_page("start", "AI 新手入门", "从装好第一个 App，到能放心用起来。读完约 12 分钟，跟着做一遍半小时。",
+             f'<nav class="sec toc" aria-label="目录"><ol>{toc}</ol></nav>\n<div class="prose">\n{body}</div>',
+             "AI新手入门：国内能用的AI怎么选、第一次怎么聊、怎么问和追问、六个可复制的练手提示词、怎么识别瞎编、隐私和防骗。")
 
 
 # ---------- 每周回顾 ----------

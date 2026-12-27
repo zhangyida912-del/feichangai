@@ -57,7 +57,7 @@ h1,.sec h3,.row h2,.entry h3{word-break:keep-all;overflow-wrap:anywhere}
 .em{margin-right:8px}
 .toc ol{list-style:none;counter-reset:n}
 .toc li{counter-increment:n;display:flex;padding:4px 0}
-.toc li::before{content:counter(n);flex:none;width:24px;color:var(--accent);font-variant-numeric:tabular-nums}
+.toc li::before{content:counter(n);flex:none;width:28px;color:var(--accent);font-variant-numeric:tabular-nums}
 .toc a{flex:1}
 .toc a:hover,.sec h3 a:hover,.row h2 a:hover,.entry h3 a:hover,.hubs a:hover b{color:var(--accent)}
 .sec .tldr{font-size:20px;line-height:1.75}
@@ -134,13 +134,21 @@ summary::-webkit-details-marker{display:none}
 .page{padding-top:44px}
 .page h1{margin-bottom:20px}
 .page h2,.prose h2{font-size:20px;line-height:1.5;margin:36px 0 8px}
-.prose h2:first-child{margin-top:0}
 .page p,.prose p{margin:8px 0}
-.page ul,.prose ul{margin:8px 0;padding-left:1.2em}
+.page ul,.prose ul,.prose ol{margin:8px 0;padding-left:1.3em}
 .page li,.prose li{margin:6px 0}
+.prose section{border-top:1px solid var(--line);padding:36px 0 40px}
+.prose h2{margin:0 0 12px}
+.prose h3{font-size:17px;line-height:1.6;margin:28px 0 4px}
 .prose dl{margin:16px 0}
-.prose dl div{display:grid;grid-template-columns:96px 1fr;padding:4px 0}
+.prose dl div{display:grid;grid-template-columns:104px 1fr;padding:6px 0}
 .prose dt{font-weight:700}
+.ask{margin:12px 0 16px}
+.ask .prompt{font-family:inherit;margin:0}
+.ask .mini-copy{display:block;margin-left:auto}
+.cmp{margin:12px 0 16px}
+.cmp td{border-top:1px solid var(--line);padding:12px 0;font-size:15px;line-height:1.75}
+.cmp td:first-child{width:32%;padding-right:20px;color:var(--soft)}
 .count{color:var(--soft);margin-bottom:28px}
 .log{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px}
 
