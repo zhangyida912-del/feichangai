@@ -179,6 +179,10 @@ CATS = {  # 提示词分类：emoji、主色（只给小程序用，网站不显
 }
 
 
+def latest_date():  # tools/export_miniapp.py 在用
+    return sorted(p.stem for p in (ROOT / "issues").glob("*.json") if not p.stem.startswith("weekly"))[-1]
+
+
 def tidy_archive(s):
     """存档条目只留日期、期号、标题和快讯。每天照旧格式插入新条目也没关系，这里会收拾干净；重复运行结果不变。"""
     s = re.sub(r"(已发布\d+期)（含第0期样刊），按日期倒序排列。", r"\1", s)
