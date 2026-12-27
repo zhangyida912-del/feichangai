@@ -1,4 +1,4 @@
-/* 非常AI 风格库 · 22 种风格的代码样张。每个样张是时间 t（0–6 秒循环）的纯函数，画在 960×540 的画布上。 */
+/* 非常AI 风格库 · 24 种风格的代码样张。每个样张是时间 t（0–6 秒循环）的纯函数，画在 960×540 的画布上。 */
 (function (g) {
   var W = 960, H = 540, C = 6, TAU = Math.PI * 2;
   function cl(x, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return Math.max(a, Math.min(b, x)); }
@@ -1029,6 +1029,227 @@
     }
     k.globalAlpha = eo(P(t, 1.2, 1.7)) * out; txt(k, 'LOW POLY · 用三角面搭一个世界', 54, 160, '700 21px ' + SANS, ink); k.globalAlpha = 1;
     for (i = 0; i < 9; i++) { var bp = bk(P(t, 1.4 + i * .08, 1.8 + i * .08)) * out; if (bp <= 0) continue; var ux = 56 + i * 24, up = i % 2 ? -1 : 1, hh = 9 * bp; lpTri(k, [ux, 192 + up * hh], [ux + 12, 192 - up * hh], [ux + 24, 192 + up * hh], lpCss([LP.co, LP.sun, LP.gr][i % 3], i % 3 === 1 ? 1 : .95)); }
+  };
+
+  /* 23 杂志拼贴 */
+  var MC = { pk: '#F3B4BC', rd: '#E4432F', bl: '#2C4BD8', y: '#F7C934', w: '#FAF6EC', k: '#1B1A1D' };
+  /* 撕纸边：把多边形每条边切碎再抖一抖；o 是彩色面，w 是露出来的白纸毛边 */
+  function mcTear(pts, seed, j) {
+    var R = rng(seed), o = [], w = [], n = pts.length, cx = 0, cy = 0;
+    pts.forEach(function (p) { cx += p[0] / n; cy += p[1] / n; });
+    for (var i = 0; i < n; i++) {
+      var a = pts[i], b = pts[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dx * dx + dy * dy), m = Math.max(1, Math.round(l / 9));
+      for (var s = 0; s < m; s++) {
+        var x = a[0] + dx * s / m, y = a[1] + dy * s / m, d = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) || 1, q = (R() - .5) * j, e = 2.5 + R() * j * 1.1;
+        x += (x - cx) / d * q; y += (y - cy) / d * q; o.push([x, y]); w.push([x + (x - cx) / d * e, y + (y - cy) / d * e]);
+      }
+    }
+    return { o: o, w: w };
+  }
+  function mcBox(x, y, w, h, seed, j) { return mcTear([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], seed, j === undefined ? 5 : j); }
+  function mcRound(cx, cy, rx, ry, seed, j) { var p = []; for (var i = 0; i < 20; i++) p.push([cx + Math.cos(i / 20 * TAU) * rx, cy + Math.sin(i / 20 * TAU) * ry]); return mcTear(p, seed, j); }
+  function mcPath(k, p) { k.beginPath(); p.forEach(function (q, i) { if (i) k.lineTo(q[0], q[1]); else k.moveTo(q[0], q[1]); }); k.closePath(); }
+  function mcPaper(k, p, col, edge) {
+    k.save(); k.translate(5, 7); k.fillStyle = 'rgba(27,26,29,.24)'; mcPath(k, edge === false ? p.o : p.w); k.fill(); k.restore();
+    if (edge !== false) { k.fillStyle = MC.w; mcPath(k, p.w); k.fill(); }
+    k.fillStyle = col; mcPath(k, p.o); k.fill();
+  }
+  function mcTape(k, x, y, w, a) {
+    k.save(); k.translate(x, y); k.rotate(a); k.fillStyle = 'rgba(247,201,52,.78)'; k.beginPath(); k.moveTo(-w / 2, -12);
+    k.lineTo(w / 2, -12); for (var i = 0; i < 6; i++) k.lineTo(w / 2 + (i % 2 ? 0 : 4), -12 + (i + .5) * 4); k.lineTo(w / 2, 12); k.lineTo(-w / 2, 12); for (i = 5; i >= 0; i--) k.lineTo(-w / 2 - (i % 2 ? 0 : 4), -12 + (i + .5) * 4);
+    k.closePath(); k.fill(); k.fillStyle = 'rgba(255,255,255,.3)'; k.fillRect(-w / 2 + 3, -8, w - 6, 5); k.restore();
+  }
+  /* 网点印刷的眼睛：每个网点的大小由明暗函数决定 */
+  function mcEye(k, x0, y0, w, h, open, gaze, cell) {
+    k.fillStyle = MC.k; k.beginPath();
+    var a = w * .36, up = h * .33 * open, lo = h * .22, ir = h * .235, cy = h * .1;
+    for (var r = 0, y = -h / 2; y <= h / 2; y += cell * .5, r++) for (var x = -w / 2 + (r % 2 ? cell / 2 : 0); x <= w / 2; x += cell) {
+      var q = 1 - (x / a) * (x / a), yy = y - cy, d = .13 + .16 * Math.abs(x / w * 2), yu = q > 0 ? -up * q + lo * q * (1 - open) * .8 : 0, yl = lo * q;
+      if (q > 0 && yy > yu && yy < yl) {
+        var dx = x - gaze, dy = yy + h * .03, dd = Math.sqrt(dx * dx + dy * dy);
+        d = .02 + .2 * cl(1 - (yy - yu) / 14);
+        if (dd < ir) d = dd < ir * .46 ? 1 : dd > ir * .84 ? .95 : .5;
+        if ((dx + ir * .34) * (dx + ir * .34) + (dy + ir * .36) * (dy + ir * .36) < ir * ir * .06) d = 0;
+      } else if (q > -.12) {
+        var g = yu - yy; if (g >= 0 && g < h * .075) d = 1; else if (g > h * .13 && g < h * .17) d = .62; else if (g >= 0 && g < h * .13) d = .34;
+        if (yy >= yl && yy - yl < 5) d = .6;
+      }
+      var br = -h * .37 - Math.cos(x / a * 1.25) * h * .07 + (1 - open) * h * .03;
+      if (Math.abs(x) < a * 1.12 && Math.abs(yy - br - h * .02) < h * .06 * (1.15 - x / a * .5)) d = .95;
+      if (d < .03) continue; var rad = Math.sqrt(d) * cell * .5; k.moveTo(x0 + x + rad, y0 + y); k.arc(x0 + x, y0 + y, rad, 0, TAU);
+    }
+    k.fill();
+  }
+  function mcDaisy(k, x, y, r, rot, col, mid, n) {
+    k.save(); k.translate(x, y); k.rotate(rot);
+    [[4, 6, 'rgba(27,26,29,.22)', 3], [0, 0, MC.w, 4], [0, 0, col, 0]].forEach(function (q) {
+      k.fillStyle = q[2]; k.save(); k.rotate(-rot); k.translate(q[0], q[1]); k.rotate(rot);
+      for (var i = 0; i < n; i++) { k.save(); k.rotate(i / n * TAU); k.beginPath(); k.ellipse(r * .6, 0, r * .42 + q[3], r * .2 + q[3], 0, 0, TAU); k.fill(); k.restore(); }
+      k.restore();
+    });
+    k.strokeStyle = MC.k; k.lineWidth = 1.5; for (var i = 0; i < n; i++) { var a = i / n * TAU; k.beginPath(); k.moveTo(Math.cos(a) * r * .34, Math.sin(a) * r * .34); k.lineTo(Math.cos(a) * r * .72, Math.sin(a) * r * .72); k.stroke(); }
+    k.fillStyle = mid; k.beginPath(); k.arc(0, 0, r * .3, 0, TAU); k.fill(); k.restore();
+  }
+  var MCP = {
+    bgA: mcTear([[-20, -20], [330, -20], [250, 190], [-20, 270]], 71, 9), bgB: mcTear([[520, 560], [600, 400], [980, 330], [980, 560]], 72, 9), sun: mcRound(262, 236, 206, 206, 73, 5),
+    neck: mcTear([[212, 400], [318, 392], [332, 560], [196, 560]], 74, 5), body: mcTear([[54, 560], [92, 486], [206, 446], [266, 488], [330, 440], [440, 482], [474, 560]], 75, 6),
+    face: mcTear([[142, 150], [204, 110], [300, 104], [372, 140], [396, 230], [378, 340], [318, 424], [256, 446], [196, 420], [146, 334], [128, 230]], 76, 5),
+    hair: [mcTear([[106, 210], [122, 110], [196, 62], [262, 78], [214, 134], [160, 170], [150, 260]], 77, 6), mcTear([[232, 74], [330, 56], [404, 108], [428, 220], [400, 262], [374, 172], [290, 128]], 78, 6)],
+    eL: mcBox(-92, -56, 184, 112, 79, 6), eR: mcBox(-78, -62, 156, 124, 80, 6), nose: mcTear([[-18, -46], [16, -48], [34, 40], [-34, 44]], 81, 4), lip: mcBox(-84, -44, 168, 88, 82, 6),
+    tag: mcBox(0, 0, 300, 42, 83, 3), date: mcBox(0, 0, 176, 66, 84, 3)
+  };
+  var MCT = [['把', 'bl', 'w', 0, -.06], ['灵', 'w', 'k', 1, .05], ['感', 'y', 'rd', 0, -.03], ['剪', 'k', 'y', 0, .05], ['下', 'rd', 'w', 1, -.05], ['来', 'w', 'bl', 0, .04]].map(function (q, i) {
+    var R = rng(90 + i), z = 57; return { c: q[0], bg: q[1], fg: q[2], sf: q[3], a: q[4], x: 566 + (i % 3) * 134, y: i < 3 ? 150 : 292, p: { o: [[-z - R() * 5, -z - R() * 7], [z + R() * 6, -z + R() * 8], [z - R() * 6, z + R() * 6], [-z + R() * 8, z - R() * 5]] } };
+  });
+  S['magazine-collage'] = function (k, t) {
+    var ph = t / C * TAU, f = Math.floor(t * 8), out = 1 - eio(P(t, 5.45, 5.9)), i, x, y;
+    /* 定格感：每 1/8 秒换一次位置 */
+    function jt(n, s) { return Math.sin(f * 2.4 + n * 1.7) * s; }
+    var sph = f / 48 * TAU;
+    k.lineCap = 'butt'; k.lineJoin = 'round'; k.fillStyle = MC.pk; k.fillRect(0, 0, W, H);
+    mcPaper(k, MCP.bgA, MC.bl); k.save(); mcPath(k, MCP.bgA.o); k.clip(); k.fillStyle = 'rgba(250,246,236,.34)'; for (y = 8; y < 280; y += 17) for (x = 8 + (y % 2) * 8; x < 340; x += 17) { k.beginPath(); k.arc(x, y, 2.6, 0, TAU); k.fill(); } k.restore();
+    mcPaper(k, MCP.bgB, MC.w); k.save(); mcPath(k, MCP.bgB.o); k.clip(); k.strokeStyle = 'rgba(44,75,216,.26)'; k.lineWidth = 1.5; k.beginPath(); for (x = 520; x < 980; x += 20) { k.moveTo(x, 320); k.lineTo(x, H); } for (y = 330; y < H; y += 20) { k.moveTo(510, y); k.lineTo(W, y); } k.stroke(); k.restore();
+    /* 人像：太阳、肩膀、脸、头发 */
+    k.save(); k.translate(262, 236); k.rotate(sph / 12); k.translate(-262, -236); mcPaper(k, MCP.sun, MC.y); k.save(); mcPath(k, MCP.sun.o); k.clip(); k.strokeStyle = 'rgba(228,67,47,.85)'; k.lineWidth = 7; for (i = 0; i < 24; i++) { var a = i / 24 * TAU; k.beginPath(); k.moveTo(262 + Math.cos(a) * 176, 236 + Math.sin(a) * 176); k.lineTo(262 + Math.cos(a) * 230, 236 + Math.sin(a) * 230); k.stroke(); } k.restore(); k.restore();
+    mcPaper(k, MCP.neck, '#D9D4C8');
+    mcPaper(k, MCP.body, MC.rd); k.save(); mcPath(k, MCP.body.o); k.clip(); k.strokeStyle = MC.w; k.lineWidth = 9; for (i = -2; i < 16; i++) { k.beginPath(); k.moveTo(30 + i * 36, 430); k.lineTo(-10 + i * 36, 560); k.stroke(); } k.restore();
+    k.save(); k.translate(262, 430); k.rotate(Math.sin(sph) * .035); k.translate(-262, -430);
+    mcPaper(k, MCP.face, MC.w); k.save(); mcPath(k, MCP.face.o); k.clip(); k.fillStyle = 'rgba(27,26,29,.34)';
+    for (y = 100; y < 450; y += 8) for (x = 126 + (y / 8 % 2) * 4; x < 400; x += 8) { var sh = cl((x - 262) / 150) * 2.7 + cl((y - 350) / 110) * 1.6; if (sh > .4) { k.beginPath(); k.arc(x, y, Math.min(sh, 3.4), 0, TAU); k.fill(); } } k.restore();
+    MCP.hair.forEach(function (h, n) {
+      mcPaper(k, h, n ? MC.k : MC.w); k.save(); mcPath(k, h.o); k.clip(); k.translate(260, 150); k.rotate(n ? .5 : -.55); k.fillStyle = n ? MC.w : MC.k;
+      for (y = -190; y < 190; y += 13) for (x = -220; x < 220; x += 0) { var ln = 14 + ((x * 7 + y * 13 + 9999) % 31); k.globalAlpha = .8; k.fillRect(x, y, ln, 4.5); x += ln + 6; } k.restore();
+    });
+    /* 两只不一样的眼睛 */
+    var bl = t % 2.6 > 2.35 ? .08 : 1, bl2 = t > 3.55 && t < 3.8 ? .08 : 1, gz = Math.round(Math.sin(ph) * 2.4) * 6;
+    k.save(); k.translate(186 + jt(1, 1.2), 226 + jt(2, 1.2)); k.rotate(-.07 + jt(3, .008)); mcPaper(k, MCP.eL, MC.w); k.save(); mcPath(k, MCP.eL.o); k.clip(); mcEye(k, 0, 0, 190, 116, bl, gz, 6); k.restore(); k.restore();
+    k.save(); k.translate(346 + jt(4, 1.2), 218 + jt(5, 1.2)); k.rotate(.08 + jt(6, .008)); mcPaper(k, MCP.eR, MC.pk); k.save(); mcPath(k, MCP.eR.o); k.clip(); mcEye(k, 0, 0, 162, 128, bl2, gz, 7); k.restore(); k.restore();
+    k.save(); k.translate(268 + jt(7, 1), 306); k.rotate(jt(8, .01)); mcPaper(k, MCP.nose, MC.bl); k.strokeStyle = MC.w; k.lineWidth = 4; k.lineCap = 'round'; k.beginPath(); k.moveTo(-2, -34); k.lineTo(-16, 20); k.quadraticCurveTo(-6, 32, 10, 24); k.stroke(); k.restore();
+    /* 嘴巴一张一合 */
+    var mo = [0, 9, 17, 6, 13, 0, 0, 0][f % 8]; k.save(); k.translate(258 + jt(9, 1), 384 + jt(10, 1)); k.rotate(-.05); mcPaper(k, MCP.lip, MC.y);
+    k.fillStyle = MC.k; k.beginPath(); k.ellipse(0, 1, 52, 5 + mo, 0, 0, TAU); k.fill(); if (mo > 5) { k.fillStyle = MC.w; k.beginPath(); k.ellipse(0, -mo * .55 + 1, 34, 5, 0, 0, TAU); k.fill(); }
+    k.fillStyle = MC.rd; k.beginPath(); k.moveTo(-64, 0); k.quadraticCurveTo(-34, -22 - mo * .6, -12, -21 - mo * .6); k.quadraticCurveTo(0, -13 - mo * .6, 12, -21 - mo * .6); k.quadraticCurveTo(34, -22 - mo * .6, 64, 0); k.quadraticCurveTo(0, -5 - mo * 1.1, -64, 0); k.fill();
+    k.beginPath(); k.moveTo(-64, 0); k.quadraticCurveTo(0, 7 + mo * 1.2, 64, 0); k.quadraticCurveTo(30, 28 + mo * .8, 0, 28 + mo * .8); k.quadraticCurveTo(-30, 28 + mo * .8, -64, 0); k.fill(); k.strokeStyle = MC.w; k.lineWidth = 4; k.beginPath(); k.moveTo(-20, 17 + mo * .8); k.quadraticCurveTo(-4, 21 + mo * .8, 10, 19 + mo * .8); k.stroke(); k.restore();
+    mcDaisy(k, 148, 104, 56, sph / 5 * 5, MC.rd, MC.y, 10); mcDaisy(k, 234, 62, 42, -sph, MC.w, MC.bl, 9); mcDaisy(k, 392, 104, 48, sph, MC.y, MC.rd, 10);
+    k.restore();
+    /* 剪字标题：一张一张拍上去 */
+    MCT.forEach(function (q, n) {
+      var s = .3 + n * .2, p = P(t, s, s + .22); if (p <= 0 || out <= 0) return; var sc = (1.7 - .7 * bk(p)), lv = (1 - out) * (90 + n * 26);
+      k.save(); k.globalAlpha = cl(p * 3) * cl(out * 1.6); k.translate(q.x + jt(n + 12, 1.1), q.y + jt(n + 20, 1.1) + lv); k.rotate(q.a + (1 - p) * .3 + (1 - out) * (n % 2 ? .5 : -.5)); k.scale(sc, sc); mcPaper(k, q.p, MC[q.bg], false);
+      if (n === 1) { k.strokeStyle = MC.rd; k.lineWidth = 3; k.strokeRect(-49, -49, 98, 98); } if (n === 5) { k.fillStyle = 'rgba(44,75,216,.2)'; for (y = -46; y < 52; y += 12) k.fillRect(-53, y, 106, 4); }
+      txt(k, q.c, 0, 3, '900 84px ' + (q.sf ? SERIF : SANS), MC[q.fg], 'center'); k.restore();
+    });
+    [[566, 88, 64, -.28, .56], [836, 90, 66, .32, .96], [700, 222, 58, -.1, 1.36]].forEach(function (q, n) { var p = eo(P(t, q[4], q[4] + .2)) * cl(out * 2 - 1); if (p > 0) { k.globalAlpha = p; mcTape(k, q[0], q[1] - (1 - p) * 24, q[2], q[3] + jt(30 + n, .01)); k.globalAlpha = 1; } });
+    var tg = eo(P(t, 1.6, 2)) * out;
+    if (tg > 0) {
+      k.save(); k.globalAlpha = cl(tg * 2); k.translate(504 + (1 - tg) * 120, 372); k.rotate(-.025); mcPaper(k, MCP.tag, MC.k); txt(k, 'CUT · PASTE · REPEAT', 150, 22, '800 20px ' + SANS, MC.w, 'center'); k.restore();
+      k.save(); k.globalAlpha = cl(tg * 2); k.translate(812 - 0, 366 + (1 - tg) * 80); k.rotate(.06); mcPaper(k, { o: [[0, 0], [108, 0], [108, 60], [0, 60]] }, MC.w, false); k.fillStyle = MC.k; for (i = 0, x = 10; x < 96; i++) { var bw = 1.5 + (i * 7 % 4) * 1.3; k.fillRect(x, 8, bw, 32); x += bw + 2.4; } txt(k, 'NO.23  ¥0', 54, 50, '700 11px ' + MONO, MC.k, 'center'); k.restore();
+    }
+    /* 剪刀沿虚线剪过去 */
+    var sx = -70 + t / C * 1110, sy = 464, op = .12 + .3 * Math.abs(Math.sin(t * Math.PI * 2)); k.strokeStyle = MC.k; k.lineWidth = 3; k.setLineDash([13, 9]); k.beginPath(); k.moveTo(Math.max(500, sx), sy); k.lineTo(W, sy); k.stroke(); k.setLineDash([]);
+    if (sx > 500) { k.fillStyle = MC.k; k.beginPath(); k.moveTo(500, sy); k.lineTo(sx, sy - 1); k.lineTo(sx, sy + 1); k.lineTo(500, sy + 9); k.fill(); }
+    txt(k, '沿虚线剪开，贴到哪儿都行', 936, 517, '800 18px ' + SANS, MC.k, 'right');
+    k.save(); k.translate(sx, sy); [1, -1].forEach(function (s) {
+      k.save(); k.rotate(s * op); k.fillStyle = s > 0 ? '#D9D4C8' : MC.w; k.strokeStyle = MC.k; k.lineWidth = 3; k.beginPath(); k.moveTo(-6, -6 * s); k.lineTo(66, 0); k.lineTo(-6, 6 * s); k.closePath(); k.fill(); k.stroke();
+      k.strokeStyle = MC.k; k.lineWidth = 15; k.beginPath(); k.ellipse(-36, s * -9, 21, 12, s * .3, 0, TAU); k.stroke(); k.strokeStyle = MC.bl; k.lineWidth = 9; k.beginPath(); k.ellipse(-36, s * -9, 21, 12, s * .3, 0, TAU); k.stroke(); k.restore();
+    }); k.fillStyle = MC.k; k.beginPath(); k.arc(0, 0, 4.5, 0, TAU); k.fill(); k.restore();
+  };
+
+  /* 24 水彩绘本 */
+  var WC = { p: '#FBF7EE', in: '#2F4B8C', bl: '#5FA8CF', vi: '#9C86C6', y: '#F6C65B', co: '#EE8A78', pc: '#4E4B5C' }, WCC = null;
+  function wcRgba(h, a) { return 'rgba(' + parseInt(h.slice(1, 3), 16) + ',' + parseInt(h.slice(3, 5), 16) + ',' + parseInt(h.slice(5, 7), 16) + ',' + a + ')'; }
+  function wcRough(p, R, v, n) {
+    for (; n > 0; n--) { var o = []; for (var i = 0; i < p.length; i++) { var a = p[i], b = p[(i + 1) % p.length], l = Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1])) * v; o.push(a, [(a[0] + b[0]) / 2 + (R() - .5) * l, (a[1] + b[1]) / 2 + (R() - .5) * l]); } p = o; }
+    return p;
+  }
+  function wcOval(cx, cy, rx, ry, R) { var p = []; for (var i = 0; i < 10; i++) { var a = i / 10 * TAU, r = .82 + R() * .36; p.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]); } return p; }
+  /* 一块水彩：同一形状抖动着叠很多层淡色，边缘再压一圈深色水痕 */
+  function wcWash(c, p, col, seed, al, v, ly) {
+    var R = rng(seed), b = wcRough(p, R, v, 2); ly = ly || 14;
+    c.fillStyle = wcRgba(col, al / ly * 1.9); for (var i = 0; i < ly; i++) { mcPath(c, wcRough(b, R, v * 1.2, 2)); c.fill(); }
+    c.strokeStyle = wcRgba(col, al * .4); c.lineWidth = 1.6; c.lineJoin = 'round'; mcPath(c, wcRough(b, R, v * .5, 2)); c.stroke();
+  }
+  var WCH = [[52, 86, 70, 'co', 'y', 0], [140, 70, 104, 'vi', 'p', 1], [214, 96, 62, 'bl', 'y', 0], [314, 78, 88, 'co', 'p', 1], [396, 104, 58, 'vi', 'y', 0], [504, 74, 96, 'bl', 'p', 1], [582, 92, 66, 'co', 'y', 0], [678, 80, 92, 'vi', 'y', 1], [762, 98, 60, 'co', 'p', 0], [864, 66, 84, 'bl', 'y', 1]];
+  function wcCache() {
+    function mk(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+    var o = {}, R = rng(240), c, i, x, y;
+    /* 天空两层颜料 */
+    o.a = mk(1080, 640); c = o.a.getContext('2d');
+    [[200, 120, 300, 130, 'bl', .26], [560, 130, 330, 170, 'bl', .5], [900, 200, 260, 240, 'in', .46], [660, 330, 380, 150, 'vi', .44], [260, 360, 330, 130, 'vi', .36], [420, 500, 480, 120, 'co', .36], [860, 480, 260, 120, 'co', .3]].forEach(function (q, n) { wcWash(c, wcOval(q[0] + 30, q[1] + 30, q[2], q[3], R), WC[q[4]], 300 + n, q[5], .55, 26); });
+    o.b = mk(1080, 640); c = o.b.getContext('2d');
+    [[760, 90, 190, 90, 'in', .34], [480, 300, 210, 90, 'bl', .36], [920, 370, 160, 110, 'vi', .4], [130, 270, 140, 90, 'bl', .3], [620, 440, 220, 60, 'vi', .26]].forEach(function (q, n) { wcWash(c, wcOval(q[0] + 30, q[1] + 30, q[2], q[3], R), WC[q[4]], 330 + n, q[5], .7, 22); });
+    /* 云：洗掉颜料露出纸 */
+    o.c = [0, 1, 2].map(function (n) { var q = mk(300, 130), d = q.getContext('2d'); [[90, 74, 62, 26], [150, 56, 60, 34], [212, 76, 58, 24]].forEach(function (e, m) { wcWash(d, wcOval(e[0], e[1], e[2], e[3], R), WC.p, 350 + n * 5 + m, .62, .5, 14); }); return q; });
+    /* 鲸鱼身上的水痕 */
+    o.w = mk(560, 300); c = o.w.getContext('2d'); c.fillStyle = wcRgba(WC.in, .8); c.fillRect(0, 0, 560, 300);
+    for (i = 0; i < 24; i++) wcWash(c, wcOval(R() * 560, R() * 200, 30 + R() * 66, 18 + R() * 40, R), i % 3 === 0 ? WC.vi : i % 3 === 1 ? WC.bl : WC.in, 370 + i, .4, .6, 10);
+    for (i = 0; i < 46; i++) { c.fillStyle = wcRgba(WC.p, .4 + R() * .5); c.beginPath(); c.arc(40 + R() * 480, 40 + R() * 120, .9 + R() * 2.4, 0, TAU); c.fill(); }
+    /* 小镇 */
+    o.t = mk(W, H); c = o.t.getContext('2d');
+    wcWash(c, [[-20, 440], [160, 424], [380, 446], [600, 420], [800, 442], [980, 424], [980, 560], [-20, 560]], WC.vi, 400, .5, .2, 16);
+    WCH.forEach(function (h, n) {
+      var l = h[0] - h[1] / 2, r = h[0] + h[1] / 2, tp = 500 - h[2], ov = 8;
+      c.fillStyle = WC.p; c.fillRect(l, tp, h[1], h[2] + 10); wcWash(c, [[l, tp], [r, tp], [r, 520], [l, 520]], h[4] === 'p' ? WC.bl : WC[h[4]], 410 + n, h[4] === 'p' ? .22 : .5, .06, 12);
+      var rf = h[5] ? [[l - ov, tp + 3], [h[0], tp - 44], [r + ov, tp + 3]] : [[l - ov, tp + 3], [l + 10, tp - 28], [r - 10, tp - 28], [r + ov, tp + 3]]; c.fillStyle = WC.p; mcPath(c, rf); c.fill(); wcWash(c, rf, WC[h[3]], 430 + n, .85, .08, 12);
+    });
+    [[96, 490, 20], [264, 486, 24], [448, 488, 22], [628, 490, 19], [812, 486, 24], [922, 490, 22]].forEach(function (q, n) { wcWash(c, wcOval(q[0], q[1], q[2], q[2] * 1.2, R), WC.in, 450 + n, .55, .5, 12); });
+    c.strokeStyle = wcRgba(WC.pc, .75); c.lineWidth = 1.5; WCH.forEach(function (h) {
+      var l = h[0] - h[1] / 2, r = h[0] + h[1] / 2, tp = 500 - h[2]; c.beginPath(); c.moveTo(l + 1, tp + 4); c.lineTo(l - 1, 512); c.moveTo(r, tp + 2); c.lineTo(r + 1, 512);
+      if (h[5]) { c.moveTo(l - 10, tp + 5); c.lineTo(h[0] + 2, tp - 46); c.moveTo(h[0] - 3, tp - 45); c.lineTo(r + 10, tp + 5); } else { c.moveTo(l - 9, tp + 4); c.lineTo(l + 10, tp - 29); c.lineTo(r - 9, tp - 28); c.lineTo(r + 9, tp + 5); } c.moveTo(l - 9, tp + 3); c.lineTo(r + 9, tp + 4); c.stroke();
+    });
+    /* 月亮、标题底色 */
+    o.m = mk(240, 240); c = o.m.getContext('2d'); wcWash(c, wcOval(120, 120, 92, 92, R), WC.p, 469, .75, .4, 18); wcWash(c, wcOval(120, 120, 76, 76, R), WC.y, 470, .42, .45, 18); c.fillStyle = WC.p; c.beginPath(); c.arc(120, 120, 43, 0, TAU); c.fill(); var ring = []; for (i = 0; i < 18; i++) ring.push([120 + Math.cos(i / 18 * TAU) * 44, 120 + Math.sin(i / 18 * TAU) * 44]); wcWash(c, ring, WC.y, 471, .8, .12, 14); wcWash(c, wcOval(108, 130, 16, 12, R), WC.co, 472, .4, .5, 10);
+    o.s = mk(380, 240); c = o.s.getContext('2d'); [[180, 78, 150, 48], [170, 146, 142, 46]].forEach(function (q, n) { wcWash(c, wcOval(q[0], q[1], q[2], q[3], R), WC.p, 480 + n, .7, .45, 16); });
+    /* 毛边画框：四周留白纸 */
+    o.f = mk(W, H); c = o.f.getContext('2d'); c.fillStyle = WC.p; c.fillRect(0, 0, W, H); var fr = []; for (x = 24; x < 936; x += 38) fr.push([x, 24 + (R() - .5) * 9]); for (y = 24; y < 512; y += 38) fr.push([936 + (R() - .5) * 9, y]); for (x = 936; x > 24; x -= 38) fr.push([x, 514 + (R() - .5) * 9]); for (y = 514; y > 24; y -= 38) fr.push([24 + (R() - .5) * 9, y]);
+    fr = wcRough(fr, R, .2, 2); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; mcPath(c, fr); c.fill(); c.globalCompositeOperation = 'source-over'; c.strokeStyle = wcRgba(WC.in, .28); c.lineWidth = 2; mcPath(c, fr); c.stroke();
+    /* 纸纹颗粒 */
+    o.g = mk(480, 270); c = o.g.getContext('2d'); var im = c.createImageData(480, 270), d = im.data; for (i = 0; i < d.length; i += 4) { var v = R(), up = i >= 1920 ? d[i - 1917] : 0; d[i] = d[i + 1] = d[i + 2] = v > .5 ? 255 : 60; d[i + 3] = Math.round(Math.abs(v - .5) * 26 + up * .25); } c.putImageData(im, 0, 0);
+    return o;
+  }
+  var WCD = arr(22, 25, function (R, i) { return [R(), (R() - .5) * 150, 62 + R() * 66, 2.4 + R() * 3.6, i % 4]; }), WCSP = arr(46, 26, function (R) { return [40 + R() * 880, 36 + R() * 330, .8 + R() * 2.4, R() * TAU]; });
+  S['watercolor-tale'] = function (k, t) {
+    if (!WCC) WCC = wcCache(); var ph = t / C * TAU, i, u, x, fade = 1 - eio(P(t, 5.4, 5.95)), boil = Math.floor(t * 6);
+    k.fillStyle = WC.p; k.fillRect(0, 0, W, H); k.lineCap = k.lineJoin = 'round';
+    k.drawImage(WCC.a, -40 + Math.sin(ph) * 12, -40 + Math.cos(ph) * 8); k.globalAlpha = .62 + .38 * Math.sin(ph + 1); k.drawImage(WCC.b, -40 - Math.sin(ph) * 26, -40 + Math.sin(ph) * 10); k.globalAlpha = 1;
+    WCSP.forEach(function (s) { k.globalAlpha = .35 + .6 * Math.abs(Math.sin(ph + s[3])); k.fillStyle = WC.p; k.beginPath(); k.arc(s[0], s[1], s[2], 0, TAU); k.fill(); }); k.globalAlpha = 1;
+    var ms = 1 + Math.sin(ph) * .04; k.save(); k.translate(858, 108); k.scale(ms, ms); k.drawImage(WCC.m, -120, -120); k.restore();
+    [[430, 40, 26, 0], [690, 318, -34, 1], [90, 300, 30, 2]].forEach(function (c) { k.drawImage(WCC.c[c[3]], c[0] + Math.sin(ph + c[3] * 2) * c[2] - 40, c[1]); });
+    /* 鲸鱼：身体随波浪摆动，先是铅笔稿，再被颜料漫满 */
+    function sway(v) { return Math.sin(ph * 2 - v * 3) * 26 * v * v - v * v * 44; }
+    var top = [], bot = [], bel = [];
+    for (i = 0; i <= 48; i++) { u = Math.pow(i / 48, 1.9); x = -215 + u * 405; var s = sway(u), th = Math.pow(Math.sin(Math.PI * Math.pow(u * .985 + .008, .56)), .72); top.push([x, s - 72 * th - 5]); bot.push([x, s + 74 * Math.pow(Math.sin(Math.PI * Math.pow(u * .985 + .008, .5)), .8) + 5]); if (u < .8) bel.push([x, s + 20 + 20 * u + (u < .1 ? (.1 - u) * -120 : 0)]); }
+    function body() { k.beginPath(); top.forEach(function (p, n) { if (n) k.lineTo(p[0], p[1]); else k.moveTo(p[0], p[1]); }); for (var n = 48; n >= 0; n--) k.lineTo(bot[n][0], bot[n][1]); k.closePath(); }
+    function belly() { k.beginPath(); bel.forEach(function (p, n) { if (n) k.lineTo(p[0], p[1]); else k.moveTo(p[0], p[1]); }); for (var n = bel.length - 1; n >= 0; n--) k.lineTo(bot[n][0], bot[n][1] + 2); k.closePath(); }
+    var ta = Math.cos(ph * 2 - 3) * -.34 - .32, tx = top[48][0], ty = (top[48][1] + bot[48][1]) / 2;
+    function tail() { k.save(); k.translate(tx - 8, ty); k.rotate(ta); k.beginPath(); k.moveTo(-6, -7); k.bezierCurveTo(18, -22, 26, -62, 78, -70); k.bezierCurveTo(72, -34, 62, -12, 44, 0); k.bezierCurveTo(64, 10, 76, 28, 84, 58); k.bezierCurveTo(36, 54, 16, 24, -6, 7); k.restore(); }
+    var fa = .5 + Math.sin(ph * 2) * .3; function fin() { k.save(); k.translate(-62, 34 + sway(.38)); k.rotate(fa); k.scale(.84, .84); k.beginPath(); k.moveTo(-20, -4); k.bezierCurveTo(-8, 44, 26, 84, 74, 96); k.bezierCurveTo(66, 58, 48, 16, 22, -8); k.restore(); }
+    var wy = 226 + Math.sin(ph) * 12, fl = eio(P(t, .25, 1.9)) * 520;
+    k.save(); k.translate(586, wy); k.rotate(Math.sin(ph + .6) * .035);
+    if (fl > 2 && fade > 0) {
+      k.save(); k.beginPath(); for (i = 0; i <= 48; i++) { u = i / 48 * TAU; var rr0 = fl * (1 + .05 * Math.sin(u * 7 + 1) + .035 * Math.sin(u * 13 + t * 2)); k.lineTo(-215 + Math.cos(u) * rr0, Math.sin(u) * rr0); } k.clip();
+      [[tail, 1], [body, 1]].forEach(function (q) { q[0](); k.globalAlpha = fade; k.fillStyle = WC.p; k.fill(); k.save(); k.clip(); k.drawImage(WCC.w, -240, -150); k.restore(); });
+      k.save(); body(); k.clip(); belly(); k.fillStyle = wcRgba(WC.p, .86); k.fill(); k.strokeStyle = wcRgba(WC.bl, .7); k.lineWidth = 3; for (i = 1; i < 6; i++) { k.beginPath(); for (var j = 9; j < bel.length - i; j++) { var yb = bel[j][1] + i * 11; if (j === 9) k.moveTo(bel[j][0], yb); else k.lineTo(bel[j][0], yb); } k.stroke(); }
+      k.fillStyle = wcRgba(WC.co, .55); k.beginPath(); k.ellipse(-140, 24 + sway(.2), 17, 10, 0, 0, TAU); k.fill(); k.restore();
+      body(); k.strokeStyle = wcRgba(WC.in, .55); k.lineWidth = 3; k.stroke(); fin(); k.fillStyle = WC.p; k.fill(); k.save(); k.clip(); k.drawImage(WCC.w, -200, -60); k.restore(); fin(); k.stroke(); k.restore(); k.globalAlpha = 1;
+    }
+    k.strokeStyle = wcRgba(WC.pc, .85); k.lineWidth = 1.6; [tail, body, fin].forEach(function (q, n) { for (var m = 0; m < 2; m++) { k.save(); k.translate(Math.sin(boil * 1.9 + n + m * 2) * 1.1, Math.cos(boil * 2.3 + n + m) * 1.1); q(); k.stroke(); k.restore(); } });
+    k.beginPath(); bel.forEach(function (p, n) { if (n > 28) return; if (n) k.lineTo(p[0], p[1]); else k.moveTo(p[0], p[1]); }); k.stroke();
+    k.fillStyle = WC.pc; var ey = 2 + sway(.2); if (t % 3 > 2.8) { k.lineWidth = 3; k.beginPath(); k.arc(-134, ey - 3, 7, .2, Math.PI - .2); k.stroke(); } else { k.fillStyle = WC.p; k.beginPath(); k.arc(-134, ey, 9.5, 0, TAU); k.fill(); k.fillStyle = WC.pc; k.beginPath(); k.arc(-135, ey, 7, 0, TAU); k.fill(); k.fillStyle = WC.p; k.beginPath(); k.arc(-137, ey - 3, 2.4, 0, TAU); k.fill(); }
+    /* 喷出来的是水滴和星星 */
+    WCD.forEach(function (d) { u = (t / 2 + d[0]) % 1; var dx = -92 + d[1] * u * .8, dy = sway(.3) - 70 - d[2] * 3.1 * u * (1 - u * .78); k.globalAlpha = Math.min(1, u * 9, (1 - u) * 2.6); k.fillStyle = [WC.y, WC.p, WC.bl, WC.p][d[4]]; k.beginPath(); if (d[4] === 0) { for (var m = 0; m < 10; m++) { var ra = m % 2 ? d[3] * .8 : d[3] * 2, an = m / 10 * TAU - Math.PI / 2; k.lineTo(dx + Math.cos(an) * ra, dy + Math.sin(an) * ra); } k.closePath(); } else k.arc(dx, dy, d[3], 0, TAU); k.fill(); }); k.globalAlpha = 1; k.restore();
+    /* 小镇和一盏盏亮起来的窗 */
+    k.drawImage(WCC.t, 0, 0);
+    WCH.forEach(function (h, n) { var cl2 = h[1] > 76 ? 3 : 2, rw = Math.max(1, Math.floor((h[2] - 34) / 26)); for (var a = 0; a < cl2; a++) for (var b = 0; b < rw; b++) { var wx = h[0] + (a - (cl2 - 1) / 2) * 24, yy = 500 - h[2] + 14 + b * 27, on = .5 + .5 * Math.sin(ph * (1 + (n + a) % 2) + n * 2.1 + a * 1.4 + b * 2.6); k.fillStyle = wcRgba(WC.pc, .5); k.fillRect(wx - 6, yy, 12, 15); k.fillStyle = wcRgba(WC.y, .15 + .85 * on); k.fillRect(wx - 6, yy, 12, 15); k.strokeStyle = wcRgba(WC.pc, .8); k.lineWidth = 1.2; k.strokeRect(wx - 6, yy, 12, 15); } });
+    /* 屋顶上挥手的小孩和气球 */
+    var kx = 396, ky = 412, wv = Math.sin(ph * 3) * .45; k.strokeStyle = WC.pc; k.lineWidth = 3; k.beginPath(); k.moveTo(kx - 4, ky); k.lineTo(kx - 4, ky - 12); k.moveTo(kx + 4, ky); k.lineTo(kx + 4, ky - 12); k.moveTo(kx + 7, ky - 27); k.lineTo(kx + 7 + Math.sin(.5 + wv) * 19, ky - 27 - Math.cos(.5 + wv) * 19); k.moveTo(kx - 7, ky - 26); k.lineTo(kx - 17, ky - 32); k.stroke();
+    k.fillStyle = WC.co; k.beginPath(); k.moveTo(kx - 6, ky - 32); k.lineTo(kx + 6, ky - 32); k.lineTo(kx + 12, ky - 10); k.lineTo(kx - 12, ky - 10); k.fill(); k.fillStyle = WC.p; k.beginPath(); k.arc(kx, ky - 40, 9, 0, TAU); k.fill(); k.lineWidth = 1.5; k.stroke(); k.fillStyle = WC.pc; k.beginPath(); k.arc(kx, ky - 42, 9.5, Math.PI * .95, TAU * 1.02); k.fill();
+    var gx = kx - 34 + Math.sin(ph * 2) * 6, gy = ky - 84 + Math.sin(ph) * 4; k.lineWidth = 1.2; k.beginPath(); k.moveTo(kx - 17, ky - 32); k.quadraticCurveTo(kx - 18, ky - 54, gx, gy + 19); k.stroke(); k.fillStyle = wcRgba(WC.y, .92); k.beginPath(); k.ellipse(gx, gy, 15, 19, 0, 0, TAU); k.fill(); k.strokeStyle = wcRgba(WC.pc, .7); k.stroke(); k.fillStyle = wcRgba(WC.p, .8); k.beginPath(); k.ellipse(gx - 5, gy - 7, 3, 5, .4, 0, TAU); k.fill();
+    /* 标题：一个字一个字洇出来 */
+    k.globalAlpha = eo(P(t, .1, .9)) * fade; k.drawImage(WCC.s, 34, 24); k.globalAlpha = 1;
+    ['鲸鱼路过', '小镇上空'].forEach(function (s, r) { for (var n = 0; n < 4; n++) { var st = .5 + (r * 4 + n) * .16, q = eo(P(t, st, st + .5)) * fade; if (q <= 0) continue; var X = 104 + n * 62 + r * 14, Y = 98 + r * 68; k.globalAlpha = (1 - P(t, st, st + .7)) * .5; k.fillStyle = WC.bl; k.beginPath(); k.arc(X, Y, 14 + q * 26, 0, TAU); k.fill(); k.globalAlpha = q; txt(k, s[n], X, Y, '700 56px ' + HAND, WC.in, 'center'); } });
+    k.globalAlpha = eo(P(t, 1.9, 2.4)) * fade; txt(k, '水彩绘本 · 睡前故事', 80, 222, '700 21px ' + HAND, WC.in); k.globalAlpha = 1;
+    k.drawImage(WCC.g, 0, 0, W, H); k.drawImage(WCC.f, 0, 0);
   };
 
   g.LOOKS = S; g.LOOKS_SIZE = [W, H, C];
