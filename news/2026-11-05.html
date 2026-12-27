@@ -1,229 +1,78 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>非常AI每日简报 第0期（样刊）· 2026-11-05</title>
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="非常AI">
-<meta property="og:title" content="非常AI每日简报 第0期（样刊）· 2026-11-05">
-<meta property="og:description" content="2026年11月5日 AI 简报：ChatGPT 搜索类查询量、权重空间编程研究、Netflix AI Discover，另附 1 篇延伸阅读。每条附原文链接与核验状态。">
-<meta property="og:url" content="https://feichangai.vip/news/2026-11-05.html">
-<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="非常AI每日简报 第0期（样刊）· 2026-11-05">
-<meta name="twitter:description" content="2026年11月5日 AI 简报：ChatGPT 搜索类查询量、权重空间编程研究、Netflix AI Discover，另附 1 篇延伸阅读。每条附原文链接与核验状态。">
-<meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
-<link rel="icon" href="/favicon.ico">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="description" content="2026年11月5日 AI 简报：ChatGPT 搜索类查询量、权重空间编程研究、Netflix AI Discover，另附 1 篇延伸阅读。每条附原文链接与核验状态。">
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:#111; background:#fff; line-height:1.8; }
-  a { color:#111; }
-  .wrap { max-width:760px; margin:0 auto; padding:0 20px; }
-  #progress { position:fixed; top:0; left:0; height:3px; background:#e8380d; width:0; z-index:50; }
-  header { border-bottom:3px solid #111; }
-  .nav { display:flex; align-items:center; justify-content:space-between; padding:10px 0; }
-  .logo { font-size:22px; font-weight:900; letter-spacing:2px; text-decoration:none; padding:8px 0; }
-  .logo span { color:#e8380d; }
-  .nav-links { display:flex; }
-  .nav-links a { margin-left:6px; font-size:15px; font-weight:600; text-decoration:none; padding:10px 8px; min-height:44px; display:inline-flex; align-items:center; }
-  .nav-links a:hover { text-decoration:underline; }
-  .nav-links a[aria-current="page"] { color:#e8380d; }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #e8380d; outline-offset:2px; }
-  .head { padding:36px 0 4px; }
-  .head .kicker { font-size:14px; letter-spacing:3px; color:#e8380d; font-weight:900; }
-  .head h1 { font-size:40px; font-weight:900; line-height:1.3; margin:10px 0; }
-  .head .meta { color:#888; font-size:14px; }
-  .head .lede { font-size:18px; color:#333; margin-top:14px; }
-  details.note { background:#fafafa; border-radius:12px; padding:6px 18px; font-size:14px; color:#555; margin:18px 0 4px; }
-  details.note summary { cursor:pointer; font-weight:800; color:#111; padding:10px 0; min-height:44px; }
-  details.note .note-body { padding-bottom:12px; }
-  details.toc-details { border:2px solid #111; border-radius:14px; margin:20px 0 6px; }
-  details.toc-details summary { cursor:pointer; font-weight:900; letter-spacing:2px; font-size:14px; padding:14px 20px; min-height:44px; list-style:none; }
-  details.toc-details summary::-webkit-details-marker { display:none; }
-  details.toc-details summary::after { content:"▸"; float:right; color:#e8380d; }
-  details.toc-details[open ] summary::after { content:"▾"; }
-  .toc { padding:0 20px 14px; }
-  .toc .toc-title { display:none; }
-  .toc ol { margin-left:20px; }
-  .toc li { margin:4px 0; }
-  .toc a { text-decoration:none; font-weight:600; padding:4px 0; }
-  .toc a:hover { text-decoration:underline; }
-  .toc a.active { color:#e8380d; }
-  article { padding:28px 0; border-bottom:1px solid #eee; scroll-margin-top:16px; }
-  article .rank { font-size:15px; font-weight:900; color:#e8380d; letter-spacing:2px; }
-  article h2 { font-size:26px; font-weight:900; line-height:1.4; margin:6px 0 12px; }
-  article p { font-size:17.5px; color:#222; margin-bottom:10px; }
-  .src { border-top:1px dashed #ddd; margin-top:16px; padding-top:10px; color:#666; font-size:13.5px; line-height:1.7; }
-  .src a { font-weight:700; }
-  .chip { display:inline-block; font-size:12px; font-weight:700; border:1.5px solid #111; border-radius:999px; padding:1px 9px; margin-right:6px; color:#111; }
-  .chip.verify { border-style:dashed; }
-  .corr { margin-top:8px; }
-  .copy-row { margin-top:12px; }
-  .copy-btn { font-size:13.5px; font-weight:700; border:1.5px solid #111; background:#fff; border-radius:999px; padding:8px 16px; min-height:44px; cursor:pointer; }
-  .copy-btn:hover { background:#111; color:#fff; }
-  .copy-fallback { display:none; font-size:13px; color:#666; margin-top:8px; word-break:break-all; }
-  .end-box { border:2px dashed #bbb; border-radius:14px; padding:20px 22px; margin:28px 0 6px; font-size:15px; color:#444; }
-  footer { border-top:3px solid #111; margin-top:36px; padding:22px 0 34px; color:#777; font-size:13px; }
-  footer nav a { margin-right:16px; font-weight:600; text-decoration:none; padding:6px 0; display:inline-block; }
-  footer nav a:hover { text-decoration:underline; }
-  @media (max-width:640px){
-    .wrap { padding:0 20px; }
-    .head h1 { font-size:30px; }
-    .head .lede { font-size:16.5px; }
-    article h2 { font-size:23px; }
-    article p { font-size:16.5px; }
-    .nav-links a { margin-left:2px; padding:10px 6px; }
-  }
-  html { scroll-behavior:smooth; }
-  @media (prefers-reduced-motion: reduce){
-    html { scroll-behavior:auto; }
-  }
-.review-banner{background:#fff3e9;color:#933515;border-bottom:1px solid #e8380d;text-align:center;padding:8px 16px;font-size:13px}.src a{overflow-wrap:anywhere}.chip{max-width:100%;white-space:normal}.fact-panel{border:1px solid #ddd;padding:22px;background:#fafafa}.fact-panel h4{font-size:16px;margin-bottom:10px}.fact-row{padding:10px 0;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:18px}.fact-row:last-child{border:0}.fact-row b{color:#e8380d}.mini-bars .bar{height:18px;margin:6px 0 16px}.mini-bars p{font-size:13px}.brief-text{max-width:850px}.brief-text h3{font-size:24px;margin-bottom:10px}.brief-text p{font-size:16px}.preview-label{color:#9b3d1d}.page>*{min-width:0}.hero-main h1{word-break:normal;overflow-wrap:anywhere}.rail-item>div:last-child{min-width:0}.fact-row>*{min-width:0;overflow-wrap:anywhere}/* 2026-11 视觉整理 */body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}.head h1{font-size:36px;line-height:1.3;letter-spacing:-.015em}article h2{font-size:24px;letter-spacing:-.01em}article p{color:#2a2a2a}.src{font-size:13px;color:#888}.chip{font-size:11.5px;font-weight:600;border:1px solid #bbb;color:#555;padding:0 8px}.copy-row{margin-top:8px}.copy-btn{font-size:12.5px;font-weight:600;border:1px solid #ccc;color:#666;padding:6px 14px;min-height:36px}.copy-btn:hover{background:#111;border-color:#111;color:#fff}details.toc-details{border:1px solid #ddd;border-radius:10px}.end-box{border:0;border-top:1px solid #eee;border-radius:0;padding:18px 0 0;color:#888;font-size:14px}@media (max-width:640px){.head h1{font-size:27px}article h2{font-size:21px}}</style>
-</head>
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="非常AI每日简报 第0期（样刊）· 2026-11-05"><meta property="og:description" content="2026年11月5日 AI 简报：ChatGPT 搜索类查询量、权重空间编程研究、Netflix AI Discover，另附 1 篇延伸阅读。每条附原文链接与核验状态。">
+<meta property="og:url" content="https://feichangai.vip/news/2026-11-05.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="非常AI每日简报 第0期（样刊）· 2026-11-05">
+<meta name="twitter:description" content="2026年11月5日 AI 简报：ChatGPT 搜索类查询量、权重空间编程研究、Netflix AI Discover，另附 1 篇延伸阅读。每条附原文链接与核验状态。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=86ab35e8"></head>
 <body>
-<div id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
-  <a class="logo" href="../index.html">非常<span>AI</span></a>
-  <nav class="nav-links">
-    <a href="../index.html">首页</a>
-    <a href="../news/2026-12-27.html">今日简报</a>
-    <a href="../archive.html">存档</a>
-    <a href="../about.html">关于</a>
-  </nav>
+  <a class="logo" href="../index.html">非常<i>AI</i></a>
+  <nav aria-label="主导航"><a href="../index.html">首页</a><a href="../library.html">资料库</a><a href="../archive.html">存档</a><a href="../about.html">关于</a></nav>
 </div></header>
-
-<main class="wrap">
-  <div class="head">
-    <div class="kicker">每日简报 · 第 0 期（样刊）</div>
-    <h1>2026 年 11 月 5 日简报</h1>
-    <div class="meta">2026 年 11 月 5 日 星期四 · 3 条新闻 + 1 篇延伸阅读 · 整理：非常AI</div>
-    <p class="lede">本期 3 条新闻 + 1 篇延伸阅读：一个自报的搜索量数字、一项改权重的研究、一个选片新功能，外加一篇谈注意力的长信。</p>
-  </div>
-
+<main id="main" class="wrap">
+<section class="hero">
+  <p class="mast"><b>第 0 期（样刊）</b><span>11月5日 星期四</span></p>
+  <h1>2026 年 11 月 5 日简报</h1>
+  <p class="hello">本期 3 条新闻 + 1 篇延伸阅读：一个自报的搜索量数字、一项改权重的研究、一个选片新功能，外加一篇谈注意力的长信。</p>
   <details class="note">
     <summary>第 0 期样刊，了解说明</summary>
     <div class="note-body">本期为站点上线前的第 0 期样刊，素材取自乔木公开阅读目录 2026-11-04 列表，摘要均为本站自有文字、未搬运原文。本版已逐条核对原文：每条都给出原文直达链接、发布日期、来源性质与核验状态；乔木目录仅作为「发现渠道」标注，不再冒充原文。核验口径：原文已核 / 未独立核实 / 尚未确认 / 存在争议，标题力度与核验状态一致。</div>
   </details>
-
-  <details class="toc-details"><summary>本期目录 · 3 条 + 延伸阅读</summary><nav class="toc" aria-label="本期目录">
-    <div class="toc-title">本期目录</div>
-    <ol>
+</section>
+<nav class="sec toc" aria-label="本期目录"><h2 class="label">本期目录</h2><ol>
       <li><a href="#item-01">OpenAI 称：ChatGPT 的搜索类查询量，已约为谷歌的五分之一</a></li>
       <li><a href="#item-02">大模型亲手改了小模型的权重，修好了一个让它反复打转的毛病</a></li>
       <li><a href="#item-03">Netflix 推出 AI Discover：先选一个心情主题，再慢慢缩小范围</a></li>
       <li><a href="#item-04">延伸阅读 · Dan Koe：2027 年最赚钱的 AI 生意，是先让人看见你</a></li>
-    </ol>
-  </nav></details>
-
-  <article id="item-01">
-    <div class="rank">01</div>
-    <h2>OpenAI 称：ChatGPT 的搜索类查询量，已约为谷歌的五分之一</h2>
+    </ol></nav>
+<section class="sec"><article id="item-01">
+    <h3>OpenAI 称：ChatGPT 的搜索类查询量，已约为谷歌的五分之一</h3>
     <p>OpenAI 消费产品负责人 Adam Fry 接受 Big Technology 访谈时称，ChatGPT 的「搜索类查询」量已达谷歌约 20%，过去两个月周活从 10 亿涨到 12 亿。</p>
-    <figure style="margin:16px 0;"><img src="../assets/chatgpt-growth.webp" width="1400" height="788" loading="lazy" alt="Big Technology 原文配图：一条陡峭上升的增长曲线与 OpenAI 标志" style="width:100%;height:auto;display:block;border:1px solid #eee;"><figcaption style="font-size:12.5px;color:#888;margin-top:6px;">配图：Big Technology 原文插图（2026-11-03），示意 ChatGPT 增长曲线。</figcaption></figure>
+    <figure><img src="../assets/chatgpt-growth.webp" width="1400" height="788" loading="lazy" alt="Big Technology 原文配图：一条陡峭上升的增长曲线与 OpenAI 标志"><figcaption class="src">配图：Big Technology 原文插图（2026-11-03），示意 ChatGPT 增长曲线。</figcaption></figure>
     <p>先说清口径：按 Fry 的定义，搜索类查询指需要最新信息、过去会去搜索引擎完成的问题，如查人物地点、金融健康信息。这个比例由 OpenAI 自行定义、自行统计；记者追问多轮对话如何计数，本次可读取的公开部分未显示回答，计数方式尚未核实，报道也未提供可供外界复算的完整比较方法。</p>
     <p>这提供了观察 ChatGPT 搜索使用规模的一条企业自述，但不足以判断它替代了多少传统搜索，也不能据此计算搜索市场份额。</p>
     <div class="src">
-      <span class="chip">媒体报道</span><span class="chip verify">企业自述 · 未独立核实</span><br>
+      媒体报道 · 企业自述 · 未独立核实<br>
       来源：<a href="https://www.bigtechnology.com/p/openai-chatgpt-search-is-about-20" target="_blank" rel="noopener">Big Technology 对 Adam Fry 的访谈</a> · 2026-11-03
-      <div class="copy-row"><button class="copy-btn" data-copy="https://feichangai.vip/news/2026-11-05.html#item-01">复制本条链接</button><div class="copy-fallback">https://feichangai.vip/news/2026-11-05.html#item-01</div></div>
     </div>
-  </article>
-
-  <article id="item-02">
-    <div class="rank">02</div>
-    <h2>大模型亲手改了小模型的权重，修好了一个让它反复打转的毛病</h2>
+  </article><article id="item-02">
+    <h3>大模型亲手改了小模型的权重，修好了一个让它反复打转的毛病</h3>
     <p>MIT CSAIL 四位研究者让前沿模型 GPT-6 Astra 不训练、不算梯度，直接改小模型 Qwen3.5-0.8B 的权重，看能否让它数学变好。Astra 查出的不是知识不够，而是一个具体故障：这模型思考时容易原地打转、反复重复同一段推理，许多回答因耗尽输出额度而未能完成。它定位到相关参数，只改约 0.016%，打转大幅减少：同一测试口径下，MATH-500 从 7.9% 升到 48.1%，指令跟随 IFEval 从 21.0% 升到 62.3%。修改后的模型已公开，可下载试用，并有在线演示和独立复测。</p>
     <p>边界由作者自己划明：这修的是「已有能力被故障挡住」，不是增加能力；换一个没有打转毛病的 Gemma 3 270M，未观察到明确改善。还要提醒：独立审计按小模型官方推荐设置复测，未修改的原模型本可得约 44%（测试口径见本站核验记录），所以 7.9% 这个起点很大程度是「打转有多严重」的度量，不能读成数学能力涨了六倍。作为新的模型调试思路值得跟踪；作为通用方法是否实用，仍待更多模型与故障类型验证。</p>
     <div class="src">
-      <span class="chip">研究者一手报告</span><span class="chip verify">未经同行评审 · 有独立复测</span><br>
+      研究者一手报告 · 未经同行评审 · 有独立复测<br>
       来源：<a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener">研究者报告《Sparks of Weight-Space Programming》</a> · 2026-11-02；<a href="https://huggingface.co/RikiyaT/Qwen3.5-0.8B-weight-space-programming" target="_blank" rel="noopener">修改后模型页（含独立复测记录），Hugging Face</a>；独立审计：<a href="https://carlostoledo.co/reports/weight-space-programming.html" target="_blank" rel="noopener">Carlos Toledo 审计报告</a>、<a href="https://www.hedwigai.com/blog/weight-edit-math-or-loops" target="_blank" rel="noopener">HedwigAI 评测</a>
       <div class="corr">更正：本期样刊初版曾将本条转述为「图灵奖得主在播客中判断差距以月缩小」，与原文内容不符，本版已按原文更正。</div>
-      <div class="copy-row"><button class="copy-btn" data-copy="https://feichangai.vip/news/2026-11-05.html#item-02">复制本条链接</button><div class="copy-fallback">https://feichangai.vip/news/2026-11-05.html#item-02</div></div>
     </div>
-  </article>
-
-  <article id="item-03">
-    <div class="rank">03</div>
-    <h2>Netflix 推出 AI Discover：先选一个心情主题，再慢慢缩小范围</h2>
+  </article><article id="item-03">
+    <h3>Netflix 推出 AI Discover：先选一个心情主题，再慢慢缩小范围</h3>
     <p>Netflix 在电视应用里推出 AI Discover 新区域，入口是顶部导航新加的 Discover 标签，官方 2026 年 11 月 3 日发文宣布。用起来分三步：先挑一个主题，如「Scare Me」「Quick Watches」，每个主题配一段影片预览；选中后给出一批匹配推荐，想再细就继续点更具体的主题，或换一组新的；每部片旁有「Tune Your Recommendations」按钮，可保留推荐，也可明确说不要再推。</p>
-    <figure style="margin:16px 0;"><img src="../assets/netflix-discover-ui.jpg" alt="Netflix AI Discover 界面：主题卡片居中展示（Royal Court Intrigue），下方是 Get more options 按钮" style="width:100%;display:block;border:1px solid #eee;"><figcaption style="font-size:12.5px;color:#888;margin-top:6px;">图片来源：Netflix 官方演示素材（静态帧）。</figcaption></figure>
+    <figure><img src="../assets/netflix-discover-ui.jpg" alt="Netflix AI Discover 界面：主题卡片居中展示（Royal Court Intrigue），下方是 Get more options 按钮"><figcaption class="src">图片来源：Netflix 官方演示素材（静态帧）。</figcaption></figure>
     <p>值得关注的是反馈方式：你说某部不合口味，它会在 Discover 里记住、不再反复出现，官方称系统会按反馈实时调整。而这目前只是试验——官方称之为「试验场」，哪些功能留下或进入主界面，看反馈再定。</p>
     <p>范围与限制：先在美国、面向英文版会员、在受支持的电视上向一小部分人开放，未来几周逐步扩大；主题由 AI 参与生成，方法未披露；官方描述是点选主题，未提自由输入文字找片；全面上线与美国以外时间表均未给出。</p>
     <div class="src">
-      <span class="chip">官方一手</span><span class="chip verify">官方页已核读</span><br>
+      官方一手 · 官方页已核读<br>
       来源：<a href="https://about.netflix.com/en/news/introducing-ai-discover" target="_blank" rel="noopener">Netflix 官方新闻</a> · 2026-11-03；<a href="https://www.superhuman.ai/p/netflix-launches-ai-discover-to-make-finding-new-movies-easier" target="_blank" rel="noopener">Superhuman AI 报道</a> · 2026-11-04
-      <div class="copy-row"><button class="copy-btn" data-copy="https://feichangai.vip/news/2026-11-05.html#item-03">复制本条链接</button><div class="copy-fallback">https://feichangai.vip/news/2026-11-05.html#item-03</div></div>
     </div>
-  </article>
-
-  <article id="item-04">
-    <div class="rank">延伸阅读</div>
-    <h2>Dan Koe：2027 年最赚钱的 AI 生意，是先让人看见你</h2>
+  </article><article id="item-04">
+    <h3>Dan Koe：2027 年最赚钱的 AI 生意，是先让人看见你</h3>
     <p>Dan Koe 在长信中认为：AI 让做产品越来越容易之后，回报最高的技能是获取注意力——没人知道你是谁、你能提供什么，就没人付钱。此为作者观点，文中同时推广他自己的产品 Eden，作延伸阅读，不计入本期新闻。</p>
     <div class="src">
-      <span class="chip">作者观点</span><span class="chip verify">文内推广自有产品</span><br>
+      作者观点 · 文内推广自有产品<br>
       来源：<a href="https://letters.thedankoe.com/p/the-most-lucrative-ai-business-to" target="_blank" rel="noopener">Dan Koe 长信《The most lucrative AI business to start in 2027》</a> · 2026-11-03
-      <div class="copy-row"><button class="copy-btn" data-copy="https://feichangai.vip/news/2026-11-05.html#item-04">复制本条链接</button><div class="copy-fallback">https://feichangai.vip/news/2026-11-05.html#item-04</div></div>
     </div>
-  </article>
-
-  <div class="end-box">
-    本期完。往期见<a href="../archive.html" style="font-weight:700;">存档页</a>。本期为第 0 期样刊，完整核验记录由编辑部留存，条内来源与核验状态以上述标注为准。
-  </div>
+  </article></section>
+<div class="end"><p class="src">本期完。往期见<a href="../archive.html">存档页</a>。本期为第 0 期样刊，完整核验记录由编辑部留存，条内来源与核验状态以上述标注为准。</p></div>
 </main>
-
-<footer><div class="wrap">
-  <nav>
-    <a href="../index.html">首页</a><a href="../news/2026-12-27.html">今日简报</a><a href="../archive.html">存档</a><a href="../about.html">关于</a>
-  </nav>
-  非常AI · feichangai.vip<br>
-  本站资讯均标注来源与核验状态，只做自有摘要与点评并附原文链接，不全文转载。内容由 AI 辅助整理、人工复核。
+<footer><div class="wrap nav">
+  <p>内容由 AI 整理，附原文来源。</p>
+  <nav aria-label="页脚导航"><a href="../index.html">首页</a><a href="../library.html">资料库</a><a href="../archive.html">存档</a><a href="../about.html">关于</a></nav>
 </div></footer>
-
-<script>
-(function(){
-  var bar = document.getElementById('progress');
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-  }
-  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  document.querySelectorAll('.copy-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var url = btn.getAttribute('data-copy');
-      var fb = btn.parentElement.querySelector('.copy-fallback');
-      function ok(){ btn.textContent = '链接已复制'; setTimeout(function(){ btn.textContent = '复制本条链接'; }, 2000); }
-      function fail(){ if (fb) fb.style.display = 'block'; }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(ok, fail);
-      } else { fail(); }
-    });
-  });
-
-  var det = document.querySelector('.toc-details');
-  if (det && window.matchMedia('(min-width: 900px)').matches) det.open = true;
-  var links = document.querySelectorAll('.toc a');
-  var map = {};
-  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
-  if ('IntersectionObserver' in window) {
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) {
-          links.forEach(function(a){ a.classList.remove('active'); });
-          var a = map[e.target.id]; if (a) a.classList.add('active');
-        }
-      });
-    }, {rootMargin:'-20% 0px -70% 0px'});
-    document.querySelectorAll('article[id]').forEach(function(el){ obs.observe(el); });
-  }
-})();
-</script>
-</body>
-</html>
+</body></html>
