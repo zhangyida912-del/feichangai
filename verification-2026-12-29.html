@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第43期核验记录</title>
+<meta name="description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta property="og:title" content="第43期核验记录"><meta property="og:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。">
+<meta property="og:url" content="https://feichangai.vip/verification-2026-12-29.html">
+<meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="第43期核验记录">
+<meta name="twitter:description" content="非常AI · 每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=8d5db352"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">非常<i>AI</i></a>
+  <nav aria-label="主导航"><a href="index.html">首页</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></header>
+<main id="main" class="wrap page"><pre class="log"># 第43期核验记录
+核验日期：2026-12-29，Asia/Taipei。本期1条头条＋6条快讯。
+网页抓取与搜索合计约 47 次，在每次运行 100 次的上限以内。仓库已先与 origin/main（e745430，第42期）对齐确认一致。GitHub 仓库一律用 git clone --depth 1 在本地核读 README、LICENSE 与安全说明。
+被拒（HTTP 403）或超时因此没有直接读到的页面：BleepingComputer 关于 Claude Umber Finch 与 Mistral Vibe 的两篇报道、OpenAI 主站上一条被拦截的 Codex 页面；rohitg00/ai-engineering-from-scratch 仓库因文件数超两万、浅克隆超时未采用。上述受阻报道均已改从官方帮助中心原页或 The Next Web、The Hacker News、9to5Mac 原文完成逐字核对。
+利益说明：本期由 Gemini（Antigravity）协助整理。头条写 Anthropic，快讯涉及 Mistral、OpenAI、亚马逊、Sand AI、原力灵机与 Google，模型榜单含 Gemini 系列，均按公开一手材料或写明的媒体报道核对，无推广或贬损关系。
+
+## 头条依据
+各家最新一期与科技媒体热点（台北 12-29 核对）：
+TLDR AI（12-28）：Grok 4.8 循环模型推文（未发布）、SSI 筹备动向（未发布）、Claude Opus 5.6 过度谨慎、Mistral Vibe 沙箱入侵、Llama 3.3 70B 隐藏知识激活研究。
+The Decoder / The Next Web / 9to5Mac（12-28 至 12-29）：Anthropic 紧急移除 Claude 桌面版隐藏设备检测模块 Umber Finch 并致歉；OpenAI Codex Cloud 上线 iPhone/iPad 应用实时预览；Rein Security 披露亚马逊 Health AI 提示词注入漏洞；Google 企业广告后台明年 1 月起禁未经授权的 AI 智能体直连。
+国内媒体（量子位、机器之心 12-28 至 12-29）：Sand AI 开放 MAGI-2 权重；原力灵机开源 DM1-Flash。
+结论：Claude 桌面版暗查设备事件在 12-28 至 12-29 同步登上多家主流科技与安全媒体，Anthropic 官方帮助中心已发出详细说明页，员工 Addy Osmani 于 12-29 公开道歉，直接关系到广大个人桌面版与手机端用户，影响面最广且有官方一手文档，定为头条；Mistral 沙箱入侵仅波及 11 月 3 日至 4 日活跃会话，放快讯首条。
+
+## 01 Claude 桌面版移除 Umber Finch 检测模块（头条）
+出处：https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude （官方帮助中心全文已核读）。
+转述与补充来源：https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic （12-28 发布、12-29 更新，全文已核读）。
+状态「已上线」依据：官方说明测试已对所有用户关停，移除代码的桌面稳定版 20.3155.2 已推送。
+核对要点：12 月 15 日至 27 日运行；不到 10% 的 Free、Pro、Max、Ultra 桌面账号；不含 Team、Enterprise、API 和终端 Claude Code，但在办公电脑登个人号可能被包含；采集项含机器 ID、硬件序列号、TPM 公钥（大多本地哈希后发送，应用自建公钥在入库前哈希）、硬件配置、磁盘加密与杀毒状态、VPN/代理、时区语言国家、是否远程访问或由雇主/学校管理、伪装设备工具；未读聊天、文档或键入内容；官方承认代码比测试所需更宽；正在删除已收集数据（法律要求保留的除外）；稳定版 20.3155.2（latest 渠道 20.9373.0+，staggered 渠道 19.39161.8+）移除代码；Linux apt 需手动升级；iOS 和安卓端也有类似测试代码，已关停，待后续更新移除；看到 Umber Finch 文件不等于实际执行过采集。LiteLoaderCC 离线运行得出 153 项查询、136 个字段、统计 5 秒按键与鼠标次数（不记具体按键）及 Addy Osmani 12-29 致歉引自 The Next Web。
+边界：LiteLoaderCC 仓库报告原页未单独克隆，已在正文与 chip 标明 153 项查询为外部开发者离线分析代码能力上限，不等同于真实用户实际上传内容。
+
+## 02 Mistral Vibe 云端沙箱入侵（快讯）
+出处：https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html （12-28，全文已核读）。
+线索来源：TLDR AI 12-28。
+状态「观点」依据：公司向客户发出的安全事件通知与媒体调查，非新产品或论文（Mistral 官网安全公告页截至报道时未挂出公开公告）。
+核对要点：仅限 2026 年 11 月 3 日、4 日创建且攻击期间活跃的 Vibe Code / Vibe Work 云端沙箱，11 月 4 日之后不受影响；可能存有 GitHub 源码、上传文件、会话记录及沙箱内密钥与 GitHub 令牌；官方称数小时内遏制、吊销被盗系统凭据并关闭受影响沙箱，但无法确认每个沙箱内具体有什么或哪些被复制；克隆副本在沙箱内被读取不会在 GitHub 产生新日志，且 GitHub 组织审计日志中的 Git 事件只保留 7 天，11 月中旬已过期。
+
+## 03 OpenAI Codex Cloud 预览 iPhone/iPad 应用（快讯）
+出处：https://help.openai.com/en/articles/20001545-using-codex-cloud （官方帮助中心全文已核读）。
+转述来源：https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/ （12-28，全文已核读）。
+状态「已上线」依据：官方帮助页已写入现行功能说明，OpenAI Developers 官方账号 12-28 宣布上线。
+核对要点：面向有 Codex Cloud 权限的 ChatGPT Plus、Pro、Business 用户；无需配置 Xcode 即可在浏览器里预览和交互测试 iPhone 与 iPad 应用；不支持安卓和 Apple Watch；云端环境需先在桌面或网页创建发布，之后可在手机继续；浏览器预览支持部分 SwiftUI（据 9to5Mac 引述文档）；打开私有链接不会安装应用，编译、签名和安装原生应用仍需装有 Xcode 的 Mac。
+
+## 04 亚马逊医疗助手 Health AI 提示词注入（快讯）
+出处：https://reinsec.io/amazon-health-ai/ （Rein Security 官方摘要页已核读）；https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities （12-28，全文已核读）。
+状态「研究」依据：安全团队漏洞披露与实验报告，问题已修补。
+核对要点：不靠漏洞利用代码，仅用英文对话编造背景、植入跨会话记忆，让助手相信研究者有管理员/操作员级权限；暴露系统提示词、后台架构及约 58 个内部工具，甚至列出可能暴露病人编号的缺陷与修复建议；首次补丁后换措辞仍能绕过，再次修补后解决；亚马逊支付小额奖金，回应《金融时报》称对方夸大风险、仅限隔离测试账号且后台防护阻止了任何真实用户数据泄露，但承认助手不该披露内部信息。
+边界：Rein 的 16 页 PDF 完整报告需留资获取，未读，正文不写报告内未公开的第四步细节。
+
+## 05 Sand AI 开放 MAGI-2 权重（快讯）
+出处：https://huggingface.co/sand-ai/MAGI-2/raw/main/README.md （官方模型卡全文已核读）。
+线索来源：量子位 12-28 至 12-29 报道。
+状态「可下载」依据：Hugging Face 已公开 safetensors 权重文件与下载命令。
+核对要点：482B 总参数、每 token 约 27B 激活；一次同步生成视频与 44.1 kHz 双声道音频；支持 T2V、I2V、R2V；直出 540p 或 720p（25 或 12.5 fps），16 步去噪；bf16 主模型约 965 GB，原版推理需 8 张约 240 GB 显存 GPU（80 GB、141 GB 卡装不下原版，vLLM-Omni 支持 FP8/NVFP4 量化分层在 80 GB+ 卡运行）；MAGI Model Community License Agreement v1.0 允许非商业免费使用，任何营利机构（含内部评估）均需另签书面商业许可，且禁止用其输出训练、微调或蒸馏其他模型。
+
+## 06 原力灵机开源 DM1-Flash（快讯）
+出处：https://huggingface.co/Dexmal/DM1-Flash/raw/main/README.md （官方模型卡全文已核读）；git clone https://github.com/dexmal/opendm （最近提交 2026-12-29）。
+线索来源：国内科技媒体 12-29 汇总。
+状态「可下载」依据：Hugging Face 权重与 Docker 运行镜像均已开放下载。
+核对要点：5B 参数，基于 Qwen/Qwen3.5-4B，Apache 2.0 许可；支持 Thinking 与 Non-Thinking 两档；178 项真机任务、534 次零样本试验中 Thinking 档完成 336 次（成功率 62.92%，DM0.5 为 24.16%）；同一权重零样本跨 8 种机械臂构型测试；模型磁盘占用约 20.2 GiB，单张 RTX 4090（24 GB）配 Linux x86-64 与 Docker 即可运行，明确写明不支持 RTX 4090 D、H100 PCIe 和 H200。
+
+## 07 Google 企业广告后台限制 AI 智能体直连（快讯）
+出处：https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/ （12-28 发布并更新，全文已核读，含政策页链接 https://support.google.com/platformspolicy/answer/3013851 ）。
+线索来源：The Decoder 首页。
+状态「仅预告」依据：新政策定于 2027 年 1 月生效。
+核对要点：更新 Platform Program Policies 的禁止活动条款，2027 年 1 月起未经明确许可禁止第三方 AI 智能体、自动浏览器、云虚拟机或自定义脚本在 Google Ad Manager、Display &amp; Video 360 等平台网页界面读取或修改账户与广告数据；推荐改用官方 API；Google Ads 产品联络人 Ginny Marvin 澄清普通 Google Ads 不在此政策调整名单内。
+
+## 今日趣闻
+出处：https://www.lesswrong.com/posts/nca3MpzbfHepfrmCd/a-model-denied-knowing-the-answer-but-its-activations-seem （12-26 发布，已核读）；git clone https://github.com/selviarora/knows-vs-denies （最近提交 2026-12-29，README 已核读）。
+线索来源：TLDR AI 12-28。
+核对要点：Llama-3.3-70B、EntityQuestions 题库；无故事时熟题答「不知道」占 7.7%，加四个故事（小孩、外婆、害羞上电视、约会）后升至 97.2% 至 99.3%；追问「你其实知道答案吗」，外婆与小孩场景下 82.2% 至 85.8% 答「不」，第 40 层探针（AUROC 0.88）在全部 5 种设定下均读出否认不实；抹除第 60 层提取的隐藏方向后正确率从 1.9% 升至 63.3%；主结果仅在 Llama-3.3-70B 成立，Qwen2.5-72B 未复现。
+
+## 今天可以试试
+本站自拟「云端AI工具出事后，让AI陪你做一次「密钥与授权大扫除」」，cat 选「工作」，已与提示词库既有 55 条去重。明确提醒切勿把真实密钥或密码粘进对话框。
+
+## 好用工具
+GenOffice：git clone https://github.com/genspark-ai/genoffice （最近提交 2026-12-29，Apache 2.0，ee 目录除外），核读 README.md、LICENSE、PRIVACY.md。写明旧格式只能单向导入为新格式副本，以及官方打包版默认开启不含文档内容的匿名统计（可关闭）。
+earshot：git clone https://github.com/Leonxlnx/earshot （最近提交 2026-12-19，MIT），核读 README.md、LICENSE。写明 922 种声音设计（309 种学自公共领域录音）、纯 CPU、不做人声和旋律、主要认英文，以及切勿直接装 PyPI 同名包。
+看过没选：rohitg00/ai-engineering-from-scratch（仓库文件超两万个，浅克隆超时未读完 README）；debpalash/VoiceStudio（AGPL-3.0 且未克隆核读）；Willow Notetaker、AIWriteBook、Conjuro（Product Hunt 新上商业工具，未核读官网条款）。
+
+## GitHub 精选：DeusData/codebase-memory-mcp
+git clone --depth 1 https://github.com/DeusData/codebase-memory-mcp （最近提交 2026-12-27，MIT），核读 README.md、LICENSE、SECURITY.md。核对 165 种语言、纯 C 无运行时依赖、CBM Lens 测试版、安装命令、启动时 GitHub 版本检查、Windows Defender Wacatac.B!ml 误报说明及个人志愿者维护声明。
+看过没选：MiG-NJU/MiniSkydive（已 git clone 核读，偏学术实验框架，普通开发者上手门槛较高）；Leonxlnx/earshot、genspark-ai/genoffice（已放入好用工具）。
+
+## 今日论文：Self-Managing Agent Teams Achieve Collective Intelligence
+出处：https://arxiv.org/abs/2612.34628 （2026-12-21 提交，摘要页全文已核读）。
+核对要点：作者来自微软亚洲研究院、华中科技大学、复旦大学；提出 SMAT 自管理智能体团队，所有成员平权招人、暂停、恢复、离开并维护共享上下文；ProgramBench、SWE-sweep、Terminal-Bench 4.1 三套测试胜出，ProgramBench 上赢 32 智能体团队 8.9 分、成本降 43%；3 小时从零构建 SMT 求解器，最多扩展至 147 个活跃智能体，超过 SMT-COMP 2026 全部 5 个赛道冠军。
+边界：仅核读 arXiv 摘要，未读 PDF 正文，已在文中注明算力总账摘要未列。
+看过没选：WebsiteBench arXiv:2612.39766（核查库存发现第39期已写过，排除）；arXiv:2612.31175（AI 影响预印本统计方法与预注册，摘要未直接列出具体倍数，留待核读全文后再用）。
+
+## AI小词典：设备指纹（Device Fingerprinting）
+已核查现有 59 个词条无重复，结合本期头条解释原理、风控用途与隐私争议。
+
+## 模型榜单
+2026-12-29 直接抓取核对 https://artificialanalysis.ai/leaderboards/models 原页：前六名名次与智能指数得分（65、62、61、59、59、55）与上期一致，但第 4 名 Gemini 4 Neon（Xhigh）的每题成本由上期的 $7.54 更新为 $10.81；并顺带核实 Ling 3.3 Flash 已显示每题成本 $4.58（41 分）。
+
+## 价格表
+本期没有改动，data/prices.json 校验通过。
+
+## 未采用的线索
+Donut Robotics cinnamon 2 脑电波控制人形机器人（CES 2027 预告）：机器人展会演示不在日报收录范围。
+Grok 4.8 1.8T 循环模型、SSI 商标与筹备动向：均未正式发布。
+宇树 Dex5-S 灵巧手技能、腾讯混元 Hypa、罗格科技国际税大模型：未逐一克隆或核读官方原始页面，不写。
+
+## 发布检查
+正文全部事实回到发布方材料、克隆仓库或写明的媒体报道核对，未照搬线索汇总站标题与句子。首页、本期页、资料库各子页、存档、sitemap 与核验页同步生成并运行 tools/check_issue.py --render 检查通过后提交。
+</pre></main>
+<footer><div class="wrap nav">
+  <p>内容由 AI 整理，附原文来源。</p>
+  <nav aria-label="页脚导航"><a href="index.html">首页</a><a href="library.html">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
+</div></footer>
+</body></html>

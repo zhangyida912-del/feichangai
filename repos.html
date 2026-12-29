@@ -9,7 +9,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GitHub 开源精选 · 非常AI">
 <meta name="twitter:description" content="非常AI GitHub开源精选：每天推荐一个靠谱的AI Skill、MCP服务器或开源项目，标清许可证、更新时间和安全提醒。"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=ded754ec"></head>
+<link rel="stylesheet" href="assets/site.css?v=8d5db352"></head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap nav">
@@ -17,9 +17,13 @@
   <nav aria-label="主导航"><a href="index.html">首页</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<div class="lib-head"><h1>GitHub 开源精选</h1><p>34 个 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p></div>
-<input class="search" id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button></div>
-<div class="grid"><article class="pcard" data-cat="工具"><h2>NVIDIA/garak</h2>
+<div class="lib-head"><h1>GitHub 开源精选</h1><p>35 个 Skill、MCP 服务器和 AI 开源项目，写清许可、维护情况和安全提醒。</p></div>
+<input class="search" id="q" type="search" placeholder="搜一搜：Skill、MCP、Claude……" aria-label="搜索"><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="MCP">MCP</button><button class="chip-btn" aria-pressed="false" data-cat="工具">工具</button><button class="chip-btn" aria-pressed="false" data-cat="Skill">Skill</button><button class="chip-btn" aria-pressed="false" data-cat="框架">框架</button><button class="chip-btn" aria-pressed="false" data-cat="模型">模型</button></div>
+<div class="grid"><article class="pcard" data-cat="MCP"><h2>DeusData/codebase-memory-mcp</h2>
+<p>给大型代码库建一张本地「关系地图」的 MCP 服务器：用纯 C 写成，不用装 Docker 或额外运行环境，支持解析 165 种语言与配置文件，把函数调用链、文档对应关系和部署配置存进本地知识图谱。编程智能体查代码时按图索骥，少读冤枉文件、省上下文额度；还带测试版可视化界面 CBM Lens，能在本地浏览器看 3D 结构图。</p><p><b>适合谁</b>　用 Claude Code、Codex 等工具维护大中型代码库、嫌 AI 老是反复翻大文件烧额度的开发者；只写几十行小脚本的不用装。</p><p><b>安装前</b>　会读取你指定的整个代码库、在后台启动常驻进程，并改写所选编程工具的配置文件和钩子；不想装钩子可加 --no-hooks，只装程序不改配置加 --skip-config。索引和查询都在本地跑，不上传源码，但启动时会连一次 GitHub 接口检查更新。官方说明 Windows Defender 可能把程序误报为 Wacatac.B!ml；项目由个人志愿者维护，装前建议先打开安装脚本看一眼并校验发布签名。</p><pre class="code">curl -fsSL https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/install.sh | bash
+codebase-memory-mcp daemon start --open --port=9749</pre><p class="src">MIT · 更新于 2026-12-27 · Martin Vogel（DeusData，个人志愿者维护）</p>
+<p class="foot"><span>MCP · <a href="news/2026-12-29.html#repo">第43期</a></span><a href="https://github.com/DeusData/codebase-memory-mcp" target="_blank" rel="noopener" aria-label="DeusData/codebase-memory-mcp 仓库（新窗口打开）">GitHub</a></p></article>
+<article class="pcard" data-cat="工具"><h2>NVIDIA/garak</h2>
 <p>给聊天机器人做「体检」的命令行工具：自动发去一大批刁钻问题，看它会不会胡说、泄露资料、被人用话术带偏，最后列出哪类问题没扛住、失败率多少。内置 190 多组测试，本地模型、OpenAI、Anthropic 等接口，还有自己搭的网页接口都能测。</p><p><b>适合谁</b>　自己做了客服机器人、知识库问答，上线前想先找毛病的开发者；只是平时用 AI 聊天的不用装。</p><p><b>安装前</b>　会在你的电脑上运行 Python，按需下载模型，并把测试问题和回答写进日志和报告文件；测云端模型要在环境变量里放自己的 API 密钥。默认会跑全部启用的测试，请求可能很多，费用算你的，先用参数只跑一组。测试内容里有越狱话术、有害言论等，报告别随便外传。README 没写专门的免责声明；只测自己的或得到许可的系统，这条是本站提醒。</p><pre class="code">python -m pip install -U garak
 garak --list_probes
 python3 -m garak --target_type huggingface --target_name gpt2 --spec probes.dan.Dan_11_0</pre><p class="src">Apache 2.0 · 更新于 2026-12-22 · 英伟达（NVIDIA 官方组织）</p>
