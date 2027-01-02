@@ -1,3 +1,6 @@
+# 非常AI feichangai.vip
+# 欢迎搜索引擎与 AI Agent 抓取、引用本站内容，引用请注明出处并链接原文页面。
+# 给 Agent 的站点说明：https://feichangai.vip/llms.txt
 User-agent: *
 Allow: /
 

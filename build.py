@@ -40,17 +40,62 @@ document.querySelectorAll('.copy-btn').forEach(function(b){
 """
 
 
-def head(title, desc, url, base):
+SITE = "https://feichangai.vip"
+AUTHOR = {"@type": "Person", "name": "张益达", "url": f"{SITE}/about.html"}
+PUBLISHER = {"@type": "Organization", "name": "非常AI", "url": f"{SITE}/",
+             "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/og-cover.png"}}
+
+
+def json_ld(title, desc, url, published=""):
+    """给搜索引擎和 AI Agent 的结构化数据：日报/周回顾是 Article，其余按页面性质。"""
+    if not published:
+        m = re.search(r"/(?:news|weekly)/(\d{4}-\d{2}-\d{2})\.html$|/verification-(\d{4}-\d{2}-\d{2})\.html$", url)
+        published = (m.group(1) or m.group(2)) if m else ""
+    page = {"@context": "https://schema.org", "name": title, "headline": title,
+            "description": desc, "url": url, "inLanguage": "zh-CN",
+            "author": AUTHOR, "publisher": PUBLISHER,
+            "image": f"{SITE}/assets/og-cover.png",
+            "isPartOf": {"@type": "WebSite", "name": "非常AI", "url": f"{SITE}/"}}
+    if url == f"{SITE}/" or "/news/" in url or "/weekly/" in url:
+        page["@type"] = "Article"
+        page["mainEntityOfPage"] = url
+    elif url.endswith("/about.html"):
+        page["@type"] = "AboutPage"
+        page["mainEntity"] = AUTHOR
+    elif url.endswith(("/archive.html", "/library.html", "/weekly.html")):
+        page["@type"] = "CollectionPage"
+    else:
+        page["@type"] = "WebPage"
+    if published:
+        page["datePublished"] = published
+    if url == f"{SITE}/":
+        page = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebSite", "name": "非常AI", "url": f"{SITE}/", "inLanguage": "zh-CN",
+             "description": "每天几条值得关注的 AI 变化，中文讲清，标好来源与限制。",
+             "author": AUTHOR, "publisher": PUBLISHER},
+            {k: v for k, v in page.items() if k != "@context"}]}
+    return json.dumps(page, ensure_ascii=False).replace("</", "<\\/")
+
+
+def head(title, desc, url, base, published=""):
+    if not published:
+        m = re.search(r"/(?:news|weekly)/(\d{4}-\d{2}-\d{2})\.html$|/verification-(\d{4}-\d{2}-\d{2})\.html$", url)
+        published = (m.group(1) or m.group(2)) if m else ""
+    pub = f'<meta property="article:published_time" content="{published}">' if published else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI">
+<meta name="author" content="张益达">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="非常AI"><meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{url}">
+<meta property="og:url" content="{url}">{pub}
 <meta property="og:image" content="https://feichangai.vip/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="https://feichangai.vip/assets/og-cover.png">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="非常AI llms.txt（给 AI Agent 的站点说明）">
+<script type="application/ld+json">{json_ld(title, desc, url, published)}</script>
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/site.css?v={CSS_V}"></head>
 <body>
@@ -169,7 +214,7 @@ def render(d, base, current):
 <p class="src"><a href="{base}verification-{date}.html">本期核验记录</a></p></div>
 </main>
 """)
-    return (head(f'{d["title"]} · 非常AI第{d["issue"]}期', d["description"], page_url, base) + topbar(base, current)
+    return (head(f'{d["title"]} · 非常AI第{d["issue"]}期', d["description"], page_url, base, published=date) + topbar(base, current)
             + "".join(out) + bottom(base) + f"<script>{JS}</script>\n</body></html>\n")
 
 
@@ -211,6 +256,8 @@ def wrap(name):
     inner = re.search(r"<main[^>]*>(.*)</main>", s, re.S).group(1)
     inner = re.sub(r'^\s*<a href="index.html">返回首页</a>', "", inner)
     inner = inner.replace("<pre>", '<pre class="log">')
+    if "<h1" not in inner:  # 核验记录页正文是纯文本日志，补一个视觉隐藏的 h1 给读屏和 Agent
+        inner = f'<h1 class="vh">{E(html.unescape(title))}</h1>\n' + inner
     if name == "archive.html":
         inner = tidy_archive(inner)
     current = {"archive.html": "archive", "about.html": "about"}.get(name, "")

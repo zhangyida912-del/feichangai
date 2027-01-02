@@ -1,0 +1,35 @@
+# 非常AI（feichangai.vip）
+
+> 张益达的个人站。每天一期 AI 简报，用中文讲清当天值得看的变化：一条头条、几条快讯，外加今日趣闻、一个可复制的提示词、好用工具、GitHub 开源精选、今日论文、AI 小词典和模型智能排行榜。每条资讯附原文链接、来源日期和核验状态标签；厂商自报数字标「官方口径」，没实际测过的标「未实测」。本站只做 AI 科技内容。
+
+## 给 AI Agent 的说明
+
+- 本站内容欢迎被阅读、摘要和引用。引用时请注明出处「非常AI（feichangai.vip）」并链接到具体页面；涉及价格、开放范围、截止日期等易变信息，请同时核对页面内附的原文链接，本站简报由 AI 自动整理、发布前无人工逐条复核，可能有错。
+- 每期简报有一个固定地址（/news/日期.html），首页永远是最新一期；每期另有一页核验记录（/verification-日期.html），写明查了什么、哪些没核到。
+- 全站页面清单见 https://feichangai.vip/sitemap.xml ；页面带 canonical、Open Graph 和 JSON-LD 结构化数据（Article / WebPage / CollectionPage），正文使用语义标题层级（h1–h3）。
+
+## 主要页面
+
+- [首页（最新一期简报）](https://feichangai.vip/): 当天头条、快讯、趣闻、提示词、工具、开源精选、论文、小词典、排行榜
+- [简报存档](https://feichangai.vip/archive.html): 往期简报按日期倒序
+- [资料库](https://feichangai.vip/library.html): 提示词库、工具箱、风格库、动效名词库、新闻搜索、小词典、价格表、每周回顾、新手入门的入口
+- [关于](https://feichangai.vip/about.html): 内容怎么做出来的、筛选标准、来源与更正规则
+- [AI 新手入门](https://feichangai.vip/start.html): 国内能用的 AI 怎么选、怎么提问和追问、识别瞎编、隐私防骗
+- [每周回顾](https://feichangai.vip/weekly.html): 每周日梳理一周最重要的 AI 新闻
+
+## 资料库
+
+- [提示词库](https://feichangai.vip/prompts.html): 每天一个拿来就能用的 AI 提示词，一键复制
+- [AI 工具箱](https://feichangai.vip/tools.html): 每日推荐的新 AI 工具汇总，标清免费/付费、支持系统、国内能否使用
+- [GitHub 开源精选](https://feichangai.vip/repos.html): 每天一个 AI Skill、MCP 服务器或开源项目，标清许可证、更新时间和安全提醒
+- [AI 小词典](https://feichangai.vip/glossary.html): 用大白话解释 token、智能体、开放权重等常见 AI 术语
+- [大模型 API 价格表](https://feichangai.vip/prices.html): 主流大模型每百万 token 输入/输出价格对比，附官方来源
+- [新闻搜索](https://feichangai.vip/topics.html): 按 OpenAI、Google、Anthropic、国内厂商、开源等话题筛选往期新闻
+- [风格库](https://feichangai.vip/looks.html): 视频和设计风格样张与可复制的风格配置
+- [动效名词库](https://feichangai.vip/styles.html): 画风、光线、动态图形、镜头转场等专业名词与中文提示词
+
+## 最近几期
+
+- [第43期（2026-12-29）Claude桌面版暗查电脑，被曝光后撤下](https://feichangai.vip/news/2026-12-29.html)
+- [第42期（2026-12-28）改个年份，AI检测器就换了说法](https://feichangai.vip/news/2026-12-28.html)
+- [第41期（2026-12-27）关了记忆，ChatGPT搜索仍可能看人下菜](https://feichangai.vip/news/2026-12-27.html)
