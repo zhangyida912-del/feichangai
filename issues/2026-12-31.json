@@ -1,0 +1,247 @@
+{
+ "date": "2026-12-31",
+ "weekday": "星期四",
+ "issue": 45,
+ "minutes": 6,
+ "title": "Grok 5跨年进入测试，1.8万亿参数先给受邀用户",
+ "description": "非常AI第45期：Grok 5进入测试、River-1-Base开放2.66万亿参数权重，腾讯披露Hy日调用超100万亿Token，人工智能法草案公开征求意见。",
+ "hello": "早上好 ☀️ 今天6分钟：Grok 5跨年进测试；2.66万亿参数权重直接开放下载。",
+ "lead": {
+  "id": "item-01",
+  "title": "Grok 5跨年进入测试，1.8万亿参数先给受邀用户",
+  "tldr": "SpaceX旗下超级智能部门SpaceXSI于12月31日发布Grok 5 Beta，面向编码、工程与知识工作，先向Ultra订阅用户、受邀测试者和部分企业API客户开放。官方口径为1.8万亿参数循环Transformer，Artificial Analysis智能指数60分，明显高于上一代Grok 4.7的34分。",
+  "paras": [
+   "这次发布最值得注意的不是参数数字本身，而是训练与开放方式。公司称，Grok 5用100万亿Token训练，首次采用自研C++训练栈，在22万块英伟达GPU上用11天完成预训练；推理侧则换成自研CUDA与内联PTX引擎。以上均为官方口径，训练成本、数据构成和完整安全评估尚未随模型卡公开，因此现阶段只能把它看作一次高规格Beta，而不是已经完成独立验证的正式版。",
+   "能力信号来自两套分数。公司自报的TeslaBench为85.3%，并称其在SpaceX与特斯拉真实工程基准上超过已公开模型；这类内部任务外界无法复现，应明确标为公司称。第三方Artificial Analysis给出的智能指数为60分，较Grok 4.7的34分提升26分，但仍低于Claude Opus 5.6的65分，与Gemini 4 Neon处于同一档。价格与门槛同样具体：API标价为每百万输入Token 2美元、输出6美元、缓存输入0.2美元，Beta期间五折；开发者文档所列上下文为57.6万Token，提示达到25.6万Token后价格翻倍。普通用户目前主要通过申请或Ultra订阅接触，企业API也只对受邀团队开放，正式开放日期未公布。",
+   "演示环节主打多智能体工程：公司称，Grok 5曾在一次会话中运行2.9万个智能体、生成450万行代码，依据照片、激光雷达和城市数据重建曼哈顿4.5万多栋建筑，并加入可乘坐的地铁与交通信号。演示能说明系统调度规模，却不能替代对代码质量、事实准确性和长期任务稳定性的独立测试；后续最关键的观察点，是模型卡、公开API范围和第三方复测何时落地。"
+  ],
+  "why": "Grok 5把竞争焦点从「谁的参数更大」拉回训练效率、工程任务和单位成本：11天、22万卡与五折Beta价都是可追踪的经营信号。但它仍是受邀测试，内部基准占比较高，公开指数也未登顶。企业真正该问的不是演示有多大，而是开放后在自有代码库和文档任务上，每完成一个合格任务要花多少钱、等多久。",
+  "facts": [
+   [
+    "参数与架构",
+    "1.8万亿参数循环Transformer（官方口径）",
+    true
+   ],
+   [
+    "训练规模",
+    "100万亿Token、22万块GPU、11天（官方口径）",
+    false
+   ],
+   [
+    "第三方分数",
+    "Artificial Analysis智能指数60分，上一代34分",
+    false
+   ],
+   [
+    "API价格",
+    "标价2/6美元每百万输入/输出Token，Beta五折",
+    false
+   ]
+  ],
+  "chip": "SpaceXSI官方发布页＋Artificial Analysis分数的公开报道交叉核对；内部工程基准为公司称",
+  "date": "2026-12-31",
+  "links": [
+   [
+    "SpaceXSI：Introducing Grok 5",
+    "https://spacexsi.com/news/grok-5"
+   ],
+   [
+    "TrustTheBench：Grok 5 beta launches",
+    "https://trustthebench.com/news/grok-5-beta-launch-benchmarks"
+   ]
+  ],
+  "status": "测试中",
+  "tags": [
+   "Grok 5",
+   "SpaceXSI",
+   "前沿模型"
+  ]
+ },
+ "flash": [
+  {
+   "id": "item-02",
+   "emoji": "🌊",
+   "title": "River-1-Base开放权重，2.66万亿参数只激活528亿",
+   "text": "由xAI联合创始人Igor Babuschkin参与创办的River AI于12月31日在Hugging Face发布River-1-Base。官方口径为总参数2.66万亿、每Token激活528亿、原生上下文约100万Token，权重共254个分片、约5.32TB。它只是预训练基座，没有指令微调、聊天模板和工具调用，完整部署约需1.88TB GPU显存及469GB主机内存。许可证允许商业微调与再分发，但对外发布的衍生模型名称必须包含「River」；所有基准目前均为公司自测。",
+   "chip": "River模型卡与多家技术报道交叉；分数为公司称",
+   "date": "2026-12-31",
+   "url": "https://agentscamp.com/news/2027-01-01-river-ai-river-1-base-open-weight-moe",
+   "status": "可下载",
+   "tags": [
+    "开源",
+    "MoE",
+    "基座模型"
+   ]
+  },
+  {
+   "id": "item-03",
+   "emoji": "🤖",
+   "title": "Agnes 3.1双模型开放下载，Flash用Apache 2.0",
+   "text": "Agnes AI于12月31日发布Agnes 3.1 Pro与Flash权重，两者均可接收文本、图片和视频，配置上下文约100万Token，并支持原生工具调用。Pro语言模型约1470亿参数、每Token激活83亿，BF16权重约需345GB显存；Flash约420亿参数、激活44亿，约需84GB显存。Flash采用Apache 2.0，Pro则使用Qwen Community License 1.0，部分商业用途有额外条件。公司自报Pro在DeepSWE 1.1得79.6分，但尚无独立复测。",
+   "chip": "Hugging Face模型卡与许可证文件核对；基准为公司称",
+   "date": "2026-12-31",
+   "url": "https://aitamer.news/posts/agnes-3-1-pro-flash-open-weights-1m-context-multimodal/",
+   "status": "可下载",
+   "tags": [
+    "多模态",
+    "开源",
+    "编码"
+   ]
+  },
+  {
+   "id": "item-04",
+   "emoji": "🐧",
+   "title": "腾讯年终全员信：Hy日调用量超过100万亿Token",
+   "text": "腾讯总办12月31日发布全员邮件，复盘2026年并提出2027年三大方向：坚定发展AI新业务、让所有核心业务站上AI前线、以联合作战凝聚整体优势。邮件称，Hy模型已进入国内第一梯队，Token调用量跃升至每天100T以上，即100万亿以上；WorkBuddy被定位为AI ToB办公行业第一，小微继续融入微信生态，元宝则提升产品体验与留存。上述排名和调用量均为公司口径，邮件未给出统计范围、付费占比或与同行可比的统一口径。",
+   "chip": "界面新闻等媒体引述全员邮件原文",
+   "date": "2026-12-31",
+   "url": "https://finance.sina.com.cn/tech/roll/2026-12-31/doc-inkfzcte8911085.shtml",
+   "status": "观点",
+   "tags": [
+    "腾讯",
+    "混元",
+    "WorkBuddy"
+   ]
+  },
+  {
+   "id": "item-05",
+   "emoji": "⏱️",
+   "title": "最聪明模型要27分钟，最快前沿模型只要29秒",
+   "text": "Artificial Analysis在12月31日把智能指数与「每任务耗时」画在同一张图上。结果显示，速度—智能帕累托前沿几乎只剩Anthropic、OpenAI和Google三家，且除GPT-6 Luna外，入选模型基本都是12月新发布。Claude Opus 5.6最高档为65分，但每项代表性任务约需27分钟；GPT-6 Luna低档最快，约29秒完成。耗时由输出Token数除以端到端输出速度估算，并非真实工作流秒表，因此更适合比较档位取舍，不宜直接当作办公效率承诺。",
+   "chip": "Artificial Analysis图表及CryptoBriefing报道",
+   "date": "2026-12-31",
+   "url": "https://cryptobriefing.com/anthropic-openai-google-ai-frontier-december/",
+   "status": "研究",
+   "tags": [
+    "模型评测",
+    "推理速度",
+    "年终盘点"
+   ]
+  },
+  {
+   "id": "item-06",
+   "emoji": "🗓️",
+   "title": "三大厂一年发约73个模型，平均五天一个",
+   "text": "韩国《朝鲜日报》旗下ChosunBiz于12月30日统计，OpenAI、Anthropic与Google在2026年共推出约73个通用及专用AI模型，平均约五天一个；若把不同性能、尺寸和用途的变体全部计入，估计接近148个。分公司看，Google 38个、OpenAI 26个、Anthropic 9个；其中通用或编码模型约27个，图像、视频、语音、安全、生命科学和机器人等专用模型占约63%。该数字来自媒体对官方博客等材料的归类，并非三家公司共同确认的正式统计。",
+   "chip": "ChosunBiz英文版年终统计，口径为媒体估算",
+   "date": "2026-12-30",
+   "url": "https://biz.chosun.com/en/en-it/2026/12/30/5QYOMBA5QJEQZGLGJDU5JM6WAI/",
+   "status": "观点",
+   "tags": [
+    "年终盘点",
+    "OpenAI",
+    "Anthropic",
+    "Google"
+   ]
+  },
+  {
+   "id": "item-07",
+   "emoji": "⚖️",
+   "title": "人工智能法草案公开征求意见，共6章81条",
+   "text": "《中华人民共和国人工智能法（草案）》经十四届全国人大常委会第二十六次会议初次审议后，于12月31日在中国人大网公开发布，征求意见至2027年1月29日。草案共6章81条，涵盖人工智能发展、治理、国际合作与法律责任，提出分级分类治理、全生命周期安全风险防治，并对关键人工智能作出特别规定。需要强调的是，这仍是草案，正式文本、施行日期和配套细则均未确定，企业现阶段应把它当作合规方向信号，而不是已经生效的义务清单。",
+   "chip": "全国人大草案发布信息与财新报道交叉",
+   "date": "2026-12-31",
+   "url": "https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/",
+   "status": "仅预告",
+   "tags": [
+    "人工智能法",
+    "治理",
+    "征求意见"
+   ]
+  }
+ ],
+ "fun": {
+  "id": "fun",
+  "title": "8.8万颗卫星当数据中心，首颗最晚2033年上天",
+  "text": "美国联邦通信委员会12月31日批准Starcloud部署最多8.8万颗低地球轨道卫星，组成分布式轨道数据中心；这是继11月SpaceX相关项目后，第二项同类授权。数字听起来像明年就要开工，许可日程却很长：首颗须在2033年12月30日前入轨运行，2035年底达到10%，2038年底达到50%，全部8.8万颗的截止时间是2040年底。也就是说，2026年最后一天批下的，是一张可以慢慢兑现的「太空机房」入场券。",
+  "chip": "FCC文件DA-26-1400与半岛电视台报道",
+  "date": "2026-12-31",
+  "url": "https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space",
+  "status": "仅预告"
+ },
+ "try": {
+  "title": "年终模型选型复盘表",
+  "intro": "适合在新模型密集发布时，把「分数高」拆成速度、成本、开放程度和可验证性，避免只追榜单。",
+  "prompt": "你是我的模型选型顾问。请根据我提供的候选模型资料，制作一张复盘表，列包括：模型与发布日期、当前开放状态、上下文、输入/输出价格、第三方分数、公司自报分数、预计每任务耗时、部署硬件、许可证、主要风险。规则：1）每个数字注明来源类型，分为官方口径、第三方实测、媒体估算；2）查不到写「未公开」，不要推测；3）最后按我的任务【填写：编码/写作/客服/文档处理】给出首选、备选和暂缓各一个，并说明淘汰理由；4）不要用「最强」「碾压」等词。",
+  "tip": "把官方发布页、价格页和第三方评测链接一起贴给模型，并要求它逐项标注来源类型。",
+  "cat": "工作"
+ },
+ "tools": [
+  {
+   "name": "Unsloth Creative Studio",
+   "desc": "12月30日随Unsloth v0.1.944-beta发布的本地创作界面，把图片生成与编辑、图生视频、语音、声音克隆、音乐和分轨放进同一应用，列出的模型包括FLUX 3、Qwen-Image-2.1、MiniMax-H3、LTX-2.5与Kokoro。Windows和Linux新安装默认不再预装PyTorch，官方称可少下载1至2GB。适合想在本地一站式试图像、视频和音频生成的人；模型需另行下载，显存要求取决于所选模型。",
+   "tag": "免费开源；Mac/Windows/Linux；本地运行，模型需另行下载，国内可用性取决于模型来源",
+   "url": "http://explainx.ai/blog/unsloth-v0-1-944-creative-studio-local-image-video-audio-pytorch-on-demand-december-2026",
+   "cat": "图片"
+  },
+  {
+   "name": "llama.cpp b13844",
+   "desc": "12月31日发布的llama.cpp b13844加入IBM Granite Docling V2 500M与2B的核心支持，包括页面预处理、切块、视觉Token排序和DeepStack整合，适合在本地把扫描页、表格和版面转成结构化文档。当前仍是第一阶段：密度路由与多Token预测执行尚未启用，转换工具也有后续工作，不宜直接替换成熟的云端OCR流水线。",
+   "tag": "免费开源；跨平台本地运行；国内可用性取决于模型与权重下载",
+   "url": "https://vvave.fun/en/news/llamacpp-b13844-granite-docling-v2-multimodal-2026-12-31/",
+   "cat": "办公"
+  }
+ ],
+ "repo": {
+  "name": "facebookresearch/spacetimer",
+  "kind": "模型",
+  "url": "https://github.com/facebookresearch/spacetimer",
+  "desc": "Meta的Spacetimer可给已有视频指定新相机路径和时间映射，生成冻结后环绕、倒放、慢动作等重拍效果。12月31日公开代码及Spacetimer、Spacetimer-Nano微调权重；当前输入输出均为81帧、480p，无声音。",
+  "who": "视频研究者、特效与生成式媒体开发者",
+  "how": "克隆仓库后按说明准备81帧480p片段、锚点视频与目标视角信息；Nano版约需40GB以上显存GPU，完整版硬件要求更高。",
+  "license": "Meta FAIR非商业研究许可证；所需英伟达Cosmos 3基础权重另受OpenMDW-1.1约束",
+  "updated": "2026-12-31",
+  "maintainer": "Meta Reality Labs / facebookresearch",
+  "safety": "仅限非商业研究；原视频未拍到的区域由模型生成，可能出现错误物体和文字；请求构建器还依赖需申请批准的VGGT-Omega，不应用于冒充或识别真人。"
+ },
+ "paper": {
+  "title": "只用一个Transformer块反复循环，图像生成也能扩容",
+  "text": "R-DiT把「递归深度」加入扩散模型：不继续堆叠新层，而是让共享Transformer块在同一次去噪中反复修正隐藏表示，并同时感知扩散时间与递归步数。作者报告，在ImageNet 256×256上，1个块、4300万参数达到FID 2.25，3个块、9080万参数达到1.65；单块文生图模型的GenEval由13.46升至81.12。局限也很清楚：这是未经同行评审的预印本，结果来自作者实验，文生图模型仅约5160万参数，尚不能证明同一方法在大规模生产模型上仍有相同收益。",
+  "name": "R-DiT: Recursive Diffusion Transformers",
+  "url": "https://arxiv.org/abs/2612.48479v1",
+  "date": "2026-12-30"
+ },
+ "word": {
+  "term": "循环Transformer（Looped Transformer）",
+  "short": "让同一组Transformer层重复计算多次，用「多想几轮」换取更深的处理。",
+  "plain": "普通模型像流水线，每一层只过一次；循环模型像把同一间办公室反复使用，参数总量不必同比增加，但计算时间通常会增加。看这类模型时，不能只看参数量，还要问循环几轮、每轮多慢、最终每项任务花多少钱——参数大不等于每一步都用了全部参数，循环多也不等于一定更聪明，关键看公开评测和实际账单。",
+  "example": "Grok 5被官方称为1.8万亿参数循环Transformer；看这类模型时，要同时问循环几轮、每轮多慢、最终每项任务花多少钱。"
+ },
+ "board": {
+  "title": "AI智能排行榜 · 前6名",
+  "rows": [
+   [
+    "Claude Opus 5.6（Max）",
+    "65",
+    "$11.54"
+   ],
+   [
+    "Claude Fable 5.2（Max）",
+    "62",
+    "$32.67"
+   ],
+   [
+    "GPT-6.3 Astra（Max）",
+    "61",
+    "$9.33"
+   ],
+   [
+    "Grok 5（High）",
+    "60",
+    "$2.98"
+   ],
+   [
+    "Gemini 4 Neon（Xhigh）",
+    "59",
+    "$10.79"
+   ],
+   [
+    "Claude Sonnet 5.6（Max）",
+    "59",
+    "$7.96"
+   ]
+  ],
+  "note": "第三方机构 Artificial Analysis 的综合智能指数，分数越高越聪明；「每题成本」是跑完一道测试题的平均花费（美元），越低越省钱。同一模型只列最高档。和第43期比：Grok 5 以 60 分新入榜排第4，Gemini 4 Carbon 跌出前6；GPT-6.3 Astra 每题成本由 8.71 美元升至 9.33 美元。榜单为 1 月 1 日更新口径，各模型档位不同，成本不可直接当同档比较。",
+  "url": "https://artificialanalysis.ai/leaderboards/models"
+ }
+}

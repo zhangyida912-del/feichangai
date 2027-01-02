@@ -21,9 +21,21 @@
   <nav aria-label="主导航"><a href="index.html">首页</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<div class="lib-head"><h1>提示词库</h1><p>56 条，复制后贴给你常用的 AI 就能用。</p></div>
+<div class="lib-head"><h1>提示词库</h1><p>60 条，复制后贴给你常用的 AI 就能用。</p></div>
 <input class="search" id="q" type="search" placeholder="搜一搜：合同、做饭、复盘……" aria-label="搜索"><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="工作">工作</button><button class="chip-btn" aria-pressed="false" data-cat="学习">学习</button><button class="chip-btn" aria-pressed="false" data-cat="生活">生活</button><button class="chip-btn" aria-pressed="false" data-cat="写作">写作</button><button class="chip-btn" aria-pressed="false" data-cat="办事">办事</button><button class="chip-btn" aria-pressed="false" data-cat="成长">成长</button><button class="chip-btn" aria-pressed="false" data-cat="其他">其他</button><button class="chip-btn" aria-pressed="false" data-cat="编程">编程</button></div>
-<div class="grid"><article class="pcard" data-cat="工作"><h2>云端AI工具出事后，让AI陪你做一次「密钥与授权大扫除」</h2>
+<div class="grid"><article class="pcard" data-cat="办事"><h2>给自己的AI工具做一次数据外发自查</h2>
+<p>这两天两条新闻都是「关了开关数据还是出去了」。把这段发给你的AI助手，逐项盘一遍在用的工具。</p><details><summary>看提示词</summary><pre id="p59">你是我的数据安全检查员。请按下面清单逐项问我，每次只问一项，我回答后再问下一项：1）我常用的AI应用有哪些，分别登录在哪些设备上；2）每个应用的「用我的数据改进模型」和分析数据开关是开是关，我上次确认是什么时候；3）有没有把公司代码、客户资料、身份证件照片发进对话或标题里；4）应用的定位、麦克风、文件访问权限给了哪些；5）哪些账号开了两步验证。全部问完后，输出一张表：风险项、影响、我今天就能做的动作，并按紧急程度排序。不要替我假设答案，没确认的写「待确认」。</pre></details>
+<p class="foot"><span>办事 · <a href="news/2027-01-02.html#try">第47期</a></span><button class="mini-copy" data-src="p59">复制</button></p></article>
+<article class="pcard" data-cat="办事"><h2>年初AI账单盘点：把订阅和API费用一次算清</h2>
+<p>元旦已有两项企业级AI价格上调。把你正在付费的AI订阅、API和团队席位列出来，让AI帮你算清年成本、找重复项、标出涨价风险，再决定留哪些。</p><details><summary>看提示词</summary><pre id="p58">你是我的成本盘点助手。下面是我正在付费的AI工具清单（名称、月费或计费方式、使用频率、主要用途）：[逐行粘贴]。请完成四件事：1）按年成本从高到低列表，API类按我给的月均用量估算年费并注明假设；2）标出功能重复的工具，说明保留哪一个的理由；3）标出最近可能涨价或优惠期将结束的项目，提醒我核对官方价格页；4）给出「保留／降档／取消」建议和预计年节省金额。不要编造价格，我没给的数字写「待核对」；最后用三句话总结。</pre></details>
+<p class="foot"><span>办事 · <a href="news/2027-01-01.html#try">第46期</a></span><button class="mini-copy" data-src="p58">复制</button></p></article>
+<article class="pcard" data-cat="工作"><h2>年终模型选型复盘表</h2>
+<p>适合在新模型密集发布时，把「分数高」拆成速度、成本、开放程度和可验证性，避免只追榜单。</p><details><summary>看提示词</summary><pre id="p57">你是我的模型选型顾问。请根据我提供的候选模型资料，制作一张复盘表，列包括：模型与发布日期、当前开放状态、上下文、输入/输出价格、第三方分数、公司自报分数、预计每任务耗时、部署硬件、许可证、主要风险。规则：1）每个数字注明来源类型，分为官方口径、第三方实测、媒体估算；2）查不到写「未公开」，不要推测；3）最后按我的任务【填写：编码/写作/客服/文档处理】给出首选、备选和暂缓各一个，并说明淘汰理由；4）不要用「最强」「碾压」等词。</pre></details>
+<p class="foot"><span>工作 · <a href="news/2026-12-31.html#try">第45期</a></span><button class="mini-copy" data-src="p57">复制</button></p></article>
+<article class="pcard" data-cat="生活"><h2>改图一百轮不跑偏的修改清单</h2>
+<p>适合海报、电商图、头像反复改稿时，先把「不许动的地方」写死，再逐轮只改一处，减少越改越不像。</p><details><summary>看提示词</summary><pre id="p56">你是一名图像编辑助手。原图是【图片说明】。【绝对不许改】人物面部、【背景/文字/构图】保持原样；【本轮只改】把【要改的元素】改成【目标样子】；【禁止】不要新增【不要出现的元素】，不要改变光线方向和画幅比例。改完后用一句话列出你实际改动了哪几处，并确认未改区域是否保持一致；如果做不到，先说明原因，不要擅自改其他地方。</pre></details>
+<p class="foot"><span>生活 · <a href="news/2026-12-30.html#try">第44期</a></span><button class="mini-copy" data-src="p56">复制</button></p></article>
+<article class="pcard" data-cat="工作"><h2>云端AI工具出事后，让AI陪你做一次「密钥与授权大扫除」</h2>
 <p>今天快讯里，Mistral 云端沙箱关掉了，可曾放进去的密钥和 GitHub 授权不会自己失效。平时接了好几个 AI 编程或办公工具，真遇到安全通知，往往想不起到底给了哪些权限。让 AI 按顺序带你清点一遍。</p><details><summary>看提示词</summary><pre id="p0">我用过的一个云端 AI 工具出了安全风险（或者我想定期清理不再用的 AI 授权），请带我做一次密钥和授权排查。注意：全程不要让我粘贴任何真实密钥、密码或令牌，只用代称记录。
 出事或要清理的工具：[例如：某云端编程助手／某 AI 办公插件]
 大概使用过的时间段：[例如：11 月初／最近三个月]

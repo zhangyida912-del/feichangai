@@ -30,6 +30,6 @@
 
 ## 最近几期
 
-- [第43期（2026-12-29）Claude桌面版暗查电脑，被曝光后撤下](https://feichangai.vip/news/2026-12-29.html)
-- [第42期（2026-12-28）改个年份，AI检测器就换了说法](https://feichangai.vip/news/2026-12-28.html)
-- [第41期（2026-12-27）关了记忆，ChatGPT搜索仍可能看人下菜](https://feichangai.vip/news/2026-12-27.html)
+- [第47期（2027-01-02）关了开关还上传代码，Codex紧急停用](https://feichangai.vip/news/2027-01-02.html)
+- [第46期（2027-01-01）纽约前沿AI法元旦生效：事故72小时上报](https://feichangai.vip/news/2027-01-01.html)
+- [第45期（2026-12-31）Grok 5跨年进入测试，1.8万亿参数先给受邀用户](https://feichangai.vip/news/2026-12-31.html)

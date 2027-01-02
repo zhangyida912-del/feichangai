@@ -21,9 +21,33 @@
   <nav aria-label="主导航"><a href="index.html">首页</a><a href="library.html" aria-current="page">资料库</a><a href="archive.html">存档</a><a href="about.html">关于</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<div class="lib-head"><h1>AI 工具箱</h1><p>63 个工具，写清能干什么、收不收费、支持什么系统。</p></div>
+<div class="lib-head"><h1>AI 工具箱</h1><p>71 个工具，写清能干什么、收不收费、支持什么系统。</p></div>
 <input class="search" id="q" type="search" placeholder="搜一搜：写代码、视频、Mac……" aria-label="搜索"><div class="chips" role="group" aria-label="按分类筛选"><button class="chip-btn" aria-pressed="true" data-cat="全部">全部</button><button class="chip-btn" aria-pressed="false" data-cat="办公">办公</button><button class="chip-btn" aria-pressed="false" data-cat="编程">编程</button><button class="chip-btn" aria-pressed="false" data-cat="学习">学习</button><button class="chip-btn" aria-pressed="false" data-cat="图片">图片</button><button class="chip-btn" aria-pressed="false" data-cat="隐私安全">隐私安全</button><button class="chip-btn" aria-pressed="false" data-cat="其他">其他</button><button class="chip-btn" aria-pressed="false" data-cat="视频">视频</button><button class="chip-btn" aria-pressed="false" data-cat="智能体">智能体</button></div>
-<div class="grid"><article class="pcard" data-cat="办公"><h2>GenOffice</h2>
+<div class="grid"><article class="pcard" data-cat="智能体"><h2>WoRV-0</h2>
+<p>韩国联合团队开源的90亿参数机器人视觉语言模型，把记忆、推理和机械臂动作都写成文本，在仿真里训练。作者自报：用2.6万条仿真演示、401个H200 GPU小时训练，RoboMME记忆任务成功率93.1%、LIBERO-PRO 71.5%，训练量约为对照模型PEAR的1/82。仓库含推理与评测代码，权重在Hugging Face。全部结果来自仿真、未经真机验证，不要直接接到真实机械臂上。</p><p class="src">免费开源（Apache-2.0）；需Docker与Isaac Sim环境，报道称至少18GB显存</p>
+<p class="foot"><span>智能体 · <a href="news/2027-01-02.html#tools">第47期</a></span><a href="https://github.com/worv-ai/WoRV-0" target="_blank" rel="noopener" aria-label="WoRV-0 官网（新窗口打开）">官网</a></p></article>
+<article class="pcard" data-cat="隐私安全"><h2>TinyASR离线听写</h2>
+<p>Telegram的TinyASR语言包每包约30—38MiB、覆盖75种语言，可在手机、桌面和浏览器里离线把语音转文字，不必把录音送上云；12月29日许可证改为Apache-2.0。适合会议记录、采访转写等隐私敏感场景先在本机粗转，再决定要不要上云精修。准确率为作者自报，接入前要用自己的口音和场景实测，中文包效果尤其要先验。</p><p class="src">免费开源（Apache-2.0）；离线运行，国内可下载语言包</p>
+<p class="foot"><span>隐私安全 · <a href="news/2027-01-02.html#tools">第47期</a></span><a href="https://techmeasured.com/repos/telegram-tinyasr-offline-speech-recognition-75-languages-30mb-now-apache-2-0-limits" target="_blank" rel="noopener" aria-label="TinyASR离线听写 官网（新窗口打开）">官网</a></p></article>
+<article class="pcard" data-cat="智能体"><h2>Hermes Agent v1.1.3</h2>
+<p>Nous Research的智能体应用1月1日更新：语音转文字默认改在本机跑（TinyASR，识别75种语言，只下载所需语言模型、约35MB），录音不必先上云；应用市场新增13个现成智能体。已知问题：同一对话开两个窗口时消息可能短暂重复或错位，官方称会自愈。适合在意语音隐私、想本地转写的用户。</p><p class="src">免费开源；本地语音转文字，国内可用性取决于下载渠道</p>
+<p class="foot"><span>智能体 · <a href="news/2027-01-01.html#tools">第46期</a></span><a href="https://blog.johandev.com/en/posts/hermes-agent-v1-1-3-ready-use-agents" target="_blank" rel="noopener" aria-label="Hermes Agent v1.1.3 官网（新窗口打开）">官网</a></p></article>
+<article class="pcard" data-cat="隐私安全"><h2>Abacus.AI DIAL</h2>
+<p>1月1日发布的小文件改行为方案：一个几MB的文件记录模型内部单元的缩放系数，合并进权重后可让开源模型更贴原文、更会说「不确定」、更少服从植入指令；公司称4220亿参数模型的DIAL只有1.4MB，完整权重和GGUF版已放Hugging Face。效果数字多为公司自测，摘要类分数有争议，用前先在自己数据上验。</p><p class="src">免费下载权重；效果为公司自测，需自备硬件运行</p>
+<p class="foot"><span>隐私安全 · <a href="news/2027-01-01.html#tools">第46期</a></span><a href="https://blog.abacus.ai/blog/2027/01/01/introducing-dial-dynamic-inference-time-activation-levels" target="_blank" rel="noopener" aria-label="Abacus.AI DIAL 官网（新窗口打开）">官网</a></p></article>
+<article class="pcard" data-cat="图片"><h2>Unsloth Creative Studio</h2>
+<p>12月30日随Unsloth v0.1.944-beta发布的本地创作界面，把图片生成与编辑、图生视频、语音、声音克隆、音乐和分轨放进同一应用，列出的模型包括FLUX 3、Qwen-Image-2.1、MiniMax-H3、LTX-2.5与Kokoro。Windows和Linux新安装默认不再预装PyTorch，官方称可少下载1至2GB。适合想在本地一站式试图像、视频和音频生成的人；模型需另行下载，显存要求取决于所选模型。</p><p class="src">免费开源；Mac/Windows/Linux；本地运行，模型需另行下载，国内可用性取决于模型来源</p>
+<p class="foot"><span>图片 · <a href="news/2026-12-31.html#tools">第45期</a></span><a href="http://explainx.ai/blog/unsloth-v0-1-944-creative-studio-local-image-video-audio-pytorch-on-demand-december-2026" target="_blank" rel="noopener" aria-label="Unsloth Creative Studio 官网（新窗口打开）">官网</a></p></article>
+<article class="pcard" data-cat="办公"><h2>llama.cpp b13844</h2>
+<p>12月31日发布的llama.cpp b13844加入IBM Granite Docling V2 500M与2B的核心支持，包括页面预处理、切块、视觉Token排序和DeepStack整合，适合在本地把扫描页、表格和版面转成结构化文档。当前仍是第一阶段：密度路由与多Token预测执行尚未启用，转换工具也有后续工作，不宜直接替换成熟的云端OCR流水线。</p><p class="src">免费开源；跨平台本地运行；国内可用性取决于模型与权重下载</p>
+<p class="foot"><span>办公 · <a href="news/2026-12-31.html#tools">第45期</a></span><a href="https://vvave.fun/en/news/llamacpp-b13844-granite-docling-v2-multimodal-2026-12-31/" target="_blank" rel="noopener" aria-label="llama.cpp b13844 官网（新窗口打开）">官网</a></p></article>
+<article class="pcard" data-cat="智能体"><h2>MiniCPM-o 5.5</h2>
+<p>12月29日开源的全双工全模态智能体模型，35B-A3B 混合专家架构，能一边接收实时视频和语音，一边说话、思考和调用工具，被打断也能停。代码与权重均为 Apache-2.0，可商用，提供 BF16、GGUF、AWQ、GPTQ 等版本，官方称优化后可在 M4 iPad 上实时运行。适合想在本地做语音助手、屏幕讲解、实时翻译原型的开发者；注意它单独还不能端到端操控电脑，桌面自动化需配合后台模型，普通用户直接下载大权重门槛较高。</p><p class="src">免费开源（Apache-2.0）；Linux/macOS/Windows 部署，国内可通过 ModelScope 下载</p>
+<p class="foot"><span>智能体 · <a href="news/2026-12-30.html#tools">第44期</a></span><a href="https://huggingface.co/openbmb/MiniCPM-o-5_5" target="_blank" rel="noopener" aria-label="MiniCPM-o 5.5 官网（新窗口打开）">官网</a></p></article>
+<article class="pcard" data-cat="智能体"><h2>CPM-o Desktop</h2>
+<p>OpenBMB 为 MiniCPM-o 5.5 做的开源桌面智能体外壳，12月30日更新后可在 Apple Silicon Mac 上一键本地运行 Q4_K_M 量化版，官方建议32GB统一内存，下载约23GiB、转换需预留约50GiB空间。它把全双工语音前台和后台编码智能体接起来，适合想体验「边说话边让电脑干活」又不想把语音全送云端的人。限制是硬件和磁盘要求不低，复杂电脑操作仍需后台模型配合，不适合低配笔记本硬上。</p><p class="src">免费开源；macOS（Apple Silicon）优先，国内可访问 GitHub 下载</p>
+<p class="foot"><span>智能体 · <a href="news/2026-12-30.html#tools">第44期</a></span><a href="https://github.com/OpenBMB/CPM-o-Desktop" target="_blank" rel="noopener" aria-label="CPM-o Desktop 官网（新窗口打开）">官网</a></p></article>
+<article class="pcard" data-cat="办公"><h2>GenOffice</h2>
 <p>免费开源的桌面办公套件，能直接在本地打开、编辑并保存原生的 Word（.docx）、Excel（.xlsx）、PowerPoint（.pptx）以及 PDF、Markdown、HTML 文件，没动过的格式原样保留，放回微软 Office 也能正常打开。内置 AI 改文档会留修订记录、可一键回退，改表格写的是真公式，还能把敏感段落或单元格先遮住再发给模型。旧版 .doc、.xls、.ppt 和 .odt 只能转成新格式副本打开，不能存回原格式；官方安装包默认开匿名使用统计（不含文档内容和文件名），介意可在设置里关掉。</p><p class="src">软件免费开源（Apache 2.0，预留的企业目录除外）；支持 Mac、Windows、Linux；编辑与 PDF 转换全在本地，用 AI 可登录 Genspark 或自备 DeepSeek、Kimi、通义、豆包、OpenAI、Claude 等密钥（模型费自理）</p>
 <p class="foot"><span>办公 · <a href="news/2026-12-29.html#tools">第43期</a></span><a href="https://github.com/genspark-ai/genoffice" target="_blank" rel="noopener" aria-label="GenOffice 官网（新窗口打开）">官网</a></p></article>
 <article class="pcard" data-cat="编程"><h2>earshot</h2>
