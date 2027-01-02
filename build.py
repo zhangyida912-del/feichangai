@@ -41,6 +41,7 @@ document.querySelectorAll('.copy-btn').forEach(function(b){
 
 
 SITE = "https://feichangai.vip"
+ARCHIVE_DESC = "非常AI每日简报存档：往期简报按日期倒序排列，每期附原文来源与核验记录。"
 AUTHOR = {"@type": "Person", "name": "张益达", "url": f"{SITE}/about.html"}
 PUBLISHER = {"@type": "Organization", "name": "非常AI", "url": f"{SITE}/",
              "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/og-cover.png"}}
@@ -228,6 +229,22 @@ def latest_date():  # tools/export_miniapp.py 在用
     return sorted(p.stem for p in (ROOT / "issues").glob("*.json") if not p.stem.startswith("weekly"))[-1]
 
 
+def update_llms():
+    """出刊后刷新 llms.txt「最近几期」（最新三期），其余内容不动。文件或标题不在就跳过，不挡出刊。"""
+    f = ROOT / "llms.txt"
+    if not f.exists():
+        return
+    head_part, sep, _ = f.read_text(encoding="utf-8").partition("## 最近几期\n")
+    if not sep:
+        return
+    files = [p for p in sorted((ROOT / "issues").glob("*.json")) if not p.stem.startswith("weekly")][-3:]
+    lines = []
+    for p in reversed(files):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        lines.append(f'- [第{d["issue"]}期（{d["date"]}）{d["title"]}]({SITE}/news/{d["date"]}.html)')
+    f.write_text(head_part + sep + "\n" + "\n".join(lines) + "\n", encoding="utf-8")
+
+
 def tidy_archive(s):
     """存档条目只留日期、期号、标题和快讯。每天照旧格式插入新条目也没关系，这里会收拾干净；重复运行结果不变。"""
     s = re.sub(r"(已发布\d+期)（含第0期样刊），按日期倒序排列。", r"\1", s)
@@ -259,6 +276,7 @@ def wrap(name):
     if "<h1" not in inner:  # 核验记录页正文是纯文本日志，补一个视觉隐藏的 h1 给读屏和 Agent
         inner = f'<h1 class="vh">{E(html.unescape(title))}</h1>\n' + inner
     if name == "archive.html":
+        desc = ARCHIVE_DESC  # 存档描述以这里为准，旧页里写死的期号文案不再沿用
         inner = tidy_archive(inner)
     current = {"archive.html": "archive", "about.html": "about"}.get(name, "")
     out = (head(html.unescape(title), desc, f"https://feichangai.vip/{name}", "")
@@ -278,6 +296,7 @@ def main():
             d = json.loads(f.read_text(encoding="utf-8"))
             (ROOT / "news" / f'{d["date"]}.html').write_text(render(d, "../", "news"), encoding="utf-8")
         (ROOT / "index.html").write_text(render(d, "", "home"), encoding="utf-8")
+        update_llms()
         print("built news", len(files))
         return
     if sys.argv[1] == "wrap":
@@ -293,6 +312,7 @@ def main():
     (out / "index.html").write_text(render(d, "", "home"), encoding="utf-8")
     import pages
     counts = pages.build_all()
+    update_llms()
     print("built", d["date"], "+ pages", counts, "->", out)
 
 
